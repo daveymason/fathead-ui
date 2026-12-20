@@ -1,12 +1,12 @@
-# FatheadUI (v<!-- fh:version -->0.4.1<!-- /fh:version -->)
+# FatheadUI (v<!-- fh:version -->0.5.0<!-- /fh:version -->)
 
 A minimalist, **CSS-first** design kit with golden-ratio spacing (`φ = 1.618`), 100% `color-mix(in oklab, ...)` live theming, verified WCAG AA light/dark contrast, `@container` queries, `@starting-style` top-layer transitions, an AI-agent-native MCP server (`fathead-ui-mcp`), and **zero JavaScript or icon-font requirements**.
 
-- **Tiny footprint:** **<!-- fh:core-gzip -->10.31 KB<!-- /fh:core-gzip --> gzipped** (`dist/fathead-ui.min.css`) + optional **<!-- fh:marketing-gzip -->0.92 KB<!-- /fh:marketing-gzip --> gzipped** marketing add-on (`fathead-ui/marketing.css`)
+- **Tiny footprint:** **<!-- fh:core-gzip -->10.38 KB<!-- /fh:core-gzip --> gzipped** (`dist/fathead-ui.min.css`) + optional **<!-- fh:marketing-gzip -->0.92 KB<!-- /fh:marketing-gzip --> gzipped** marketing add-on (`fathead-ui/marketing.css`)
 - **Zero build dependencies:** Modular `@layer`-ordered partials in `src/` bundled with Node (`npm run build`) and verified via headless Chrome WCAG AA & A11y tests (`npm test`)
 - **Interactive Components Showcase:** Open `components.html` for the live catalog with `--fh-primary` color picker and SRI generator
 - **AI-Agent-Native MCP Server:** Zero-dependency `fathead-ui-mcp` stdio server exposing exact component contracts, live `--fh-*` tokens, and HTML validation
-- **Pinned versioning & SRI:** SemVer `package.json` with subpath exports + generated `dist/sri.json` SHA-384 hashes (<!-- fh:core-sri -->`sha384-V9UyhGzO4zV2Kw5ZLSSBH4Nz3LDh5KAVjOhlt+qXDqXnz+XgOQsZvh5A5Q8R4LJA`<!-- /fh:core-sri -->)
+- **Pinned versioning & SRI:** SemVer `package.json` with subpath exports + generated `dist/sri.json` SHA-384 hashes (<!-- fh:core-sri -->`sha384-Q+Z04yJ7hh+Qr5zIJpTXzmhOkBUf253/uGu7wzyB+9FY9ZloL8jKNpPju+Bfm6lU`<!-- /fh:core-sri -->)
 
 ---
 
@@ -17,8 +17,8 @@ A minimalist, **CSS-first** design kit with golden-ratio spacing (`φ = 1.618`),
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v0.4.1/dist/fathead-ui.min.css"
-  integrity="sha384-V9UyhGzO4zV2Kw5ZLSSBH4Nz3LDh5KAVjOhlt+qXDqXnz+XgOQsZvh5A5Q8R4LJA"
+  href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v0.5.0/dist/fathead-ui.min.css"
+  integrity="sha384-Q+Z04yJ7hh+Qr5zIJpTXzmhOkBUf253/uGu7wzyB+9FY9ZloL8jKNpPju+Bfm6lU"
   crossorigin="anonymous"
 />
 ```
@@ -94,7 +94,7 @@ src/
 └── marketing.css       # Optional add-on (Hero, Feature Grid, Pricing Cards, Testimonials)
 mcp/server.mjs          # Zero-dependency stdio MCP server (`fathead-ui-mcp`)
 components.html         # Interactive component showcase with live --fh-primary picker & SRI generator
-demo/demo.css           # Demo-site-only styles (never shipped in dist/)
+demo/site.css           # Minimal site-layout helpers (never shipped in dist/)
 scripts/build.mjs       # Zero-dependency bundler, minifier, SRI manifest & doc auto-syncer
 scripts/test.mjs        # Static CSS, budget, headless Chrome WCAG AA/A11y & MCP integration tests
 ```

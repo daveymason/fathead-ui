@@ -108,6 +108,7 @@
   .fh-ui-wave-divider {
     height: 24px;
     margin: var(--fh-lg) 0;
+    overflow: hidden;
     background: radial-gradient(circle at 50% 100%, color-mix(in oklab, var(--fh-primary) 16%, transparent), transparent 70%);
     border-bottom: 1px solid var(--fh-glass-border);
   }

@@ -21,28 +21,27 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: var(--fh-xs) var(--fh-md);
-    border-radius: var(--fh-radius-sm) var(--fh-radius-sm) 0 0;
-    border: 1px solid transparent;
-    border-bottom: 0;
+    padding: 0.45rem 0.9rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    font-size: 0.9rem;
+    font-weight: 500;
     color: var(--fh-text-secondary);
     cursor: pointer;
     position: relative;
     bottom: -1px;
-    transition: background-color var(--fh-transition-fast), color var(--fh-transition-fast), border-color var(--fh-transition-fast);
+    transition: color var(--fh-transition-fast), border-color var(--fh-transition-fast), background-color var(--fh-transition-fast);
   }
 
   .fh-ui-tab-item:hover,
   .fh-ui-css-tab-label:hover {
-    background: var(--fh-glass-hover);
     color: var(--fh-text);
   }
 
   .fh-ui-tab-item.active,
   .fh-ui-css-tab-input:checked + .fh-ui-css-tab-label {
-    background: var(--fh-surface);
     color: var(--fh-primary-text);
-    border-color: var(--fh-glass-border);
+    border-bottom-color: var(--fh-primary);
     font-weight: 600;
   }
 
@@ -76,9 +75,8 @@
   .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(4):checked) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(4),
   .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(5):checked) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(5),
   .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(6):checked) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(6) {
-    background: var(--fh-surface);
     color: var(--fh-primary-text);
-    border-color: var(--fh-glass-border);
+    border-bottom-color: var(--fh-primary);
     font-weight: 600;
   }
 
@@ -495,7 +493,6 @@
   .fh-ui-popup-content {
     background: var(--fh-surface);
     border: 1px solid var(--fh-glass-border);
-    border-inline-start: 4px solid var(--fh-primary);
     border-radius: var(--fh-radius);
     box-shadow: var(--fh-shadow-overlay);
     padding: var(--fh-lg);
@@ -534,7 +531,6 @@
     background: var(--fh-surface);
     color: var(--fh-text);
     border: 1px solid var(--fh-glass-border);
-    border-inline-start: 4px solid var(--fh-primary);
     border-radius: var(--fh-radius);
     box-shadow: var(--fh-shadow-overlay);
     opacity: 0;

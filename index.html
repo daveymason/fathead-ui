@@ -1,389 +1,259 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Fathead UI – CSS-First UI Kit with Golden Ratio Design</title>
-    <meta name="description" content="Fathead UI is a CSS-first, drop-in UI kit built on golden-ratio spacing, cognitive psychology principles, glassmorphism, and light/dark themes. A lightweight Bootstrap alternative that pairs perfectly with HTMX." />
-    <meta name="theme-color" content="#219EFF" />
-    <meta property="og:title" content="Fathead UI – CSS-First UI Kit" />
-    <meta property="og:description" content="A futuristic, CSS-first framework with golden-ratio spacing, glassmorphism, and light/dark themes." />
-    <meta property="og:type" content="website" />
-    <link rel="stylesheet" href="./dist/fathead-ui.min.css" />
-    <link rel="stylesheet" href="./demo/demo.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>FatheadUI — Precision CSS-First Design System</title>
+  <meta name="description" content="A ~10 KB gzipped, zero-JavaScript CSS design system built on the golden ratio (1.618), native CSS layers, color-mix(in oklab) theming, and WCAG 2.1 AA contrast." />
+  <link rel="icon" href="./favicon.ico" />
+  <link rel="stylesheet" href="./dist/fathead-ui.min.css" />
+  <link rel="stylesheet" href="./dist/marketing.min.css" />
+  <link rel="stylesheet" href="./demo/site.css" />
 </head>
 <body class="fh-ui" data-theme="light">
-  <input type="checkbox" id="theme-toggle" class="theme-toggle-checkbox" aria-label="Toggle light and dark mode">
-  <label for="theme-toggle" class="theme-toggle-label" title="Toggle light/dark mode"></label>
-  <div class="fh-ui-navbar">
-    <a href="index.html" class="logo">Fathead UI</a>
-    <div class="nav-links">
-      <a href="index.html" class="nav-link active">Home</a>
-      <a href="components.html" class="nav-link">Components</a>
-      <a href="documentation.html" class="nav-link">Docs</a>
+  <header class="fh-ui-navbar">
+    <div class="site-nav">
+      <a href="index.html" class="site-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+          <line x1="14.2" y1="4.5" x2="14.2" y2="19.5" />
+          <line x1="14.2" y1="11.8" x2="21.5" y2="11.8" />
+        </svg>
+        <span>FatheadUI</span>
+        <span class="fh-ui-code">v0.5.0</span>
+      </a>
+      <nav class="site-links" aria-label="Primary navigation">
+        <a href="index.html" class="site-link" aria-current="page">Overview</a>
+        <a href="components.html" class="site-link">Components</a>
+        <a href="documentation.html" class="site-link">Documentation</a>
+        <a href="https://github.com/daveymason/fathead-ui" class="site-link" target="_blank" rel="noopener">GitHub</a>
+        <button type="button" id="theme-toggle" class="fh-ui-button fh-ui-button-sm ghost icon-btn" aria-label="Toggle color theme">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z" /></svg>
+          <span id="theme-label">Dark</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="site-hero-band">
+    <div class="fh-ui-hero">
+      <span class="fh-ui-badge primary fh-ui-hero-eyebrow">v0.5.0 · 10.38 KB gzipped · 0 KB JavaScript</span>
+      <h1 class="fh-ui-hero-title">Precision CSS architecture.<br />Zero runtime JavaScript.</h1>
+      <p class="fh-ui-hero-lead">A drop-in design system engineered on the golden ratio (φ = 1.618), native CSS cascade layers, <code>color-mix(in oklab)</code> live theming, and verified WCAG 2.1 AA contrast — built for Rails, HTMX, Go, WASM, and strict-CSP apps.</p>
+
+      <div class="install-bar">
+        <code id="install-code">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v0.5.0/dist/fathead-ui.min.css" /&gt;</code>
+        <button type="button" id="copy-install" class="fh-ui-button fh-ui-button-sm ghost">Copy</button>
+      </div>
+
+      <div class="fh-ui-hero-actions">
+        <a href="components.html" class="fh-ui-button">Browse Components</a>
+        <a href="documentation.html" class="fh-ui-button ghost">Read Documentation</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="site-page">
+    <!-- Core Engineering Pillars -->
+    <section class="site-section" aria-label="Core architecture">
+      <div class="fh-ui-feature-grid">
+        <article class="fh-ui-feature-card">
+          <div class="fh-ui-feature-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>
+          </div>
+          <h3>Zero Runtime JavaScript</h3>
+          <p class="fh-ui-text-muted">Tabs, exclusive accordions, off-canvas drawers, dialogs, anchored popovers, banners, and post-interaction form validation run natively in HTML and CSS.</p>
+        </article>
+
+        <article class="fh-ui-feature-card">
+          <div class="fh-ui-feature-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2" /><line x1="14" y1="3" x2="14" y2="21" /><line x1="14" y1="12" x2="21" y2="12" /></svg>
+          </div>
+          <h3>Mathematical Scale (φ = 1.618)</h3>
+          <p class="fh-ui-text-muted">Every spacing step derives deterministically from a single fluid <code>--fh-base</code> clamp via golden-ratio progression, with <code>@container</code> responsiveness.</p>
+        </article>
+
+        <article class="fh-ui-feature-card">
+          <div class="fh-ui-feature-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" opacity="0.2" /></svg>
+          </div>
+          <h3>100% color-mix(in oklab)</h3>
+          <p class="fh-ui-text-muted">Override <code>--fh-primary</code> once and every hover state, tint, border, focus ring, and table header recalculates perceptually in both light and dark themes.</p>
+        </article>
+
+        <article class="fh-ui-feature-card">
+          <div class="fh-ui-feature-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><polyline points="9 12 11 14 15 10" /></svg>
+          </div>
+          <h3>WCAG 2.1 AA &amp; MCP Native</h3>
+          <p class="fh-ui-text-muted">Automated 19-point contrast verification across light and dark modes, strict CSP safety, SHA-384 SRI hashes, and a zero-dep <code>fathead-ui-mcp</code> server.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Visual Proof of the Golden Ratio Scale -->
+    <section class="site-section">
+      <div class="fh-ui-container fh-ui-container-wide">
+        <div class="fh-ui-split">
+          <div>
+            <span class="site-kicker">Modular Scale</span>
+            <h2 class="fh-ui-section-title">Proportional spacing derived from φ = 1.618</h2>
+            <p class="fh-ui-text-muted">Rather than arbitrary pixel ladders, FatheadUI computes every spacing token from one fluid root unit (<code>--fh-base</code>). Adjust the root clamp once and the entire vertical and horizontal rhythm scales in lockstep.</p>
+            <div class="fh-ui-stat-grid fh-ui-m-3">
+              <div class="fh-ui-stat">
+                <div class="fh-ui-stat-value fh-ui-text-primary">1.618</div>
+                <div class="fh-ui-stat-label">Scale Ratio</div>
+              </div>
+              <div class="fh-ui-stat">
+                <div class="fh-ui-stat-value">19 / 19</div>
+                <div class="fh-ui-stat-label">WCAG AA Pass</div>
+              </div>
+              <div class="fh-ui-stat">
+                <div class="fh-ui-stat-value">6 Layers</div>
+                <div class="fh-ui-stat-label">CSS @layer</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="stage-label">Token Progression</div>
+            <div class="phi-list">
+              <div class="phi-row"><span class="fh-ui-code">--fh-xs</span><span class="phi-formula fh-ui-text-muted">φ⁻²</span><div><div class="phi-bar" style="width:9%;"></div></div><span class="fh-ui-mono fh-ui-text-muted">~6 px</span></div>
+              <div class="phi-row"><span class="fh-ui-code">--fh-sm</span><span class="phi-formula fh-ui-text-muted">φ⁻¹</span><div><div class="phi-bar" style="width:15%;"></div></div><span class="fh-ui-mono fh-ui-text-muted">~10 px</span></div>
+              <div class="phi-row"><span class="fh-ui-code">--fh-md</span><span class="phi-formula fh-ui-text-muted">φ⁰</span><div><div class="phi-bar" style="width:24%;"></div></div><span class="fh-ui-mono fh-ui-text-muted">~16 px</span></div>
+              <div class="phi-row"><span class="fh-ui-code">--fh-lg</span><span class="phi-formula fh-ui-text-muted">φ¹</span><div><div class="phi-bar" style="width:39%;"></div></div><span class="fh-ui-mono fh-ui-text-muted">~26 px</span></div>
+              <div class="phi-row"><span class="fh-ui-code">--fh-xl</span><span class="phi-formula fh-ui-text-muted">φ²</span><div><div class="phi-bar" style="width:63%;"></div></div><span class="fh-ui-mono fh-ui-text-muted">~42 px</span></div>
+              <div class="phi-row"><span class="fh-ui-code">--fh-xxl</span><span class="phi-formula fh-ui-text-muted">φ³</span><div><div class="phi-bar" style="width:100%;"></div></div><span class="fh-ui-mono fh-ui-text-muted">~68 px</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zero-JS Interactive Preview (Cleanly Dismissible) -->
+    <section class="site-section">
+      <div class="fh-ui-container fh-ui-container-wide">
+        <div class="site-section-head">
+          <span class="site-kicker">Interactive Primitives</span>
+          <h2 class="fh-ui-section-title">Real interactivity without a JavaScript bundle</h2>
+          <p>Every control below works purely through standard HTML and CSS — including dismissible overlays, exclusive accordions, and tabbed panels.</p>
+        </div>
+
+        <div class="fh-ui-split">
+          <div>
+            <div class="fh-ui-tabs">
+              <input type="radio" name="home-tabs" id="ht-1" class="fh-ui-css-tab-input" checked />
+              <input type="radio" name="home-tabs" id="ht-2" class="fh-ui-css-tab-input" />
+              <div class="fh-ui-tabs-nav" role="tablist">
+                <label for="ht-1" class="fh-ui-tab-item">Overlays</label>
+                <label for="ht-2" class="fh-ui-tab-item">Exclusive Accordion</label>
+              </div>
+              <div class="fh-ui-tabs-content">
+                <div class="fh-ui-tab-pane">
+                  <p class="fh-ui-text-muted" style="margin-bottom:var(--fh-md);">Trigger CSS-only overlays below. Each overlay includes explicit keyboard and pointer dismissal.</p>
+                  <div class="fh-ui-flex fh-ui-flex-wrap fh-ui-gap-sm">
+                    <label for="demo-toast-checkbox" class="fh-ui-button fh-ui-button-sm">Toggle Toast</label>
+                    <label for="demo-dialog-checkbox" class="fh-ui-button fh-ui-button-sm ghost">Open Dialog</label>
+                    <label for="loader-overlay-checkbox" class="fh-ui-button fh-ui-button-sm ghost">Preview Loader</label>
+                  </div>
+                </div>
+                <div class="fh-ui-tab-pane">
+                  <div class="fh-ui-accordion">
+                    <details name="home-faq" open>
+                      <summary>How does single-open exclusivity work?</summary>
+                      <p>Native HTML <code>&lt;details name="home-faq"&gt;</code> groups disclosures natively with smooth <code>::details-content</code> transitions.</p>
+                    </details>
+                    <details name="home-faq">
+                      <summary>Is FatheadUI compatible with strict CSP?</summary>
+                      <p>Yes. Ship <code>dist/fathead-ui.min.css</code> locally with <code>style-src 'self'</code> and zero <code>unsafe-inline</code> or runtime JS.</p>
+                    </details>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fh-ui-card" style="margin-bottom:0;">
+            <div class="stage-label">Zero-JS Controls</div>
+            <div class="fh-ui-flex fh-ui-flex-wrap fh-ui-gap-xs" style="margin-bottom:var(--fh-md);">
+              <label class="fh-ui-chip"><input type="checkbox" checked /> Production</label>
+              <label class="fh-ui-chip"><input type="checkbox" /> Staging</label>
+              <label class="fh-ui-chip"><input type="checkbox" checked /> EU Region</label>
+            </div>
+            <div class="fh-ui-segmented" role="radiogroup" aria-label="Billing cadence" style="margin-bottom:var(--fh-md);">
+              <label><input type="radio" name="cadence" checked /> Monthly</label>
+              <label><input type="radio" name="cadence" /> Annual</label>
+            </div>
+            <p class="fh-ui-form-label">Storage Quota (74%)</p>
+            <meter class="fh-ui-meter fh-ui-meter-lg" min="0" max="100" low="40" high="80" optimum="95" value="74">74%</meter>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Zero-JS Dismissible Overlays -->
+  <input type="checkbox" id="demo-toast-checkbox" class="fh-ui-toast-checkbox" />
+  <div class="fh-ui-toast" id="demo-toast" role="status">
+    <span>Settings synchronized without JavaScript.</span>
+    <label for="demo-toast-checkbox" class="fh-ui-banner-close" aria-label="Dismiss toast">Close</label>
+  </div>
+
+  <input type="checkbox" id="demo-dialog-checkbox" class="fh-ui-dialog-checkbox" />
+  <div class="fh-ui-dialog" id="demo-dialog">
+    <label for="demo-dialog-checkbox" class="fh-ui-close-overlay" aria-label="Close dialog"></label>
+    <div class="fh-ui-dialog-content">
+      <h3>CSS-Only Modal Dialog</h3>
+      <p class="fh-ui-text-muted">Click outside on the backdrop or press the button below to dismiss.</p>
+      <div class="popup-button-container">
+        <label for="demo-dialog-checkbox" class="fh-ui-button fh-ui-button-sm">Done</label>
+      </div>
     </div>
   </div>
 
-  <div class="fh-ui-snap-container">
-    <div class="fh-ui-snap-dots">
-      <a href="#hero" class="dot active" data-section="hero"></a>
-      <a href="#features" class="dot" data-section="features"></a>
-      <a href="#colors" class="dot" data-section="colors"></a>
-      <a href="#features-highlight" class="dot" data-section="features-highlight"></a>
-      <a href="#faq" class="dot" data-section="faq"></a>
-      <a href="#footer" class="dot" data-section="footer"></a>
+  <input type="checkbox" id="loader-overlay-checkbox" class="fh-ui-loader-checkbox" />
+  <div id="fh-ui-loader-overlay" role="status" aria-label="Loading preview">
+    <label for="loader-overlay-checkbox" class="fh-ui-close-overlay" aria-label="Dismiss loader"></label>
+    <div class="fh-ui-spinner lg"></div>
+    <label for="loader-overlay-checkbox" class="fh-ui-button fh-ui-button-sm">Dismiss Loader</label>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span>FatheadUI · MIT License · Pure CSS Design System</span>
+      <div class="site-links">
+        <a href="index.html" class="site-link">Overview</a>
+        <a href="components.html" class="site-link">Components</a>
+        <a href="documentation.html" class="site-link">Documentation</a>
+        <a href="https://github.com/daveymason/fathead-ui" class="site-link" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </div>
+  </footer>
 
-    <section id="hero" class="hero-section fh-ui-snap-section">
-      <h1 class="fh-ui-main-title">Fathead-UI</h1> 
-      <h4 class="fh-ui-subtitle">A futuristic, CSS-first framework. </h4>
-      <p class="fh-ui-description">Your Blueprint for Next-Gen Web Experiences</p>  
-      <div class="hero-cta">
-        <h4 class="fh-ui-section-subtitle">Add to your project:</h4>
-        <div class="code-snippet-box">
-          <pre><code id="copy-text-npm">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v0.4.1/dist/fathead-ui.min.css"&gt;</code></pre>
-          <button class="copy-button" data-clipboard-target="#copy-text-npm"><i class="fa-solid fa-copy"></i> Copy</button>
-        </div>
-        <div class="hero-cta-buttons">
-          <a href="components.html" class="fh-ui-button hero-action-button"><i class="fa-solid fa-compass"></i> Components</a>
-          <a href="https://github.com/daveymason/fathead-ui" target="_blank" class="fh-ui-button hero-action-button purple-btn"><i class="fa-brands fa-github"></i> Code</a>
-        </div>
-      </div>
-      <script>
-      // Copy button functionality
-      const copyButtons = document.querySelectorAll('.copy-button');
-      
-      copyButtons.forEach(button => {
-        button.addEventListener('click', async function() {
-          const targetSelector = this.dataset.clipboardTarget;
-          const textElement = document.querySelector(targetSelector);
-          
-          if (!textElement) {
-            console.error('No element found to copy from with selector:', targetSelector);
-            this.innerHTML = '<i class="fa-solid fa-times"></i> Error';
-            setTimeout(() => { this.innerHTML = '<i class="fa-solid fa-copy"></i> Copy'; }, 2000);
-            return;
-          }
-          
-          const textToCopy = textElement.textContent || textElement.innerText;
-          
-          try {
-            await navigator.clipboard.writeText(textToCopy);
-            
-            this.classList.add('copied');
-            const originalText = this.innerHTML;
-            this.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
-            
-            setTimeout(() => {
-              this.classList.remove('copied');
-              this.innerHTML = '<i class="fa-solid fa-copy"></i> Copy';
-            }, 2000);
-          } catch (err) {
-            console.error('Failed to copy: ', err);
-            this.innerHTML = '<i class="fa-solid fa-times"></i> Failed';
-            setTimeout(() => { this.innerHTML = '<i class="fa-solid fa-copy"></i> Copy'; }, 2000);
-          }
-        });
-      });
-
-      </script>
-    </section>
-
-    <section id="features" class="features-section fh-ui-snap-section">
-      <h2 class="fh-ui-section-title">Designed for the Modern Web</h2>
-      
-      <div class="features-grid">      <div class="fh-ui-info-card primary entry-top-left">
-        <i class="fa-solid fa-code fa-flip" style="--fa-animation-duration: 3s; --fa-flip-x: 1; --fa-flip-y: 0;"></i>
-        <h3>CSS-First Magic</h3>
-        <p>Interactive components built with CSS-first techniques. Minimal JavaScript dependencies means faster loading and better reliability.</p>
-      </div>
-
-      <div class="fh-ui-info-card accent entry-top">
-        <i class="fa-solid fa-lightbulb fa-fade" style="--fa-fade-opacity: 0.4; --fa-animation-duration: 1.5s;"></i>
-        <h3>Human-Centered Design</h3>
-        <p>Based on cognitive psychology principles and human-computer interaction research for optimal user experience.</p>
-      </div>
-
-      <div class="fh-ui-info-card secondary entry-top-right">
-        <i class="fa-solid fa-layer-group fa-bounce" style="--fa-bounce-height: 5px; --fa-animation-duration: 2s;"></i>
-        <h3>Golden Ratio Harmony</h3>
-        <p>Layout system based on the Fibonacci sequence (1.618 ratio) creates naturally pleasing visual proportions.</p>
-      </div>
-
-        <div class="fh-ui-info-card tertiary entry-bottom-left">
-            <i class="fa-solid fa-paintbrush" style="transform-origin: bottom center; animation: paintbrush-sweep 3s ease-in-out infinite;"></i>
-            <h3>Color Theory</h3>
-            <p>Colors are derived from mathematical relationships for harmonious and complementary color schemes.</p>
-        </div>
-
-        <div class="fh-ui-info-card quaternary entry-bottom">
-            <i class="fa-solid fa-shield-alt fa-beat" style="--fa-beat-scale: 1.1; --fa-animation-duration: 2s;"></i>
-            <h3>Accessibility First</h3>
-            <p>Built with accessibility in mind, ensuring all users can interact with your web applications.</p>
-        </div>
-
-        <div class="fh-ui-info-card quinary entry-bottom-right">
-            <i class="fa-solid fa-cog" style="--fa-animation-duration: 8s;"></i>
-            <h3>Customizable</h3>
-            <p>Easy to customize and extend with your own styles, making it a flexible choice for any project.</p>
-        </div>
-    </div>
-    </section>
-    <section id="colors" class="color-theory-section fh-ui-snap-section">
-      <h2 class="fh-ui-section-title">Color Theory & Mathematics</h2>
-      <p>Our color system is based on precise mathematical relationships:</p>
-      
-      <div class="color-showcase">
-        <div class="color-box primary">
-          <span>Primary Blue</span>
-          <code>#219EFF</code>
-        </div>
-        <div class="color-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-        <div class="color-box accent">
-          <span>Complementary Orange</span>
-          <code>#FF8A00</code>
-        </div>
-      </div>
-      
-      <p class="color-explanation">
-        Colors are mathematically derived using complementary color theory and the golden ratio for harmonic relationships between different UI elements.
-      </p>  
-    </section>
-    
-    <!-- Pure CSS Toast, Dialog & Loader demos (all zero-JS dismissible) -->
-    <input type="checkbox" id="demo-toast-checkbox" class="fh-ui-toast-checkbox">
-    <div class="fh-ui-toast" id="demo-toast" role="status">
-      <span>CSS-first toast notification — click ✕ to dismiss!</span>
-      <label for="demo-toast-checkbox" class="fh-ui-banner-close" aria-label="Dismiss toast">✕</label>
-    </div>
-    
-    <input type="checkbox" id="demo-dialog-checkbox" class="fh-ui-dialog-checkbox">
-    <div class="fh-ui-dialog" id="demo-dialog">
-      <div class="fh-ui-dialog-content">
-        <h3><i class="fa-solid fa-circle-info fa-beat-fade" style="color: #0066CC; --fa-beat-fade-opacity: 0.6; --fa-animation-duration: 2s;"></i> Pure CSS Dialog</h3>
-        <p>This modal dialog requires no JavaScript and works with the hidden checkbox technique.</p>
-        <div class="dialog-button-container" style="margin-top: var(--fh-lg); display: flex; justify-content: center;">
-          <label for="demo-dialog-checkbox" class="fh-ui-button">Return to Demo <i class="fa-solid fa-reply fa-fade"></i></label>
-        </div>
-      </div>
-      <label for="demo-dialog-checkbox" class="fh-ui-close-overlay" aria-label="Close dialog"></label>
-    </div>
-    
-    <input type="checkbox" id="loader-overlay-checkbox" class="fh-ui-loader-checkbox">
-    <div id="fh-ui-loader-overlay" role="status" aria-label="Loading">
-      <label for="loader-overlay-checkbox" class="fh-ui-close-overlay" aria-label="Dismiss loader"></label>
-      <div class="fh-ui-spinner xl"></div>
-      <label for="loader-overlay-checkbox" class="fh-ui-button fh-ui-button-sm">Dismiss Loader</label>
-    </div>
-    
-    <!-- Two-Column Section -->
-    <section id="features-highlight" class="fh-ui-snap-section">
-      <div class="fh-ui-container">
-        <div class="fh-ui-two-columns">
-          <div class="fh-ui-column-content" style="padding: var(--fh-lg) 0; display: flex; flex-direction: column; gap: var(--fh-md);">
-            <h2 class="fh-ui-section-title">Designed with Data</h2>
-            <p class="fh-ui-description">Every dimension in Fathead UI is calculated using the golden ratio (1.618), creating naturally pleasing proportions throughout the interface.</p>
-          </div>
-          <div class="fh-ui-card" style="padding: var(--fh-lg); border-radius: var(--fh-radius); box-shadow: 0 8px 32px rgba(0,0,0,0.1);">
-            <h3>Perfect Proportions</h3>
-            <p style="margin-top: var(--fh-md);">The golden ratio has been used throughout history in architecture, art, and design to create aesthetically pleasing compositions. We've applied this mathematical principle to every aspect of Fathead UI.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-    
-    <!-- Add a section divider -->
-    <div class="fh-ui-section-divider"></div>
-    
-    <!-- FAQ Section with CSS-only Accordion -->
-    <section id="faq" class="faq-section fh-ui-snap-section">
-      <div class="fh-ui-container">
-        <h2 class="fh-ui-section-title">Frequently Asked Questions</h2>
-        <p class="fh-ui-description">Everything you need to know about Fathead UI</p>
-        
-        <div class="fh-ui-css-accordion">
-          <div class="fh-ui-css-accordion-item">
-            <input type="checkbox" id="accordion-1" class="fh-ui-css-accordion-checkbox">
-            <label for="accordion-1" class="fh-ui-css-accordion-header">
-              How does Fathead UI implement the Golden Ratio?
-            </label>
-            <div class="fh-ui-css-accordion-content">
-              <p>Fathead UI systematically applies the golden ratio (1.618) to all spacing and sizing. Our CSS variables follow a precise mathematical progression: --fh-xs is the base divided by 1.618, while each larger size multiplies the previous by 1.618. This creates naturally harmonious proportions in margins, padding, font sizes, and component dimensions.</p>
-            </div>
-          </div>
-          
-          <div class="fh-ui-css-accordion-item">
-            <input type="checkbox" id="accordion-2" class="fh-ui-css-accordion-checkbox">
-            <label for="accordion-2" class="fh-ui-css-accordion-header">
-              What HCI principles guide Fathead UI's design?
-            </label>
-            <div class="fh-ui-css-accordion-content">
-              <p>Fathead UI is built on core Human-Computer Interaction principles including visibility of system status, user control and freedom, consistency, error prevention, recognition over recall, flexibility, and aesthetic minimalism. Our components focus on providing clear feedback, intuitive interaction patterns, and reducing cognitive load for users.</p>
-            </div>
-          </div>
-          
-          <div class="fh-ui-css-accordion-item">
-            <input type="checkbox" id="accordion-3" class="fh-ui-css-accordion-checkbox">
-            <label for="accordion-3" class="fh-ui-css-accordion-header">
-              How does Fathead UI ensure accessibility compliance?
-            </label>
-            <div class="fh-ui-css-accordion-content">
-              <p>Fathead UI prioritizes accessibility with WCAG 2.1 AA compliant color contrast ratios, semantic HTML structure, proper ARIA attributes, keyboard navigation support, and touch targets meeting minimum size requirements (44px). We also support reduced motion preferences and provide focus indicators for all interactive elements to ensure a truly inclusive experience.</p>
-            </div>
-          </div>
-          
-          <div class="fh-ui-css-accordion-item">
-            <input type="checkbox" id="accordion-4" class="fh-ui-css-accordion-checkbox">
-            <label for="accordion-4" class="fh-ui-css-accordion-header">
-              Why is Fathead UI considered a CSS-first framework?
-            </label>
-            <div class="fh-ui-css-accordion-content">
-              <p>Fathead UI achieves interactivity primarily through CSS techniques like the checkbox hack, CSS variables, and modern selectors rather than relying on JavaScript. This approach results in faster load times, better performance, reduced dependencies, and improved reliability. Even complex components like accordions, modals, and tooltips are implemented with pure CSS.</p>
-            </div>
-          </div>
-          
-          <div class="fh-ui-css-accordion-item">
-            <input type="checkbox" id="accordion-5" class="fh-ui-css-accordion-checkbox">
-            <label for="accordion-5" class="fh-ui-css-accordion-header">
-              How does color theory influence Fathead UI's design system?
-            </label>
-            <div class="fh-ui-css-accordion-content">
-              <p>Our color system is based on mathematical relationships between complementary colors. The primary blue (#219EFF) and complementary orange (#FF8A00) form the foundation, with secondary colors derived using golden ratio proportions. This creates harmonious color schemes that maintain appropriate contrast ratios while establishing visual hierarchy and emotional resonance.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    
-    <!-- Wave Divider -->
-    <div class="fh-ui-wave-divider">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-        <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25"></path>
-        <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5"></path>
-        <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z"></path>
-      </svg>
-    </div>
-
-    <!-- Footer now includes "See it in Action" and is a single snap section -->
-    <footer id="footer" class="fh-ui-footer fh-ui-snap-section">
-      <div class="see-it-in-action-wrapper">
-        <h2 class="fh-ui-section-title">See It In Action</h2>
-        <div class="demo-controls">
-          <label for="demo-toast-checkbox" class="fh-ui-button"><i class="fa-solid fa-bell fa-shake"></i> Show Toast</label>
-          <label for="demo-dialog-checkbox" class="fh-ui-button"><i class="fa-solid fa-message fa-beat"></i> Open Dialog</label>
-          <label for="loader-overlay-checkbox" class="fh-ui-button"><i class="fa-solid fa-spinner fa-spin"></i> Show Loader</label>
-        </div>
-        <div class="spinner-showcase">
-          <div class="fh-ui-spinner sm"></div>
-          <div class="fh-ui-spinner"></div>
-          <div class="fh-ui-spinner lg"></div>
-          <div class="fh-ui-spinner xl"></div>
-        </div>
-      </div>
-
-      <div class="actual-footer-content" style="margin-bottom: 3%">
-        <div class="fh-ui-container">
-          <div class="footer-content">
-            <div class="footer-logo">
-              <h3>Fathead UI</h3>
-              <p>Pure CSS Framework</p>
-            </div>
-            
-            <div class="footer-links">
-              <h4>Explore</h4>
-              <a href="index.html">Home</a>
-              <a href="components.html">Components</a>
-              <a href="documentation.html">Documentation</a>
-            </div>
-            
-            <div class="footer-links">
-              <h4>Follow</h4>
-              <a href="https://github.com/daveymason/fathead-ui" target="_blank"><i class="fab fa-github fa-bounce"></i> GitHub</a>
-              <a href="https://fatheadsolutions.com" target="_blank"><i class="fas fa-globe fa-spin-pulse"></i> Website</a>
-              <a href="documentation.html"><i class="fas fa-book fa-flip"></i> Docs</a>
-            </div>
-          </div>
-          
-          <div class="footer-bottom">
-            <p>&copy; 2025 Fathead UI. - https://fatheadsolutions.com </p>
-          </div>
-        </div>
-      </div>
-    </footer>
-  </div><!-- End of snap container -->
-  <a href="components.html" class="floating-link">Library <i class="fa-solid fa-arrow-right"></i></a>
-
-  <!-- Required minimal JS for copy functionality -->  
   <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      // Scroll snap navigation dots functionality
-      const sections = document.querySelectorAll('.fh-ui-snap-section');
-      const dots = document.querySelectorAll('.fh-ui-snap-dots .dot');
-      const snapContainer = document.querySelector('.fh-ui-snap-container');
-      
-      // Add click events to dots
-      dots.forEach(dot => {
-        dot.addEventListener('click', (e) => {
-          e.preventDefault();
-          const targetId = dot.getAttribute('href');
-          const targetSection = document.querySelector(targetId);
-          if (targetSection) {
-            targetSection.scrollIntoView({ behavior: 'smooth' });
-          }
-        });
-      });
-      
-      // Update active dot on scroll
-      const observerOptions = {
-        root: snapContainer,
-        rootMargin: '-50% 0px',
-        threshold: 0
-      };
-      
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const sectionId = entry.target.id;
-            // Update active dot
-            dots.forEach(dot => {
-              const dotSection = dot.getAttribute('href').substring(1);
-              if (dotSection === sectionId) {
-                dot.classList.add('active');
-              } else {
-                dot.classList.remove('active');
-              }
-            });
-            
-            // Add animations to section
-            entry.target.classList.add('active-section');
-          }
-        });
-      }, observerOptions);
-      
-      // Observe all sections
-      sections.forEach(section => {
-        observer.observe(section);
-      });
-      
-      // Theme switcher persistence
-      const themeToggle = document.getElementById('theme-toggle');
-      const body = document.querySelector('body');
-      
-      // Load saved theme preference
-      const savedTheme = localStorage.getItem('fathead-theme');
-      if (savedTheme) {
-        body.setAttribute('data-theme', savedTheme);
-        themeToggle.checked = (savedTheme === 'dark');
-      }
-      
-      // Toggle theme and save preference
-      themeToggle.addEventListener('change', () => {
-        const newTheme = themeToggle.checked ? 'dark' : 'light';
-        body.setAttribute('data-theme', newTheme);
-        localStorage.setItem('fathead-theme', newTheme);
-      });
+    const body = document.body;
+    const toggle = document.getElementById("theme-toggle");
+    const label = document.getElementById("theme-label");
+    function setTheme(theme) {
+      body.setAttribute("data-theme", theme);
+      label.textContent = theme === "dark" ? "Light" : "Dark";
+    }
+    const saved = localStorage.getItem("fh-site-theme");
+    if (saved === "dark" || saved === "light") setTheme(saved);
+    toggle.addEventListener("click", () => {
+      const next = body.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      setTheme(next);
+      localStorage.setItem("fh-site-theme", next);
+    });
+
+    const copyBtn = document.getElementById("copy-install");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById("install-code").textContent);
+        copyBtn.textContent = "Copied";
+        setTimeout(() => { copyBtn.textContent = "Copy"; }, 1600);
+      } catch {}
     });
   </script>
 </body>

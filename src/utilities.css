@@ -64,16 +64,18 @@
     border: 1px solid var(--fh-glass-border);
   }
   .theme-toggle-label::after {
-    content: "🌙";
+    content: "";
     position: absolute;
-    left: 6px;
-    top: 3px;
-    font-size: 16px;
+    left: 4px;
+    top: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--fh-primary);
     transition: transform var(--fh-transition);
   }
   .theme-toggle-checkbox:checked ~ .theme-toggle-label::after {
-    content: "☀️";
-    transform: translateX(26px);
+    transform: translateX(28px);
   }
 
   @keyframes fh-fade-in {

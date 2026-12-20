@@ -419,13 +419,13 @@ async function runBrowserChecks() {
     await evalJS(`document.querySelector('#fh-ui-loader-overlay .fh-ui-button').click()`);
     assert.equal(await evalJS(`getComputedStyle(document.getElementById("fh-ui-loader-overlay")).display`), "none", "Loader overlay did not dismiss");
 
-    const navRight = await evalJS(`Math.round(document.querySelector(".fh-ui-navbar .nav-links").getBoundingClientRect().right)`);
+    const navRight = await evalJS(`Math.round(document.querySelector(".site-links").getBoundingClientRect().right)`);
     assert.ok(navRight <= 1366, `index.html navbar links clipped off-screen: right=${navRight}`);
 
     // --- Test documentation.html ---
     await send("Page.navigate", { url: `http://127.0.0.1:${port}/documentation.html` });
     await sleep(300);
-    const docCardW = await evalJS(`Math.round(document.querySelector("#getting-started .fh-ui-card").getBoundingClientRect().width)`);
+    const docCardW = await evalJS(`Math.round(document.querySelector("#getting-started").getBoundingClientRect().width)`);
     assert.ok(docCardW >= 500, `documentation.html card collapsed to ${docCardW}px!`);
 
     // --- Also sanity check demo/v02-showcase.html ---

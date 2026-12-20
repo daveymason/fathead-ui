@@ -3,1300 +3,234 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
-  <title>Fathead UI – Documentation</title>
-  <meta name="description" content="Get started with Fathead UI: installation, theming, golden-ratio design tokens, CSS-first interactive components, accessibility notes, and customization guides." />
-  <meta name="theme-color" content="#219EFF" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Documentation — FatheadUI</title>
+  <meta name="description" content="Technical documentation for FatheadUI: installation, @layer cascade, golden ratio tokens, color-mix theming, zero-JS interactive contracts, strict CSP, and fathead-ui-mcp." />
+  <link rel="icon" href="./favicon.ico" />
   <link rel="stylesheet" href="./dist/fathead-ui.min.css" />
-  <link rel="stylesheet" href="./demo/demo.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="./demo/site.css" />
 </head>
 <body class="fh-ui" data-theme="light">
-  <input type="checkbox" id="theme-toggle" class="theme-toggle-checkbox" aria-label="Toggle light and dark mode">
-  <label for="theme-toggle" class="theme-toggle-label" title="Toggle light/dark mode"></label>
-  <div class="fh-ui-navbar">
-    <a href="index.html" class="logo">Fathead UI</a>
-    <div class="nav-links">
-      <a href="index.html" class="nav-link">Home</a>
-      <a href="components.html" class="nav-link">Components</a>
-      <a href="documentation.html" class="nav-link active">Docs</a>
-    </div>
-  </div>
-  
-  <div class="fh-ui-snap-container">
-    <div class="fh-ui-snap-dots">
-      <a href="#getting-started" class="dot active" data-section="getting-started"></a>
-      <a href="#components" class="dot" data-section="components"></a>
-      <a href="#tables" class="dot" data-section="tables"></a>
-      <a href="#tabs-accordion" class="dot" data-section="tabs-accordion"></a>
-      <a href="#dropdown-pagination" class="dot" data-section="dropdown-pagination"></a>
-      <a href="#progress" class="dot" data-section="progress"></a>
-      <a href="#utilities" class="dot" data-section="utilities"></a>
-      <a href="#spacing" class="dot" data-section="spacing"></a>
-      <a href="#hci" class="dot" data-section="hci"></a>
-      <a href="#customization" class="dot" data-section="customization"></a>
-    </div>
-    
-    <div class="fh-ui-components-layout">
-      <aside class="fh-ui-components-sidebar">
-        <h3>Documentation</h3>
-        <p style="margin:0 0 0.75rem;"><a href="components.html" class="fh-ui-button fh-ui-button-sm" style="width:100%;">Browse Components →</a></p>
-        <ul>
-          <li><a href="#getting-started"><i class="fas fa-rocket"></i> Getting Started</a></li>
-          <li><a href="#components"><i class="fas fa-puzzle-piece"></i> Components</a></li>
-          <li><a href="#tables"><i class="fas fa-table"></i> Tables</a></li>
-          <li><a href="#tabs-accordion"><i class="fas fa-folder"></i> Tabs & Accordion</a></li>
-          <li><a href="#dropdown-pagination"><i class="fas fa-caret-square-down"></i> Dropdown & Pagination</a></li>
-          <li><a href="#progress"><i class="fas fa-tasks"></i> Progress & Breadcrumbs</a></li>
-          <li><a href="#utilities"><i class="fas fa-tools"></i> Utility Classes</a></li>
-          <li><a href="#spacing"><i class="fas fa-ruler-combined"></i> Golden Ratio & Spacing</a></li>
-          <li><a href="#hci"><i class="fas fa-universal-access"></i> HCI & Accessibility</a></li>
-          <li><a href="#customization"><i class="fas fa-paint-brush"></i> Customization</a></li>
-        </ul>
-      </aside>    <main>
-      <section id="getting-started" class="fh-ui-snap-section">
-        <div class="fh-ui-card" style="margin-bottom: var(--fh-lg);">
-          <h2><i class="fas fa-rocket fa-beat-fade" style="--fa-beat-fade-opacity: 0.5; --fa-animation-duration: 2s;"></i> Getting Started</h2>
-          <div class="fh-ui-divider primary"></div>
-          
-          <div class="fh-ui-alert fh-ui-alert-info">
-            <div class="fh-ui-alert-icon">
-              <i class="fa-solid fa-circle-info"></i>
-            </div>
-            <div class="fh-ui-alert-content">
-              <h4 class="fh-ui-alert-title">Quick Setup</h4>
-              <p class="fh-ui-alert-text">Add the stylesheet link below to your HTML and wrap your content in a <code>fh-ui</code> class.</p>
-            </div>
-          </div>
-          
-          <div class="code-snippet" style="margin: var(--fh-lg) 0;">
-            <h4>Add to your project:</h4>
-            <pre>&lt;link rel="stylesheet" href="https://daveymason.github.io/fathead-ui/fathead-ui.css" /&gt;</pre>
-            <button class="copy-btn">Copy</button>
-          </div>
-          
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--fh-md); margin-top: var(--fh-lg);">
-            <div class="fh-ui-info-card primary">
-              <i class="fas fa-server fa-fade"></i>
-              <h4>Simple Installation</h4>
-              <p>Just add the stylesheet link to the head of your HTML document.</p>
-            </div>
-            
-            <div class="fh-ui-info-card accent">
-              <i class="fas fa-palette fa-flip" style="--fa-animation-duration: 3s;"></i>
-              <h4>Theme Support</h4>
-              <p>Wrap your app in <code>&lt;body class=&quot;fh-ui&quot; data-theme=&quot;light&quot;&gt;</code> for theming.</p>
-            </div>
-          </div>
-          
-          <div class="fh-ui-form-group" style="margin-top: var(--fh-lg);">
-            <label class="fh-ui-form-label">Try Light/Dark Mode</label>
-            <div class="fh-ui-switch">
-              <input type="checkbox" id="try-dark-mode-switch" class="fh-ui-switch-input" />
-              <span class="fh-ui-switch-slider"></span>
-              <label for="try-dark-mode-switch">Toggle Dark Mode</label>
-            </div>
-            <div class="fh-ui-form-help">Click to see how Fathead UI adapts to different themes</div>
-          </div>
-        </div>
-      </section>
-      
-      <section id="components" class="fh-ui-snap-section">
-        <div class="fh-ui-card" style="margin-bottom: var(--fh-lg);">
-          <h2><i class="fas fa-puzzle-piece fa-bounce" style="--fa-bounce-height: 4px; --fa-animation-duration: 2s;"></i> Components</h2>
-          <div class="fh-ui-divider accent"></div>
-          
-          <p style="margin: var(--fh-md) 0;">Explore our collection of CSS-first UI components designed for modern web applications:</p>
-          
-          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--fh-md); margin: var(--fh-lg) 0;">
-            <!-- Navigation Component -->
-            <div class="fh-ui-card" style="padding: var(--fh-md); transition: all 0.3s;">
-              <div style="display: flex; align-items: center; margin-bottom: var(--fh-xs);">
-                <i class="fas fa-bars" style="margin-right: var(--fh-xs); color: var(--fh-primary);"></i>
-                <h4>Navbar</h4>
-              </div>
-              <code>.fh-ui-navbar</code>
-              <p style="font-size: 0.9em; margin-top: var(--fh-xs);">Responsive, sticky, glassmorphic navigation bar.</p>
-            </div>
-            
-            <!-- Button Component -->
-            <div class="fh-ui-card" style="padding: var(--fh-md); transition: all 0.3s;">
-              <div style="display: flex; align-items: center; margin-bottom: var(--fh-xs);">
-                <i class="fas fa-square" style="margin-right: var(--fh-xs); color: var(--fh-accent);"></i>
-                <h4>Button</h4>
-              </div>
-              <code>.fh-ui-button</code>
-              <div style="margin-top: var(--fh-xs);">
-                <button class="fh-ui-button" style="font-size: 0.8em; padding: 5px 10px;">Example</button>
-              </div>
-            </div>
-            
-            <!-- Card Component -->
-            <div class="fh-ui-card" style="padding: var(--fh-md); transition: all 0.3s;">
-              <div style="display: flex; align-items: center; margin-bottom: var(--fh-xs);">
-                <i class="fas fa-credit-card" style="margin-right: var(--fh-xs); color: var(--fh-secondary);"></i>
-                <h4>Card</h4>
-              </div>
-              <code>.fh-ui-card</code>
-              <p style="font-size: 0.9em; margin-top: var(--fh-xs);">Glassmorphism, shadow, and hover effects.</p>
-            </div>
-            
-            <!-- Sidebar Component -->
-            <div class="fh-ui-card" style="padding: var(--fh-md); transition: all 0.3s;">
-              <div style="display: flex; align-items: center; margin-bottom: var(--fh-xs);">
-                <i class="fas fa-columns" style="margin-right: var(--fh-xs); color: var(--fh-primary);"></i>
-                <h4>Sidebar</h4>
-              </div>
-              <code>.fh-ui-sidebar</code>
-              <p style="font-size: 0.9em; margin-top: var(--fh-xs);">Vertical navigation, glassmorphic, responsive.</p>
-            </div>
-            
-            <!-- Hero Section Component -->
-            <div class="fh-ui-card" style="padding: var(--fh-md); transition: all 0.3s;">
-              <div style="display: flex; align-items: center; margin-bottom: var(--fh-xs);">
-                <i class="fas fa-mountain" style="margin-right: var(--fh-xs); color: var(--fh-accent);"></i>
-                <h4>Hero Section</h4>
-              </div>
-              <code>.hero-section</code>
-              <p style="font-size: 0.9em; margin-top: var(--fh-xs);">Large, gradient, animated intro section.</p>
-            </div>
-            
-            <!-- Code Snippet Component -->
-            <div class="fh-ui-card" style="padding: var(--fh-md); transition: all 0.3s;">
-              <div style="display: flex; align-items: center; margin-bottom: var(--fh-xs);">
-                <i class="fas fa-code" style="margin-right: var(--fh-xs); color: var(--fh-secondary);"></i>
-                <h4>Code Snippet</h4>
-              </div>
-              <code>.code-snippet</code>
-              <p style="font-size: 0.9em; margin-top: var(--fh-xs);">Highlighted code with copy button.</p>
-            </div>
-            
-            <!-- Floating Link Component -->
-            <div class="fh-ui-card" style="padding: var(--fh-md); transition: all 0.3s;">
-              <div style="display: flex; align-items: center; margin-bottom: var(--fh-xs);">
-                <i class="fas fa-link" style="margin-right: var(--fh-xs); color: var(--fh-primary);"></i>
-                <h4>Floating Link</h4>
-              </div>
-              <code>.floating-link</code>
-              <p style="font-size: 0.9em; margin-top: var(--fh-xs);">Fixed, glassy, animated call-to-action.</p>
-            </div>
-            
-            <!-- Alert/Feedback Component -->
-            <div class="fh-ui-card" style="padding: var(--fh-md); transition: all 0.3s;">
-              <div style="display: flex; align-items: center; margin-bottom: var(--fh-xs);">
-                <i class="fas fa-bell" style="margin-right: var(--fh-xs); color: var(--fh-accent);"></i>
-                <h4>Alert/Feedback</h4>
-              </div>
-              <code>.fh-ui-feedback</code>
-              <p style="font-size: 0.9em; margin-top: var(--fh-xs);">Accessible, animated info banners.</p>
-            </div>
-          </div>
-          
-          <div class="fh-ui-alert fh-ui-alert-success" style="margin-top: var(--fh-md);">
-            <div class="fh-ui-alert-icon">
-              <i class="fa-solid fa-check-circle"></i>
-            </div>
-            <div class="fh-ui-alert-content">
-              <h4 class="fh-ui-alert-title">Ready to Use</h4>
-              <p class="fh-ui-alert-text">All components work out of the box with minimal markup. Visit the <a href="components.html" style="color: inherit; text-decoration: underline;">Components page</a> for detailed examples.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-      
-      <section id="tables" class="fh-ui-snap-section">
-        <div class="fh-ui-card" style="margin-bottom: var(--fh-lg);">
-          <h2><i class="fas fa-table fa-flip" style="--fa-animation-duration: 3s;"></i> Tables</h2>
-          <div class="fh-ui-divider primary"></div>
-          
-          <p style="margin: var(--fh-md) 0;">Present data elegantly with Fathead UI's glassmorphic tables:</p>
-          
-          <div style="margin: var(--fh-lg) 0; overflow-x: auto;">
-            <table class="fh-ui-table">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Component</th>
-                  <th>Usage</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>1</td>
-                  <td>Tables</td>
-                  <td><code>.fh-ui-table</code></td>
-                  <td><span class="fh-ui-badge" style="background: var(--fh-primary); color: white;">New</span></td>
-                </tr>
-                <tr>
-                  <td>2</td>
-                  <td>Striped Tables</td>
-                  <td><code>.fh-ui-table-striped</code></td>
-                  <td><span class="fh-ui-badge" style="background: var(--fh-primary); color: white;">New</span></td>
-                </tr>
-                <tr>
-                  <td>3</td>
-                  <td>Compact Tables</td>
-                  <td><code>.fh-ui-table-compact</code></td>
-                  <td><span class="fh-ui-badge" style="background: var(--fh-primary); color: white;">New</span></td>
-                </tr>
-                <tr>
-                  <td>4</td>
-                  <td>Responsive Tables</td>
-                  <td><code>.fh-ui-table-responsive</code></td>
-                  <td><span class="fh-ui-badge" style="background: var(--fh-primary); color: white;">New</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          
-          <div class="fh-ui-alert fh-ui-alert-info" style="margin: var(--fh-md) 0;">
-            <div class="fh-ui-alert-icon">
-              <i class="fas fa-info-circle"></i>
-            </div>
-            <div class="fh-ui-alert-content">
-              <h4 class="fh-ui-alert-title">Responsive by Default</h4>
-              <p class="fh-ui-alert-text">All tables become horizontally scrollable on small screens when using <code>.fh-ui-table-responsive</code>.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-      
-      <section id="tabs-accordion" class="fh-ui-snap-section">
-        <div class="fh-ui-card" style="margin-bottom: var(--fh-lg);">
-          <h2><i class="fas fa-folder-open fa-bounce" style="--fa-bounce-start-scale: 1; --fa-bounce-jump-scale: 1.05; --fa-animation-duration: 2s;"></i> Tabs & Accordion</h2>
-          <div class="fh-ui-divider accent"></div>
-          
-          <div style="margin: var(--fh-md) 0;">
-            <h4><i class="fas fa-folder"></i> Tabs</h4>
-            <div class="fh-ui-tabs">
-              <div class="fh-ui-tabs-nav">
-                <div class="fh-ui-tab-item active">First Tab</div>
-                <div class="fh-ui-tab-item">Second Tab</div>
-                <div class="fh-ui-tab-item">Third Tab</div>
-              </div>
-              <div class="fh-ui-tabs-content">
-                <div class="fh-ui-tab-pane active">
-                  <h5>Tab Content 1</h5>
-                  <p>This is the content of the first tab. Tabs use elegant transitions when switching between content.</p>
-                </div>
-                <div class="fh-ui-tab-pane">
-                  <h5>Tab Content 2</h5>
-                  <p>This is the content of the second tab. Tabs maintain consistent height to prevent layout shifts.</p>
-                </div>
-                <div class="fh-ui-tab-pane">
-                  <h5>Tab Content 3</h5>
-                  <p>This is the content of the third tab. All animations follow the Fathead UI cubic-bezier curve.</p>
-                </div>
-              </div>
-            </div>
-            
-            <div class="code-snippet" style="margin-top: var(--fh-sm);">
-              <pre>&lt;div class="fh-ui-tabs"&gt;
-  &lt;div class="fh-ui-tabs-nav"&gt;
-    &lt;div class="fh-ui-tab-item active"&gt;First Tab&lt;/div&gt;
-    &lt;div class="fh-ui-tab-item"&gt;Second Tab&lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class="fh-ui-tabs-content"&gt;
-    &lt;div class="fh-ui-tab-pane active"&gt;Tab 1 content&lt;/div&gt;
-    &lt;div class="fh-ui-tab-pane"&gt;Tab 2 content&lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</pre>
-            </div>
-          </div>
-          
-          <h4 style="margin-top: var(--fh-xl);"><i class="fas fa-magic"></i> CSS-Only Tabs</h4>
-          <p>Pure CSS tabs without JavaScript using the hidden radio input technique:</p>
-          
-          <div class="fh-ui-css-tabs">
-            <input type="radio" id="css-tab1" class="fh-ui-css-tab-input" name="css-tabs" checked>
-            <label for="css-tab1" class="fh-ui-css-tab-label">First Tab</label>
-            <div class="fh-ui-css-tab-content">
-              <h5>CSS-Only Tab Content 1</h5>
-              <p>This tab functionality works entirely without JavaScript using the CSS :checked selector. Perfect for lightweight implementations.</p>
-            </div>
-            
-            <input type="radio" id="css-tab2" class="fh-ui-css-tab-input" name="css-tabs">
-            <label for="css-tab2" class="fh-ui-css-tab-label">Second Tab</label>
-            <div class="fh-ui-css-tab-content">
-              <h5>CSS-Only Tab Content 2</h5>
-              <p>CSS-only tabs eliminate the need for JavaScript, improving performance and reducing dependencies while maintaining all functionality.</p>
-            </div>
-            
-            <input type="radio" id="css-tab3" class="fh-ui-css-tab-input" name="css-tabs">
-            <label for="css-tab3" class="fh-ui-css-tab-label">Third Tab</label>
-            <div class="fh-ui-css-tab-content">
-              <h5>CSS-Only Tab Content 3</h5>
-              <p>Using hidden radio inputs ensures only one tab can be active at a time, maintaining proper tab behavior.</p>
-            </div>
-          </div>
+  <header class="fh-ui-navbar">
+    <div class="site-nav">
+      <div class="fh-ui-flex fh-ui-items-center fh-ui-gap-sm">
+        <button type="button" class="fh-ui-button fh-ui-button-sm ghost site-mobile-btn" popovertarget="docs-mobile-nav" aria-label="Open documentation menu">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" /></svg>
+          <span>Menu</span>
+        </button>
+        <a href="index.html" class="site-brand">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+            <line x1="14.2" y1="4.5" x2="14.2" y2="19.5" />
+            <line x1="14.2" y1="11.8" x2="21.5" y2="11.8" />
+          </svg>
+          <span>FatheadUI</span>
+          <span class="fh-ui-code">v0.5.0</span>
+        </a>
+      </div>
 
-          <h4 style="margin-top: var(--fh-xl);"><i class="fas fa-chevron-down"></i> Accordion</h4>
-          
-          <div style="margin: var(--fh-lg) 0;">
-            <div class="fh-ui-accordion">
-              <div class="fh-ui-accordion-item">
-                <div class="fh-ui-accordion-header">First Item</div>
-                <div class="fh-ui-accordion-body">
-                  <p>This is the content of the first accordion item. Accordions are perfect for FAQ sections and content that needs to be progressively disclosed.</p>
-                </div>
-              </div>
-              <div class="fh-ui-accordion-item">
-                <div class="fh-ui-accordion-header active">Second Item (Open)</div>
-                <div class="fh-ui-accordion-body active">
-                  <p>This accordion item starts open. You can set any item to be open by default by adding the <code>active</code> class to both the header and body elements.</p>
-                  <p>Accordions automatically adjust their height based on content.</p>
-                </div>
-              </div>
-              <div class="fh-ui-accordion-item">
-                <div class="fh-ui-accordion-header">Third Item</div>
-                <div class="fh-ui-accordion-body">
-                  <p>This is the content of the third accordion item.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <h4 style="margin-top: var(--fh-xl);"><i class="fas fa-magic"></i> CSS-Only Accordion</h4>
-        <p>Pure CSS accordion without JavaScript using the hidden checkbox technique:</p>
-        
-        <div class="fh-ui-css-accordion">
-          <div class="fh-ui-css-accordion-item">
-            <input type="checkbox" id="css-accordion-1" class="fh-ui-css-accordion-checkbox" checked>
-            <label for="css-accordion-1" class="fh-ui-css-accordion-header">
-              First Accordion Item (Open)
-            </label>
-            <div class="fh-ui-css-accordion-content">
-              <p>This is a CSS-only accordion that uses hidden checkboxes and labels to control visibility. No JavaScript required!</p>
-            </div>
-          </div>
-          
-          <div class="fh-ui-css-accordion-item">
-            <input type="checkbox" id="css-accordion-2" class="fh-ui-css-accordion-checkbox">
-            <label for="css-accordion-2" class="fh-ui-css-accordion-header">
-              Second Accordion Item
-            </label>
-            <div class="fh-ui-css-accordion-content">
-              <p>This accordion implementation is lightweight and works on all browsers that support CSS transitions and the :checked pseudo-class.</p>
-            </div>
-          </div>
-          
-          <div class="fh-ui-css-accordion-item">
-            <input type="checkbox" id="css-accordion-3" class="fh-ui-css-accordion-checkbox">
-            <label for="css-accordion-3" class="fh-ui-css-accordion-header">
-              Third Accordion Item
-            </label>
-            <div class="fh-ui-css-accordion-content">
-              <p>Multiple accordion items can be open simultaneously with this implementation, providing flexible content exploration.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-      
-      <section id="dropdown-pagination" class="fh-ui-snap-section">
-        <div class="fh-ui-card" style="margin-bottom: var(--fh-lg);">
-          <h2><i class="fas fa-caret-square-down fa-flip" style="--fa-flip-x: 1; --fa-animation-duration: 2.5s;"></i> Dropdown & Pagination</h2>
-          <div class="fh-ui-divider secondary"></div>
-          
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--fh-md); margin: var(--fh-md) 0;">
-            <!-- Dropdown Examples -->
-            <div>
-              <h4><i class="fas fa-caret-down"></i> Dropdowns</h4>
-              <div style="margin: var(--fh-md) 0; display: flex; gap: var(--fh-md); flex-wrap: wrap;">
-                <div class="fh-ui-dropdown">
-                  <div class="fh-ui-dropdown-toggle">
-                    <i class="fas fa-sliders-h"></i> Settings
-                  </div>
-                  <div class="fh-ui-dropdown-menu">
-                    <a href="#" class="fh-ui-dropdown-item">Profile</a>
-                    <a href="#" class="fh-ui-dropdown-item">Preferences</a>
-                    <div class="fh-ui-dropdown-divider"></div>
-                    <a href="#" class="fh-ui-dropdown-item">Sign Out</a>
-                  </div>
-                </div>
-                
-                <div class="fh-ui-dropdown fh-ui-dropdown-right">
-                  <div class="fh-ui-dropdown-toggle">
-                    Right Aligned
-                  </div>
-                  <div class="fh-ui-dropdown-menu">
-                    <a href="#" class="fh-ui-dropdown-item">Option 1</a>
-                    <a href="#" class="fh-ui-dropdown-item">Option 2</a>
-                  </div>
-                </div>
-              </div>
-              
-              <h4 style="margin-top: var(--fh-lg);"><i class="fas fa-magic"></i> CSS-Only Dropdown</h4>
-              <p>Pure CSS dropdown without JavaScript:</p>
-              
-              <div class="fh-ui-css-dropdown">
-                <input type="checkbox" id="css-dropdown" class="fh-ui-css-dropdown-checkbox">
-                <label for="css-dropdown" class="fh-ui-css-dropdown-toggle">
-                  <i class="fas fa-cog"></i> CSS-Only Menu
-                </label>
-                <div class="fh-ui-css-dropdown-menu">
-                  <a href="#" class="fh-ui-css-dropdown-item">Settings</a>
-                  <a href="#" class="fh-ui-css-dropdown-item">Account</a>
-                  <div class="fh-ui-css-dropdown-divider"></div>
-                  <a href="#" class="fh-ui-css-dropdown-item">Help</a>
-                  <a href="#" class="fh-ui-css-dropdown-item">Log Out</a>
-                </div>
-              </div>
-              
-              <p style="margin-top: var(--fh-md); font-size: 0.9em; color: var(--fh-text-secondary);">Click on dropdowns to toggle them</p>
-            </div>
-            
-            <!-- Pagination Examples -->
-            <div>
-              <h4><i class="fas fa-ellipsis-h"></i> Pagination</h4>
-              <div style="margin: var(--fh-md) 0;">
-                <div class="fh-ui-pagination">
-                  <a href="#" class="fh-ui-pagination-item disabled">
-                    <i class="fas fa-chevron-left"></i>
-                  </a>
-                  <a href="#" class="fh-ui-pagination-item active">1</a>
-                  <a href="#" class="fh-ui-pagination-item">2</a>
-                  <a href="#" class="fh-ui-pagination-item">3</a>
-                  <span class="fh-ui-pagination-item">...</span>
-                  <a href="#" class="fh-ui-pagination-item">10</a>
-                  <a href="#" class="fh-ui-pagination-item">
-                    <i class="fas fa-chevron-right"></i>
-                  </a>
-                </div>
-              </div>
-              
-              <div style="margin-top: var(--fh-md);">
-                <h5>Small Pagination</h5>
-                <div class="fh-ui-pagination fh-ui-pagination-sm">
-                  <a href="#" class="fh-ui-pagination-item">
-                    <i class="fas fa-chevron-left"></i>
-                  </a>
-                  <a href="#" class="fh-ui-pagination-item">1</a>
-                  <a href="#" class="fh-ui-pagination-item active">2</a>
-                  <a href="#" class="fh-ui-pagination-item">3</a>
-                  <a href="#" class="fh-ui-pagination-item">
-                    <i class="fas fa-chevron-right"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      
-      <section id="progress" class="fh-ui-snap-section">
-        <div class="fh-ui-card" style="margin-bottom: var(--fh-lg);">
-          <h2><i class="fas fa-tasks fa-beat" style="--fa-beat-scale: 1.1; --fa-animation-duration: 2s;"></i> Progress & Breadcrumbs</h2>
-          <div class="fh-ui-divider primary"></div>
-          
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--fh-lg); margin: var(--fh-md) 0;">
-            <!-- Progress Bars -->
-            <div>
-              <h4><i class="fas fa-sliders-h"></i> Progress Bars</h4>
-              
-              <div class="fh-ui-progress-labeled">
-                <div class="fh-ui-progress-label">
-                  <span>Default Progress</span>
-                  <span class="fh-ui-progress-value">65%</span>
-                </div>
-                <div class="fh-ui-progress">
-                  <div class="fh-ui-progress-bar" style="width: 65%"></div>
-                </div>
-              </div>
-              
-              <div class="fh-ui-progress-labeled" style="margin-top: var(--fh-md);">
-                <div class="fh-ui-progress-label">
-                  <span>Success Progress</span>
-                  <span class="fh-ui-progress-value">80%</span>
-                </div>
-                <div class="fh-ui-progress">
-                  <div class="fh-ui-progress-bar fh-ui-progress-bar-success" style="width: 80%"></div>
-                </div>
-              </div>
-              
-              <div class="fh-ui-progress-labeled" style="margin-top: var(--fh-md);">
-                <div class="fh-ui-progress-label">
-                  <span>Warning Progress</span>
-                  <span class="fh-ui-progress-value">45%</span>
-                </div>
-                <div class="fh-ui-progress">
-                  <div class="fh-ui-progress-bar fh-ui-progress-bar-warning" style="width: 45%"></div>
-                </div>
-              </div>
-              
-              <div class="fh-ui-progress-labeled" style="margin-top: var(--fh-md);">
-                <div class="fh-ui-progress-label">
-                  <span>Animated Progress</span>
-                  <span class="fh-ui-progress-value">50%</span>
-                </div>
-                <div class="fh-ui-progress">
-                  <div class="fh-ui-progress-bar fh-ui-progress-striped fh-ui-progress-animated" style="width: 50%"></div>
-                </div>
-              </div>
-            </div>
-            
-            <!-- Breadcrumbs -->
-            <div>
-              <h4><i class="fas fa-map-signs"></i> Breadcrumbs</h4>
-              
-              <div style="margin: var(--fh-md) 0;">
-                <div class="fh-ui-breadcrumbs">
-                  <div class="fh-ui-breadcrumb-item">
-                    <a href="#"><i class="fas fa-home"></i> Home</a>
-                  </div>
-                  <div class="fh-ui-breadcrumb-item">
-                    <a href="#">Components</a>
-                  </div>
-                  <div class="fh-ui-breadcrumb-item active">
-                    Breadcrumbs
-                  </div>
-                </div>
-              </div>
-              
-              <h5 style="margin-top: var(--fh-md);">Compact Breadcrumbs</h5>
-              <div style="margin: var(--fh-sm) 0;">
-                <div class="fh-ui-breadcrumbs fh-ui-breadcrumbs-compact">
-                  <div class="fh-ui-breadcrumb-item">
-                    <a href="#"><i class="fas fa-home"></i></a>
-                  </div>
-                  <div class="fh-ui-breadcrumb-item">
-                    <a href="#">Products</a>
-                  </div>
-                  <div class="fh-ui-breadcrumb-item">
-                    <a href="#">Electronics</a>
-                  </div>
-                  <div class="fh-ui-breadcrumb-item active">
-                    Smartphones
-                  </div>
-                </div>
-              </div>
-              
-              <h5 style="margin-top: var(--fh-md);">Transparent Style</h5>
-              <div style="margin: var(--fh-sm) 0;">
-                <div class="fh-ui-breadcrumbs fh-ui-breadcrumbs-transparent">
-                  <div class="fh-ui-breadcrumb-item">
-                    <a href="#">Dashboard</a>
-                  </div>
-                  <div class="fh-ui-breadcrumb-item">
-                    <a href="#">Analytics</a>
-                  </div>
-                  <div class="fh-ui-breadcrumb-item active">
-                    Reports
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      
-      <section id="utilities" class="fh-ui-snap-section">
-        <div class="fh-ui-card" style="margin-bottom: var(--fh-lg);">
-          <h2><i class="fas fa-tools fa-shake" style="--fa-animation-duration: 3s;"></i> Utility Classes</h2>
-          <div class="fh-ui-divider primary"></div>
-          
-          <p style="margin: var(--fh-md) 0;">Enhance your UI with these powerful utility classes:</p>
-          
-          <div style="display: flex; flex-wrap: wrap; gap: var(--fh-md); margin: var(--fh-md) 0;">
-            <div style="flex: 1; min-width: 280px;">
-              <div class="fh-ui-info-card primary" style="height: 100%;">
-                <i class="fas fa-glass-martini-alt fa-fade" style="--fa-fade-opacity: 0.6;"></i>
-                <h4>Glassmorphism</h4>
-                <code>.fh-ui-glass</code>
-                <p>Apply beautiful glassmorphism effect to any element with a single class.</p>
-                <div style="margin-top: var(--fh-sm); padding: var(--fh-xs); background: var(--fh-glass-bg); border-radius: var(--fh-radius); backdrop-filter: blur(5px); border: 1px solid var(--fh-glass-border);">
-                  Glass effect example
-                </div>
-              </div>
-            </div>
-            
-            <div style="flex: 1; min-width: 280px;">
-              <div class="fh-ui-info-card accent" style="height: 100%;">
-                <i class="fas fa-magic fa-bounce" style="--fa-bounce-height: 3px;"></i>
-                <h4>Holographic Icons</h4>
-                <code>.fh-ui-holo-icon</code>
-                <p>Add futuristic holographic animation effects to any icon element.</p>
-                <div style="margin-top: var(--fh-sm); text-align: center;">
-                  <i class="fas fa-atom fa-2x" style="animation: pulse 2s infinite; color: var(--fh-accent);"></i>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <div class="fh-ui-divider with-text" style="margin: var(--fh-lg) 0;">
-            <span class="fh-ui-divider-text">Section Dividers</span>
-          </div>
-          
-          <p>Elegant section dividers to break up your content with visual flair:</p>
-          
-          <h5 style="margin-top: var(--fh-md);"><i class="fas fa-puzzle-piece"></i> Standard Divider</h5>
-          <div class="fh-ui-section-divider"></div>
-          <code style="display: block; margin: var(--fh-sm) 0;">&lt;div class="fh-ui-section-divider"&gt;&lt;/div&gt;</code>
-          
-          <h5 style="margin-top: var(--fh-md);"><i class="fas fa-puzzle-piece"></i> Diagonal Divider</h5>
-          <div class="fh-ui-section-divider diagonal"></div>
-          <code style="display: block; margin: var(--fh-sm) 0;">&lt;div class="fh-ui-section-divider diagonal"&gt;&lt;/div&gt;</code>
-          
-          <h5 style="margin-top: var(--fh-md);"><i class="fas fa-puzzle-piece"></i> Wave Divider</h5>
-          <div class="fh-ui-wave-divider">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-              <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25"></path>
-              <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5"></path>
-              <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z"></path>
-            </svg>
-          </div>
-          <code style="display: block; margin: var(--fh-sm) 0;">&lt;div class="fh-ui-wave-divider"&gt;
-  &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"&gt;
-    &lt;path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25"&gt;&lt;/path&gt;
-    &lt;path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5"&gt;&lt;/path&gt;
-    &lt;path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z"&gt;&lt;/path&gt;
-  &lt;/svg&gt;
-&lt;/div&gt;</code>
-          
-          <h5 style="margin-top: var(--fh-md);"><i class="fas fa-puzzle-piece"></i> Alternate Background Section</h5>
-          <div class="fh-ui-alt-bg-section" style="padding: var(--fh-md); margin: var(--fh-md) 0;">
-            <p>Content in an alternate background section</p>
-          </div>
-          <code style="display: block; margin: var(--fh-sm) 0;">&lt;div class="fh-ui-alt-bg-section"&gt;
-  &lt;p&gt;Content in an alternate background section&lt;/p&gt;
-&lt;/div&gt;</code>
-          
-          <h5 style="margin-top: var(--fh-md);"><i class="fas fa-puzzle-piece"></i> Two-Column Layout</h5>
-          <div class="fh-ui-two-columns" style="margin: var(--fh-md) 0;">
-            <div class="fh-ui-column-content">
-              <h4>First Column</h4>
-              <p>Content in the first column with vertical centering.</p>
-            </div>
-            <div class="fh-ui-column-content">
-              <h4>Second Column</h4>
-              <p>Content in the second column with vertical centering.</p>
-            </div>
-          </div>
-          <code style="display: block; margin: var(--fh-sm) 0;">&lt;div class="fh-ui-two-columns"&gt;
-  &lt;div class="fh-ui-column-content"&gt;
-    &lt;h4&gt;First Column&lt;/h4&gt;
-    &lt;p&gt;Content in the first column with vertical centering.&lt;/p&gt;
-  &lt;/div&gt;
-  &lt;div class="fh-ui-column-content"&gt;
-    &lt;h4&gt;Second Column&lt;/h4&gt;
-    &lt;p&gt;Content in the second column with vertical centering.&lt;/p&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</code>
+      <nav class="site-links" aria-label="Primary navigation">
+        <a href="index.html" class="site-link">Overview</a>
+        <a href="components.html" class="site-link">Components</a>
+        <a href="documentation.html" class="site-link" aria-current="page">Documentation</a>
+        <a href="https://github.com/daveymason/fathead-ui" class="site-link" target="_blank" rel="noopener">GitHub</a>
+        <button type="button" id="theme-toggle" class="fh-ui-button fh-ui-button-sm ghost icon-btn" aria-label="Toggle color theme">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z" /></svg>
+          <span id="theme-label">Dark</span>
+        </button>
+      </nav>
+    </div>
+  </header>
 
-          <div class="fh-ui-divider with-text" style="margin: var(--fh-lg) 0;">
-            <span class="fh-ui-divider-text">More Utilities</span>
-          </div>
-          
-          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--fh-md);">
-            <div class="fh-ui-card" style="padding: var(--fh-md);">
-              <h5><i class="fas fa-text-height" style="color: var(--fh-primary);"></i> Text Utils</h5>
-              <code>.fh-ui-text-center</code>
-              <code>.fh-ui-text-primary</code>
-              <code>.fh-ui-text-accent</code>
-            </div>
-            
-            <div class="fh-ui-card" style="padding: var(--fh-md);">
-              <h5><i class="fas fa-arrows-alt" style="color: var(--fh-accent);"></i> Spacing</h5>
-              <code>.fh-ui-m-1</code> to <code>.fh-ui-m-5</code>
-              <code>.fh-ui-p-1</code> to <code>.fh-ui-p-5</code>
-            </div>
-            
-            <div class="fh-ui-card" style="padding: var(--fh-md);">
-              <h5><i class="fas fa-th-large" style="color: var(--fh-secondary);"></i> Layout</h5>
-              <code>.fh-ui-flex</code>
-              <code>.fh-ui-grid</code>
-              <code>.fh-ui-gap-sm</code>
-            </div>
-            
-            <div class="fh-ui-card" style="padding: var(--fh-md);">
-              <h5><i class="fas fa-adjust" style="color: var(--fh-primary);"></i> Effects</h5>
-              <code>.fh-ui-shadow</code>
-              <code>.fh-ui-glow</code>
-              <code>.fh-ui-blur</code>
-            </div>
-          </div>
+  <aside id="docs-mobile-nav" popover class="fh-ui-drawer-panel" aria-label="Documentation sections">
+    <div class="fh-ui-flex fh-ui-items-center fh-ui-justify-between" style="margin-bottom:var(--fh-md);">
+      <strong>Documentation</strong>
+      <button type="button" class="fh-ui-button fh-ui-button-sm ghost" popovertarget="docs-mobile-nav" popovertargetaction="hide">Close</button>
+    </div>
+    <nav class="site-rail-nav">
+      <a href="#getting-started">Getting Started</a>
+      <a href="#layers">Cascade Layers</a>
+      <a href="#tokens">Tokens &amp; Golden Ratio</a>
+      <a href="#theming">Live Theming</a>
+      <a href="#contracts">Zero-JS Contracts</a>
+      <a href="#accessibility">Strict CSP &amp; A11y</a>
+      <a href="#mcp">AI Agent MCP Server</a>
+    </nav>
+  </aside>
+
+  <div class="site-shell">
+    <aside class="site-rail" aria-label="Documentation sections">
+      <div class="site-rail-label">Reference</div>
+      <nav class="site-rail-nav">
+        <a href="#getting-started" class="active">Getting Started</a>
+        <a href="#layers">Cascade Layers</a>
+        <a href="#tokens">Tokens &amp; Golden Ratio</a>
+        <a href="#theming">Live Theming</a>
+        <a href="#contracts">Zero-JS Contracts</a>
+        <a href="#accessibility">Strict CSP &amp; A11y</a>
+        <a href="#mcp">AI Agent MCP Server</a>
+      </nav>
+    </aside>
+
+    <main class="site-canvas">
+      <!-- Getting Started -->
+      <section class="fh-ui-card" id="getting-started" style="margin-bottom:0;">
+        <span class="site-kicker">Setup</span>
+        <h2>Getting Started</h2>
+        <p class="fh-ui-text-muted" style="margin:0.35rem 0 var(--fh-md);">Include a single stylesheet and apply the <span class="fh-ui-code">fh-ui</span> class on <span class="fh-ui-code">&lt;body&gt;</span>. Omit <span class="fh-ui-code">data-theme</span> to follow the operating system's <span class="fh-ui-code">prefers-color-scheme</span> automatically.</p>
+
+        <div class="fh-ui-code-block">
+          <div class="fh-ui-code-block-header"><span>CDN with Pinned Version</span><kbd>HTML</kbd></div>
+          <pre><code>&lt;link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v0.5.0/dist/fathead-ui.min.css" /&gt;
+
+&lt;body class="fh-ui" data-theme="light"&gt;
+  &lt;!-- data-theme="light" | "dark" | omit for system theme --&gt;
+&lt;/body&gt;</code></pre>
         </div>
-      </section>      <section id="spacing" class="fh-ui-snap-section">
-        <div class="fh-ui-card" style="margin-bottom: var(--fh-lg);">
-          <h2><i class="fas fa-ruler-combined fa-flip" style="--fa-animation-duration: 3s;"></i> Golden Ratio & Spacing</h2>
-          <div class="fh-ui-divider accent"></div>
-          
-          <div class="fh-ui-info-card primary" style="margin: var(--fh-md) 0;">
-            <i class="fas fa-calculator fa-beat-fade"></i>
-            <h4>Mathematical Harmony</h4>
-            <p>Fathead UI uses the mathematical golden ratio (<b>1.618</b>) for all spacing and sizing to create naturally pleasing visual harmony.</p>
-          </div>
-          
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--fh-lg); margin: var(--fh-lg) 0;">
-            <div>
-              <h4><i class="fas fa-code" style="color: var(--fh-primary);"></i> CSS Variables</h4>
-              <div class="fh-ui-card" style="padding: var(--fh-md); margin-top: var(--fh-sm);">
-                <div style="font-family: monospace; line-height: 1.6; font-size: 0.9em;">
-                  <div><span style="color: var(--fh-primary);">--fh-base</span>: 1rem <span style="color: var(--fh-text-tertiary);">/* base unit */</span></div>
-                  <div><span style="color: var(--fh-primary);">--fh-xs</span>: calc(var(--fh-base) / 1.618)</div>
-                  <div><span style="color: var(--fh-primary);">--fh-sm</span>: calc(var(--fh-xs) * 1.618)</div>
-                  <div><span style="color: var(--fh-primary);">--fh-md</span>: var(--fh-base)</div>
-                  <div><span style="color: var(--fh-primary);">--fh-lg</span>: calc(var(--fh-base) * 1.618)</div>
-                  <div><span style="color: var(--fh-primary);">--fh-xl</span>: calc(var(--fh-lg) * 1.618)</div>
-                  <div><span style="color: var(--fh-primary);">--fh-xxl</span>: calc(var(--fh-xl) * 1.618)</div>
-                </div>
-              </div>
-            </div>
-            
-            <div>
-              <h4><i class="fas fa-th" style="color: var(--fh-accent);"></i> Visual Representation</h4>
-              <div style="display: flex; flex-direction: column; gap: var(--fh-xs); margin-top: var(--fh-sm);">
-                <div style="height: calc(var(--fh-xxl) - var(--fh-xl)); background: var(--fh-primary); border-radius: var(--fh-radius); display: flex; align-items: center; padding-left: var(--fh-sm);">
-                  <span>--fh-xxl</span>
-                </div>
-                <div style="height: calc(var(--fh-xl) - var(--fh-lg)); background: var(--fh-accent); border-radius: var(--fh-radius); display: flex; align-items: center; padding-left: var(--fh-sm);">
-                  <span>--fh-xl</span>
-                </div>
-                <div style="height: calc(var(--fh-lg) - var(--fh-md)); background: var(--fh-secondary); border-radius: var(--fh-radius); display: flex; align-items: center; padding-left: var(--fh-sm);">
-                  <span>--fh-lg</span>
-                </div>
-                <div style="height: calc(var(--fh-md) - var(--fh-sm)); background: var(--fh-primary); opacity: 0.7; border-radius: var(--fh-radius); display: flex; align-items: center; padding-left: var(--fh-sm);">
-                  <span>--fh-md</span>
-                </div>
-                <div style="height: calc(var(--fh-sm) - var(--fh-xs)); background: var(--fh-accent); opacity: 0.7; border-radius: var(--fh-radius); display: flex; align-items: center; padding-left: var(--fh-sm);">
-                  <span>--fh-sm</span>
-                </div>
-                <div style="height: var(--fh-xs); background: var(--fh-secondary); opacity: 0.7; border-radius: var(--fh-radius); display: flex; align-items: center; padding-left: var(--fh-sm);">
-                  <span>--fh-xs</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <div class="fh-ui-alert fh-ui-alert-info" style="margin-top: var(--fh-md);">
-            <div class="fh-ui-alert-icon">
-              <i class="fa-solid fa-lightbulb"></i>
-            </div>
-            <div class="fh-ui-alert-content">
-              <h4 class="fh-ui-alert-title">Pro Tip</h4>
-              <p class="fh-ui-alert-text">Use these variables for margin, padding, gap, and font-size to create visually balanced and harmonious layouts that follow natural proportions.</p>
-            </div>
-          </div>
+
+        <p class="fh-ui-text-muted" style="margin-top:var(--fh-md);">For self-hosted or air-gapped deployments (such as Rails Propshaft or static WASM apps), vendor <span class="fh-ui-code">dist/fathead-ui.min.css</span> directly or cherry-pick modular subpath exports (<span class="fh-ui-code">fathead-ui/forms.css</span>, <span class="fh-ui-code">fathead-ui/tables.css</span>, <span class="fh-ui-code">fathead-ui/marketing.css</span>). SHA-384 integrity hashes are generated automatically in <span class="fh-ui-code">dist/sri.json</span>.</p>
+      </section>
+
+      <!-- Cascade Layers -->
+      <section class="fh-ui-card" id="layers" style="margin-bottom:0;">
+        <span class="site-kicker">Architecture</span>
+        <h2>Deterministic Cascade Layers</h2>
+        <p class="fh-ui-text-muted" style="margin:0.35rem 0 var(--fh-md);">All FatheadUI rules live inside six ordered <span class="fh-ui-code">@layer</span> declarations. Unlayered styles in your own stylesheet always win cleanly without <span class="fh-ui-code">!important</span>.</p>
+
+        <div class="fh-ui-code-block" style="margin:0;">
+          <div class="fh-ui-code-block-header"><span>src/index.css</span><kbd>CSS</kbd></div>
+          <pre><code>@layer reset, tokens, base, layout, components, utilities;</code></pre>
         </div>
-      </section>      <section id="hci" class="fh-ui-snap-section">
-        <div class="fh-ui-card" style="margin-bottom: var(--fh-lg);">
-          <h2><i class="fas fa-universal-access fa-pulse" style="--fa-animation-duration: 2.5s;"></i> HCI & Accessibility</h2>
-          <div class="fh-ui-divider primary"></div>
-          
-          <div class="fh-ui-alert fh-ui-alert-warning" style="margin: var(--fh-md) 0;">
-            <div class="fh-ui-alert-icon">
-              <i class="fa-solid fa-shield-alt"></i>
-            </div>
-            <div class="fh-ui-alert-content">
-              <h4 class="fh-ui-alert-title">Accessibility First</h4>
-              <p class="fh-ui-alert-text">All Fathead UI components are designed with accessibility as a core principle, not an afterthought.</p>
-            </div>
-          </div>
-          
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--fh-md); margin: var(--fh-md) 0;">
-            <div class="fh-ui-info-card primary" style="height: 100%;">
-              <i class="fas fa-eye fa-beat" style="--fa-beat-scale: 1.1;"></i>
-              <h4>Visual Accessibility</h4>
-              <ul style="text-align: left; margin-top: var(--fh-sm); list-style-position: inside;">
-                <li>High-contrast color schemes in both light and dark modes</li>
-                <li>WCAG 2.1 AA compliant text contrast ratios</li>
-                <li>Focus indicators for improved keyboard navigation</li>
-                <li>Consistent spacing with golden ratio proportions</li>
-              </ul>
-            </div>
-            
-            <div class="fh-ui-info-card accent" style="height: 100%;">
-              <i class="fas fa-keyboard fa-flip" style="--fa-flip-x: 1; --fa-flip-y: 0;"></i>
-              <h4>Keyboard & Screen Reader</h4>
-              <ul style="text-align: left; margin-top: var(--fh-sm); list-style-position: inside;">
-                <li>Full keyboard navigation support</li>
-                <li>Properly labeled form elements and controls</li>
-                <li>ARIA attributes for enhanced screen reader support</li>
-                <li>Semantic HTML structure throughout components</li>
-              </ul>
-            </div>
-          </div>
-          
-          <h4 style="margin: var(--fh-lg) 0 var(--fh-sm)"><i class="fas fa-sliders-h" style="color: var(--fh-accent);"></i> Motion & Animation Control</h4>
-          
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--fh-md);">
-            <div class="fh-ui-card" style="padding: var(--fh-md);">
-              <h5>Reduced Motion Support</h5>
-              <div class="code-snippet" style="margin-top: var(--fh-xs);">
-                <pre>@media (prefers-reduced-motion) {
-  .fh-ui * {
-    animation-duration: 0.001ms !important;
-    transition-duration: 0.001ms !important;
+      </section>
+
+      <!-- Golden Ratio & Tokens -->
+      <section class="fh-ui-card" id="tokens" style="margin-bottom:0;">
+        <span class="site-kicker">Mathematics</span>
+        <h2>Golden Ratio Scale &amp; Design Tokens</h2>
+        <p class="fh-ui-text-muted" style="margin:0.35rem 0 var(--fh-md);">Spacing steps derive from <span class="fh-ui-code">--fh-base</span> multiplied or divided by <span class="fh-ui-code">--fh-golden: 1.618</span>.</p>
+
+        <div class="fh-ui-table-responsive">
+          <table class="fh-ui-table fh-ui-table-hover fh-ui-table-compact">
+            <thead><tr><th>Token</th><th>Formula / Default</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td><span class="fh-ui-code">--fh-primary</span></td><td><span class="fh-ui-code">#0066CC</span></td><td>Primary brand accent (drives all <code>color-mix()</code> tints)</td></tr>
+              <tr><td><span class="fh-ui-code">--fh-background</span></td><td><span class="fh-ui-code">#F8FAFC</span> / <span class="fh-ui-code">#0B0D12</span></td><td>Page canvas (Light / Dark)</td></tr>
+              <tr><td><span class="fh-ui-code">--fh-surface</span></td><td><span class="fh-ui-code">#FFFFFF</span> / <span class="fh-ui-code">#12151E</span></td><td>Elevated card, modal, and input surface</td></tr>
+              <tr><td><span class="fh-ui-code">--fh-radius</span></td><td><span class="fh-ui-code">8px</span> (<span class="fh-ui-code">-sm: 6px</span>)</td><td>Architectural corner radius</td></tr>
+              <tr><td><span class="fh-ui-code">--fh-xs .. --fh-xxl</span></td><td><span class="fh-ui-code">--fh-base × φⁿ</span></td><td>Golden-ratio modular spacing ladder</td></tr>
+              <tr><td><span class="fh-ui-code">.fh-ui-flat</span></td><td><span class="fh-ui-code">--fh-glass-blur: 0px</span></td><td>Zero-blur flat surface opt-out utility</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Live Theming -->
+      <section class="fh-ui-card" id="theming" style="margin-bottom:0;">
+        <span class="site-kicker">Perceptual Color</span>
+        <h2>Live Theming with color-mix(in oklab)</h2>
+        <p class="fh-ui-text-muted" style="margin:0.35rem 0 var(--fh-md);">FatheadUI contains zero legacy <span class="fh-ui-code">*-rgb</span> variables. Overriding <span class="fh-ui-code">--fh-primary</span> on <span class="fh-ui-code">:root</span> or <span class="fh-ui-code">.fh-ui</span> automatically recalculates soft backgrounds, hover borders, focus rings, and dark-mode accessible foreground tints.</p>
+
+        <div class="fh-ui-code-block" style="margin:0;">
+          <div class="fh-ui-code-block-header"><span>Custom Brand Override</span><kbd>CSS</kbd></div>
+          <pre><code>:root {
+  --fh-primary: #4F46E5;
+  --fh-radius: 6px;
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- Zero-JS Interactive Contracts -->
+      <section class="fh-ui-card" id="contracts" style="margin-bottom:0;">
+        <span class="site-kicker">DOM Contracts</span>
+        <h2>Zero-JS Interactive Sibling Order</h2>
+        <p class="fh-ui-text-muted" style="margin:0.35rem 0 var(--fh-md);">Pure-CSS interactive components rely on predictable sibling selectors or native HTML attributes. Keep the following DOM contracts intact:</p>
+
+        <dl class="fh-ui-dl">
+          <dt>Horizontal Tabs (1–6)</dt>
+          <dd>Place hidden <span class="fh-ui-code">&lt;input type="radio" class="fh-ui-css-tab-input"&gt;</span> elements as direct children of <span class="fh-ui-code">.fh-ui-tabs</span> before <span class="fh-ui-code">.fh-ui-tabs-nav</span> and <span class="fh-ui-code">.fh-ui-tabs-content</span>.</dd>
+          <dt>Exclusive Accordion</dt>
+          <dd>Use native <span class="fh-ui-code">&lt;details name="group"&gt;</span> inside <span class="fh-ui-code">.fh-ui-accordion</span> for automatic single-open grouping and smooth <span class="fh-ui-code">::details-content</span> height transitions.</dd>
+          <dt>Off-Canvas Drawer</dt>
+          <dd>Use native <span class="fh-ui-code">&lt;aside id="nav" popover class="fh-ui-drawer-panel"&gt;</span> triggered by <span class="fh-ui-code">popovertarget="nav"</span>, or place <span class="fh-ui-code">.fh-ui-drawer-checkbox</span> immediately before <span class="fh-ui-code">.fh-ui-drawer</span>.</dd>
+          <dt>Dismissible Banner</dt>
+          <dd>Place <span class="fh-ui-code">.fh-ui-banner-checkbox</span> immediately before <span class="fh-ui-code">.fh-ui-banner</span> with a matching <span class="fh-ui-code">&lt;label for="..." class="fh-ui-banner-close"&gt;</span>.</dd>
+          <dt>Form Validation</dt>
+          <dd>Place <span class="fh-ui-code">.fh-ui-form-error</span> immediately after required/typed inputs — revealed automatically on <span class="fh-ui-code">:user-invalid</span> after user interaction.</dd>
+          <dt>Anchored Popovers</dt>
+          <dd>Add <span class="fh-ui-code">popover="auto"</span> on <span class="fh-ui-code">.fh-ui-dropdown-menu</span>; <span class="fh-ui-code">position-area</span> is gated inside <span class="fh-ui-code">@supports (position-area: block-end)</span> for safe fallback in Firefox.</dd>
+        </dl>
+      </section>
+
+      <!-- Strict CSP & Accessibility -->
+      <section class="fh-ui-card" id="accessibility" style="margin-bottom:0;">
+        <span class="site-kicker">Compliance &amp; Security</span>
+        <h2>Strict CSP &amp; WCAG 2.1 AA</h2>
+        <div class="fh-ui-prose" style="margin-top:0.35rem;">
+          <ul>
+            <li><strong>Strict Content Security Policy:</strong> Compatible with <code>default-src 'self'; style-src 'self'; script-src 'self'</code> — zero inline styles or runtime JavaScript required by the stylesheet.</li>
+            <li><strong>Automated Contrast Verification:</strong> CI runs a 19-point headless Chrome WCAG 2.1 AA contrast audit in both Light and Dark themes on every commit.</li>
+            <li><strong>Motion &amp; High Contrast:</strong> Respects <code>prefers-reduced-motion</code> and <code>forced-colors: active</code> across transitions, spinners, and skeletons.</li>
+            <li><strong>RTL Logical Properties:</strong> Uses <code>border-inline-start</code>, <code>padding-inline-start</code>, and <code>margin-inline-start</code> for automatic right-to-left adaptation.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- AI Agent MCP Server -->
+      <section class="fh-ui-card" id="mcp" style="margin-bottom:0;">
+        <span class="site-kicker">AI-Native Tooling</span>
+        <h2>FatheadUI MCP Server (<span class="fh-ui-code">fathead-ui-mcp</span>)</h2>
+        <p class="fh-ui-text-muted" style="margin:0.35rem 0 var(--fh-md);">Give coding agents exact HTML contracts, live token values, and automated markup validation via the bundled zero-dependency stdio JSON-RPC 2.0 MCP server.</p>
+
+        <div class="fh-ui-code-block">
+          <div class="fh-ui-code-block-header"><span>MCP Client Configuration</span><kbd>JSON</kbd></div>
+          <pre><code>{
+  "mcpServers": {
+    "fathead-ui": {
+      "command": "node",
+      "args": ["./mcp/server.mjs"]
+    }
   }
-}</pre>
-              </div>
-            </div>
-            
-            <div class="fh-ui-card" style="padding: var(--fh-md);">
-              <h5>Touch Target Sizes</h5>
-              <div style="display: flex; align-items: center; justify-content: space-around; margin-top: var(--fh-sm);">
-                <div style="width: 44px; height: 44px; background: var(--fh-primary); border-radius: var(--fh-radius); display: flex; align-items: center; justify-content: center;">
-                  <span>44px</span>
-                </div>
-                <div style="width: 2px; height: 30px; background: var(--fh-text-tertiary);"></div>
-                <div style="text-align: center;">
-                  <p style="margin-bottom: var(--fh-xs); font-size: 0.9em;">Minimum touch target</p>
-                  <p style="font-size: 0.8em;">WCAG 2.5.5 compliant</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <div class="fh-ui-form-group" style="margin-top: var(--fh-lg);">
-            <label for="explore-a11y" class="fh-ui-form-label">Experience Focus States</label>
-            <input type="text" id="explore-a11y" class="fh-ui-form-input" placeholder="Click or tab to this input" />
-            <div class="fh-ui-form-help">Try navigating with your keyboard using Tab key</div>
-          </div>
+}</code></pre>
         </div>
+
+        <dl class="fh-ui-dl" style="margin-top:var(--fh-md);">
+          <dt>list_components</dt><dd>Returns every FatheadUI component grouped by category with class names and summaries.</dd>
+          <dt>get_component</dt><dd>Returns exact HTML markup, sibling-order constraints, modifiers, and accessibility notes.</dd>
+          <dt>get_tokens</dt><dd>Parses <code>src/tokens.css</code> live and returns all <code>--fh-*</code> tokens and <code>color-mix()</code> rules.</dd>
+          <dt>validate_html</dt><dd>Checks HTML against all 246 live <code>.fh-ui-*</code> classes, zero-JS sibling order, CSP inline styles, and ARIA attributes.</dd>
+        </dl>
       </section>
-      <hr />      <section id="customization" class="fh-ui-snap-section">
-        <div class="fh-ui-card" style="margin-bottom: var(--fh-lg);">
-          <h2><i class="fas fa-paint-brush fa-shake" style="--fa-animation-duration: 3.5s;"></i> Customization</h2>
-          <div class="fh-ui-divider primary"></div>
-          
-          <div class="fh-ui-info-card accent" style="margin: var(--fh-md) 0;">
-            <i class="fas fa-magic fa-spin" style="--fa-animation-duration: 4s;"></i>
-            <h4>Tailored to Your Brand</h4>
-            <p>Fathead UI offers extensive customization via CSS variables (custom properties) that control everything from colors and spacing to component behavior.</p>
-          </div>
-          
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--fh-md); margin-top: var(--fh-lg);">
-            <!-- Color Customization -->
-            <div class="fh-ui-card" style="padding: var(--fh-md);">
-              <h4><i class="fas fa-palette" style="color: var(--fh-accent);"></i> Color Theme</h4>
-              
-              <div class="code-snippet" style="margin: var(--fh-sm) 0;">
-                <pre>:root {
-  --fh-primary: #2DC0FF;
-  --fh-accent: #FF8A00;
-  --fh-secondary: #6A0DAD;
-}</pre>
-                <button class="copy-btn">Copy</button>
-              </div>
-              
-              <div style="display: flex; flex-wrap: wrap; gap: var(--fh-xs); margin-top: var(--fh-sm);">
-                <div style="width: 45px; height: 45px; border-radius: 50%; background: var(--fh-primary); box-shadow: 0 2px 8px var(--fh-shadow);"></div>
-                <div style="width: 45px; height: 45px; border-radius: 50%; background: var(--fh-accent); box-shadow: 0 2px 8px var(--fh-shadow);"></div>
-                <div style="width: 45px; height: 45px; border-radius: 50%; background: var(--fh-secondary); box-shadow: 0 2px 8px var(--fh-shadow);"></div>
-              </div>
-            </div>
-            
-            <!-- Styling Customization -->
-            <div class="fh-ui-card" style="padding: var(--fh-md);">
-              <h4><i class="fas fa-sliders-h" style="color: var(--fh-primary);"></i> Component Styling</h4>
-              
-              <div class="code-snippet" style="margin: var(--fh-sm) 0;">
-                <pre>:root {
-  --fh-radius: 8px;
-  --fh-glass-blur: 15px;
-  --fh-transition: 0.2s ease;
-}</pre>
-                <button class="copy-btn">Copy</button>
-              </div>
-              
-              <!-- Visual examples of radius changes -->
-              <div style="display: flex; gap: var(--fh-md); margin-top: var(--fh-sm);">
-                <div style="flex: 1; height: 50px; background: var(--fh-primary); border-radius: 0px; display: flex; align-items: center; justify-content: center; font-size: 0.8em;">0px</div>
-                <div style="flex: 1; height: 50px; background: var(--fh-primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.8em;">8px</div>
-                <div style="flex: 1; height: 50px; background: var(--fh-primary); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 0.8em;">16px</div>
-              </div>
-            </div>
-          </div>
-          
-          <div class="fh-ui-divider with-text" style="margin: var(--fh-lg) 0 var(--fh-md);">
-            <span class="fh-ui-divider-text">Theme Switching</span>
-          </div>
-          
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--fh-md);">
-            <!-- Light/Dark Mode -->
-            <div class="fh-ui-card" style="padding: var(--fh-md);">
-              <h5>Theme Attributes</h5>
-              <div class="code-snippet" style="margin-top: var(--fh-xs);">
-                <pre>&lt;body class="fh-ui" data-theme="light"&gt;
-&lt;!-- Content --&gt;
-&lt;/body&gt;</pre>
-                <button class="copy-btn">Copy</button>
-              </div>
-              <p style="margin-top: var(--fh-xs); font-size: 0.9em;">Toggle between <code>"light"</code> and <code>"dark"</code> themes with JavaScript:</p>
-              <div class="code-snippet" style="margin-top: var(--fh-xs);">
-                <pre>document.body.setAttribute(
-  'data-theme', 
-  'dark'
-);</pre>
-                <button class="copy-btn">Copy</button>
-              </div>
-            </div>
-            
-            <!-- Custom Themes -->
-            <div class="fh-ui-card" style="padding: var(--fh-md);">
-              <h5>Custom Themes</h5>
-              <p style="margin-bottom: var(--fh-xs); font-size: 0.9em;">Create additional themes by adding CSS selectors:</p>
-              <div class="code-snippet" style="margin-top: var(--fh-xs);">
-                <pre>.fh-ui[data-theme="neon"] {
-  --fh-primary: #0ff;
-  --fh-accent: #f0f;
-  --fh-glass-bg: rgba(0,0,30,0.7);
-}</pre>
-                <button class="copy-btn">Copy</button>
-              </div>
-            </div>
-          </div>
-          
-          <div class="fh-ui-alert fh-ui-alert-info" style="margin-top: var(--fh-lg);">
-            <div class="fh-ui-alert-icon">
-              <i class="fa-solid fa-info-circle"></i>
-            </div>
-            <div class="fh-ui-alert-content">
-              <h4 class="fh-ui-alert-title">Best Practice</h4>
-              <p class="fh-ui-alert-text">Keep your custom CSS in a separate file and import it after the Fathead UI stylesheet to override default styles without modifying the original library.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-      
-      <section id="implementation" class="fh-ui-snap-section">
-        <div class="fh-ui-card" style="margin-bottom: var(--fh-lg);">
-          <h2><i class="fas fa-code fa-bounce" style="--fa-bounce-start-scale: 1; --fa-bounce-height: 4px;"></i> CSS-First Implementation</h2>
-          <div class="fh-ui-divider accent"></div>
-          
-          <div class="fh-ui-alert fh-ui-alert-success" style="margin: var(--fh-md) 0;">
-            <div class="fh-ui-alert-icon">
-              <i class="fa-solid fa-feather-alt"></i>
-            </div>
-            <div class="fh-ui-alert-content">
-              <h4 class="fh-ui-alert-title">Lightweight By Design</h4>
-              <p class="fh-ui-alert-text">Fathead UI uses CSS-first solutions with minimal JavaScript dependencies, making it lightweight and compatible with any frontend framework.</p>
-            </div>
-          </div>
-          
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--fh-lg); margin: var(--fh-lg) 0;">
-            <div>
-              <h4><i class="fas fa-puzzle-piece" style="color: var(--fh-primary);"></i> Why CSS-First?</h4>
-              <div class="fh-ui-info-card primary" style="margin-top: var(--fh-sm);">
-                <i class="fas fa-rocket fa-fade"></i>
-                <h5>Performance Benefits</h5>
-                <ul style="text-align: left; margin-top: var(--fh-xs); list-style-position: inside; font-size: 0.95em;">
-                  <li>Faster page loading times</li>
-                  <li>Less JavaScript overhead</li>
-                  <li>Better browser rendering performance</li>
-                  <li>Reduced bundle size with no dependencies</li>
-                </ul>
-              </div>
-            </div>
-            
-            <div>
-              <h4><i class="fas fa-universal-access" style="color: var(--fh-accent);"></i> Framework Agnostic</h4>
-              <div class="fh-ui-info-card accent" style="margin-top: var(--fh-sm);">
-                <i class="fas fa-handshake fa-pulse"></i>
-                <h5>Works With Any Framework</h5>
-                <div style="display: flex; flex-wrap: wrap; gap: var(--fh-xs); margin-top: var(--fh-sm); justify-content: center;">
-                  <span class="fh-ui-badge">React</span>
-                  <span class="fh-ui-badge">Vue</span>
-                  <span class="fh-ui-badge">Angular</span>
-                  <span class="fh-ui-badge">Svelte</span>
-                  <span class="fh-ui-badge">Plain HTML</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <div class="fh-ui-divider with-text" style="margin: var(--fh-lg) 0 var(--fh-md);">
-            <span class="fh-ui-divider-text">Interactive Components</span>
-          </div>
-          
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--fh-md);">
-            <!-- Copy Button Implementation -->
-            <div class="fh-ui-card" style="padding: var(--fh-md);">
-              <h5><i class="fas fa-copy" style="color: var(--fh-primary); margin-right: var(--fh-xs);"></i> Copy Buttons</h5>
-              <p style="font-size: 0.9em; margin-top: var(--fh-xs);">CSS animations for feedback when clicked. The <code>::before</code> pseudo-element slides into view and fades.</p>
-              <div style="margin: var(--fh-sm) 0; text-align: center;">
-                <button class="copy-btn" style="position: relative; transform: scale(1.2);">Copy</button>
-              </div>
-            </div>
-            
-            <!-- Popup Implementation -->
-            <div class="fh-ui-card" style="padding: var(--fh-md);">
-              <h5><i class="fas fa-window-maximize" style="color: var(--fh-accent); margin-right: var(--fh-xs);"></i> Popups & Dialogs</h5>
-              <p style="font-size: 0.9em; margin-top: var(--fh-xs);">Hidden checkboxes toggle visibility with the <code>:checked</code> selector—no JavaScript needed.</p>
-              
-              <!-- Demo checkbox popup system -->
-              <div style="margin-top: var(--fh-sm); text-align: center; position: relative;">
-                <input type="checkbox" id="demo-popup" style="display: none;">
-                <label for="demo-popup" class="fh-ui-button">Try It</label>
-                <div style="position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: var(--fh-glass-bg); backdrop-filter: blur(5px); border-radius: var(--fh-radius); padding: var(--fh-sm); margin-top: var(--fh-xs); border: 1px solid var(--fh-glass-border); box-shadow: 0 4px 15px var(--fh-shadow); z-index: 5; width: 120%; max-width: 200px; display: none;">
-                  <p style="margin-bottom: var(--fh-xs);">Popup content!</p>
-                  <label for="demo-popup" class="fh-ui-button" style="font-size: 0.8em;">Close</label>
-                </div>
-                <style>
-                  #demo-popup:checked + label + div {
-                    display: block;
-                    animation: fadeIn 0.2s ease;
-                  }
-                  @keyframes fadeIn {
-                    from { opacity: 0; transform: translateX(-50%) translateY(-10px); }
-                    to { opacity: 1; transform: translateX(-50%) translateY(0); }
-                  }
-                </style>
-              </div>
-            </div>
-            
-            <!-- Toast Implementation -->
-            <div class="fh-ui-card" style="padding: var(--fh-md);">
-              <h5><i class="fas fa-bell" style="color: var(--fh-primary); margin-right: var(--fh-xs);"></i> Toasts & Alerts</h5>
-              <p style="font-size: 0.9em; margin-top: var(--fh-xs);">Auto-hiding animations triggered by checkbox state changes. Times out using CSS animations.</p>
-              
-              <div style="margin-top: var(--fh-sm); text-align: center;">
-                <input type="checkbox" id="demo-toast" style="display: none;">
-                <label for="demo-toast" class="fh-ui-button">Show Toast</label>
-                <div class="toast-demo" style="position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--fh-glass-bg); backdrop-filter: blur(10px); padding: var(--fh-sm); border-radius: var(--fh-radius); border: 1px solid var(--fh-glass-border); box-shadow: 0 4px 20px var(--fh-shadow); z-index: 100; display: none; min-width: 200px; text-align: center;">
-                  <i class="fas fa-check-circle" style="color: var(--fh-primary); margin-right: var(--fh-xs);"></i> Success!
-                </div>
-                <style>
-                  #demo-toast:checked ~ .toast-demo {
-                    display: block;
-                    animation: toastIn 0.3s ease, toastOut 0.3s ease 3s forwards;
-                  }
-                  @keyframes toastIn {
-                    from { transform: translateX(-50%) translateY(20px); opacity: 0; }
-                    to { transform: translateX(-50%) translateY(0); opacity: 1; }
-                  }
-                  @keyframes toastOut {
-                    from { transform: translateX(-50%) translateY(0); opacity: 1; }
-                    to { transform: translateX(-50%) translateY(20px); opacity: 0; }
-                  }
-                </style>
-              </div>
-            </div>
-            
-            <!-- Active Navigation -->
-            <div class="fh-ui-card" style="padding: var(--fh-md);">
-              <h5><i class="fas fa-map-signs" style="color: var(--fh-accent); margin-right: var(--fh-xs);"></i> Active Navigation</h5>
-              <p style="font-size: 0.9em; margin-top: var(--fh-xs);">Sidebar links use the <code>.active</code> class for highlighting the current section.</p>
-              
-              <div style="display: flex; margin-top: var(--fh-sm); border-radius: var(--fh-radius); overflow: hidden; border: 1px solid var(--fh-glass-border);">
-                <a href="#" style="flex: 1; text-align: center; padding: var(--fh-xs); background: var(--fh-glass-bg); color: var(--fh-text-secondary); text-decoration: none;">Link</a>
-                <a href="#" style="flex: 1; text-align: center; padding: var(--fh-xs); background: var(--fh-primary); color: white; text-decoration: none; position: relative;">
-                  Active
-                  <span style="position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background: var(--fh-accent);"></span>
-                </a>
-                <a href="#" style="flex: 1; text-align: center; padding: var(--fh-xs); background: var(--fh-glass-bg); color: var(--fh-text-secondary); text-decoration: none;">Link</a>
-              </div>
-            </div>
-          </div>
-          
-          <div class="fh-ui-divider with-text" style="margin: var(--fh-lg) 0 var(--fh-md);">
-            <span class="fh-ui-divider-text">Code Examples</span>
-          </div>
-          
-          <h4><i class="fas fa-laptop-code" style="color: var(--fh-primary);"></i> Example: CSS-First Modal</h4>
-          
-          <div class="code-snippet" style="margin-top: var(--fh-sm);">
-            <pre>&lt;!-- Hidden checkbox for state management --&gt;
-&lt;input type="checkbox" id="my-popup-checkbox" class="fh-ui-popup-checkbox"&gt;
+    </main>
+  </div>
 
-&lt;!-- Trigger label styled as a button --&gt;
-&lt;label for="my-popup-checkbox" class="fh-ui-button"&gt;Open Popup&lt;/label&gt;
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span>FatheadUI · MIT License · Pure CSS Design System</span>
+      <div class="site-links">
+        <a href="index.html" class="site-link">Overview</a>
+        <a href="components.html" class="site-link">Components</a>
+        <a href="documentation.html" class="site-link">Documentation</a>
+        <a href="https://github.com/daveymason/fathead-ui" class="site-link" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
 
-&lt;!-- The modal/popup --&gt;
-&lt;div class="fh-ui-popup" id="my-popup"&gt;
-  &lt;div class="fh-ui-popup-content"&gt;
-    &lt;p&gt;Popup content&lt;/p&gt;
-    &lt;label for="my-popup-checkbox" class="fh-ui-button"&gt;Close&lt;/label&gt;
-  &lt;/div&gt;
-  &lt;label for="my-popup-checkbox" class="fh-ui-close-overlay"&gt;&lt;/label&gt;
-&lt;/div&gt;</pre>
-            <button class="copy-btn">Copy</button>
-          </div>
-          
-          <div class="fh-ui-alert fh-ui-alert-info" style="margin-top: var(--fh-lg);">
-            <div class="fh-ui-alert-icon">
-              <i class="fa-solid fa-hand-point-right"></i>
-            </div>
-            <div class="fh-ui-alert-content">
-              <h4 class="fh-ui-alert-title">Progressive Enhancement</h4>
-              <p class="fh-ui-alert-text">Fathead UI components work without JavaScript but can be enhanced with JS for additional functionality. This creates a better user experience for all visitors regardless of device capabilities.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <footer class="fh-ui-footer" id="footer">
-        <div class="footer-content">
-          <div class="footer-logo">
-            <h3>Fathead UI</h3>
-            <p>Pure CSS Framework</p>
-          </div>
-          <div class="footer-links">
-            <h4>Explore</h4>
-            <a href="/">Home</a>
-            <a href="components.html">Components</a>
-            <a href="documentation.html">Documentation</a>
-          </div>
-          <div class="footer-links">
-            <h4>Follow</h4>
-            <a href="https://github.com/daveymason/fathead-ui" target="_blank"><i class="fab fa-github fa-bounce"></i> GitHub</a>
-            <a href="https://fatheadsolutions.com" target="_blank"><i class="fas fa-globe fa-spin-pulse"></i> Website</a>
-            <a href="documentation.html"><i class="fas fa-book fa-flip"></i> Docs</a>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <p>&copy; 2025 Fathead UI. Built with pure CSS. Minimal JavaScript for copy functionality.</p>
-        </div>
-      </footer>
-    </main>  </div>
-
-  <!-- Required minimal JS for copy functionality -->  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const copyButtons = document.querySelectorAll('.copy-btn');
-      
-      // Scroll snap navigation dots functionality
-      const sections = document.querySelectorAll('.fh-ui-snap-section');
-      const dots = document.querySelectorAll('.fh-ui-snap-dots .dot');
-      const snapContainer = document.querySelector('.fh-ui-snap-container');
-      
-      // Add click events to dots
-      dots.forEach(dot => {
-        dot.addEventListener('click', (e) => {
-          e.preventDefault();
-          const targetId = dot.getAttribute('href');
-          const targetSection = document.querySelector(targetId);
-          if (targetSection) {
-            targetSection.scrollIntoView({ behavior: 'smooth' });
-          }
-        });
-      });
-      
-      // Update active dot on scroll
-      const observerOptions = {
-        root: snapContainer,
-        rootMargin: '-50% 0px',
-        threshold: 0
-      };
-      
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const sectionId = entry.target.id;
-            // Update active dot
-            dots.forEach(dot => {
-              const dotSection = dot.getAttribute('href').substring(1);
-              if (dotSection === sectionId) {
-                dot.classList.add('active');
-              } else {
-                dot.classList.remove('active');
-              }
-            });
-            
-            // Add animations to section
-            entry.target.classList.add('active-section');
-          }
-        });
-      }, observerOptions);
-      
-      // Observe all sections
-      sections.forEach(section => {
-        observer.observe(section);
-      });
-      
-      // Copy button functionality
-      copyButtons.forEach(button => {
-        button.addEventListener('click', async function() {
-          // Handle different container types for copy buttons
-          let textToCopy;
-          
-          // Find the parent component code container
-          const container = this.closest('.fh-ui-component-code') || this.closest('.code-snippet');
-          
-          if (container) {
-            const preElement = container.querySelector('pre');
-            if (preElement) {
-              textToCopy = preElement.textContent;
-            }
-          }
-          
-          if (!textToCopy) {
-            console.error('No content found to copy');
-            return;
-          }
-          
-          try {
-            // Use modern Clipboard API if available
-            if (navigator.clipboard) {
-              await navigator.clipboard.writeText(textToCopy);
-            } else {
-              // Fallback to older method
-              const textarea = document.createElement('textarea');
-              textarea.value = textToCopy;
-              textarea.setAttribute('readonly', '');
-              textarea.style.position = 'absolute';
-              textarea.style.left = '-9999px';
-              document.body.appendChild(textarea);
-              textarea.select();
-              document.execCommand('copy');
-              document.body.removeChild(textarea);
-            }
-            
-            // Visual feedback through CSS
-            button.classList.add('copied');
-            
-            // Show a tooltip
-            const tooltip = document.createElement('div');
-            tooltip.className = 'fh-ui-tooltip';
-            tooltip.textContent = 'Copied!';
-            button.appendChild(tooltip);
-            
-            // Remove the tooltip after animation
-            setTimeout(() => {
-              button.classList.remove('copied');
-              if (tooltip.parentNode) {
-                tooltip.parentNode.removeChild(tooltip);
-              }
-            }, 2000);
-          } catch (err) {
-            console.error('Failed to copy: ', err);
-          }
-        });
-      });
-      
-      // Theme switcher persistence
-      const themeToggle = document.getElementById('theme-toggle');
-      const body = document.querySelector('body');
-      
-      // Load saved theme preference
-      const savedTheme = localStorage.getItem('fathead-theme');
-      if (savedTheme) {
-        body.setAttribute('data-theme', savedTheme);
-        themeToggle.checked = (savedTheme === 'dark');
-      }
-      
-      // Toggle theme and save preference
-      themeToggle.addEventListener('change', () => {
-        const newTheme = themeToggle.checked ? 'dark' : 'light';
-        body.setAttribute('data-theme', newTheme);
-        localStorage.setItem('fathead-theme', newTheme);
-      });
-      
+  <script>
+    const body = document.body;
+    const toggle = document.getElementById("theme-toggle");
+    const label = document.getElementById("theme-label");
+    function setTheme(theme) {
+      body.setAttribute("data-theme", theme);
+      label.textContent = theme === "dark" ? "Light" : "Dark";
+    }
+    const saved = localStorage.getItem("fh-site-theme");
+    if (saved === "dark" || saved === "light") setTheme(saved);
+    toggle.addEventListener("click", () => {
+      const next = body.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      setTheme(next);
+      localStorage.setItem("fh-site-theme", next);
     });
   </script>
-<script>
-  // Initialize all components on page load
-  document.addEventListener('DOMContentLoaded', function() {
-    // Make certain dropdowns active for demo purposes
-    document.querySelectorAll('.fh-ui-dropdown').forEach(function(dropdown, index) {
-      if (index === 0) {
-        dropdown.classList.add('active');
-        setTimeout(function() {
-          dropdown.classList.remove('active');
-        }, 2000);
-      }
-    });
-  });
-</script>
 </body>
 </html>

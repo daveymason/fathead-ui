@@ -1,5 +1,5 @@
 /*!
- * FatheadUI v0.4.1
+ * FatheadUI v0.5.0
  * Minimalist CSS-First Design Kit — Golden Ratio, Refined Surfaces, Zero JS Required
  * https://github.com/daveymason/fathead-ui | MIT License
  */
@@ -19,39 +19,39 @@
     --fh-error: #C92A2A;
     --fh-info: var(--fh-primary);
 
-    /* Dark theme defaults */
-    --fh-background: #14141E;
-    --fh-surface: #1C1D2B;
-    --fh-text: #F8FAFC;
+    /* Dark theme defaults — Swiss obsidian canvas */
+    --fh-background: #0B0D12;
+    --fh-surface: #12151E;
+    --fh-text: #F1F5F9;
     --fh-text-primary: var(--fh-text);
-    --fh-text-secondary: rgba(248, 250, 252, 0.82);
-    --fh-text-tertiary: rgba(248, 250, 252, 0.62);
-    --fh-placeholder: rgba(248, 250, 252, 0.45);
+    --fh-text-secondary: #CBD5E1;
+    --fh-text-tertiary: #94A3B8;
+    --fh-placeholder: #64748B;
 
-    /* Surfaces, glass & calibrated elevation shadows */
-    --fh-glass-bg: rgba(24, 26, 39, 0.78);
-    --fh-glass-border: rgba(255, 255, 255, 0.14);
-    --fh-glass-hover: rgba(255, 255, 255, 0.06);
+    /* Surfaces, glass & hairline architectural elevation */
+    --fh-glass-bg: rgba(18, 21, 30, 0.86);
+    --fh-glass-border: rgba(255, 255, 255, 0.1);
+    --fh-glass-hover: rgba(255, 255, 255, 0.05);
     --fh-glass-highlight: rgba(255, 255, 255, 0.04);
-    --fh-glass-shadow: rgba(0, 0, 0, 0.28);
-    --fh-glass-blur: 14px;
+    --fh-glass-shadow: rgba(0, 0, 0, 0.32);
+    --fh-glass-blur: 12px;
     --fh-bg-blur: 10px;
 
-    --fh-glow: color-mix(in oklab, var(--fh-primary) 35%, transparent);
-    --fh-shadow: rgba(0, 0, 0, 0.32);
-    --fh-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
-    --fh-shadow-card: 0 2px 12px rgba(0, 0, 0, 0.28), 0 1px 3px rgba(0, 0, 0, 0.18);
-    --fh-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.34);
-    --fh-shadow-overlay: 0 16px 40px rgba(0, 0, 0, 0.48);
+    --fh-glow: color-mix(in oklab, var(--fh-primary) 28%, transparent);
+    --fh-shadow: rgba(0, 0, 0, 0.36);
+    --fh-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+    --fh-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.16);
+    --fh-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.34);
+    --fh-shadow-overlay: 0 16px 40px rgba(0, 0, 0, 0.52);
 
     /* Golden ratio modular scale (φ = 1.618) */
     --fh-golden: 1.618;
-    --fh-radius: 12px;
-    --fh-radius-sm: 8px;
-    --fh-transition-fast: 150ms cubic-bezier(0.23, 1, 0.32, 1);
-    --fh-transition: 220ms cubic-bezier(0.23, 1, 0.32, 1);
-    --fh-navbar-height: 72px;
-    --fh-sidebar-width: 260px;
+    --fh-radius: 8px;
+    --fh-radius-sm: 6px;
+    --fh-transition-fast: 140ms cubic-bezier(0.23, 1, 0.32, 1);
+    --fh-transition: 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    --fh-navbar-height: 60px;
+    --fh-sidebar-width: 248px;
 
     --fh-base: clamp(0.95rem, 0.9rem + 0.25vw, 1.08rem);
     --fh-xxs: calc(var(--fh-base) / var(--fh-golden) / var(--fh-golden) / var(--fh-golden));
@@ -86,33 +86,33 @@
     --fh-error-text: color-mix(in oklab, var(--fh-error) 55%, #fff);
   }
 
-  /* Corporate light theme — WCAG AA text contrast & soft, realistic shadows */
+  /* Architectural light theme — crisp hairlines & WCAG AA contrast */
   .fh-ui[data-theme="light"] {
     --fh-primary-text: var(--fh-primary);
     --fh-accent-text: var(--fh-accent);
     --fh-success-text: var(--fh-success);
     --fh-warning-text: var(--fh-warning);
     --fh-error-text: var(--fh-error);
-    --fh-background: #F1F4F8;
+    --fh-background: #F8FAFC;
     --fh-surface: #FFFFFF;
-    --fh-text: #18202C;
+    --fh-text: #0F172A;
     --fh-text-primary: var(--fh-text);
-    --fh-text-secondary: #3B4758;
-    --fh-text-tertiary: #566376;
-    --fh-placeholder: #728096;
+    --fh-text-secondary: #334155;
+    --fh-text-tertiary: #475569;
+    --fh-placeholder: #64748B;
 
     --fh-glass-bg: rgba(255, 255, 255, 0.92);
-    --fh-glass-border: rgba(15, 23, 42, 0.11);
-    --fh-glass-hover: rgba(15, 23, 42, 0.04);
-    --fh-glass-highlight: rgba(255, 255, 255, 0.7);
-    --fh-glass-shadow: rgba(15, 23, 42, 0.06);
+    --fh-glass-border: rgba(15, 23, 42, 0.09);
+    --fh-glass-hover: rgba(15, 23, 42, 0.035);
+    --fh-glass-highlight: rgba(255, 255, 255, 0.8);
+    --fh-glass-shadow: rgba(15, 23, 42, 0.05);
 
-    --fh-glow: color-mix(in oklab, var(--fh-primary) 24%, transparent);
-    --fh-shadow: rgba(15, 23, 42, 0.09);
-    --fh-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-    --fh-shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-    --fh-shadow-hover: 0 6px 16px rgba(15, 23, 42, 0.1), 0 2px 4px rgba(15, 23, 42, 0.05);
-    --fh-shadow-overlay: 0 16px 36px rgba(15, 23, 42, 0.18);
+    --fh-glow: color-mix(in oklab, var(--fh-primary) 22%, transparent);
+    --fh-shadow: rgba(15, 23, 42, 0.07);
+    --fh-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --fh-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+    --fh-shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
+    --fh-shadow-overlay: 0 16px 36px rgba(15, 23, 42, 0.14);
 
     color-scheme: light;
   }
@@ -124,24 +124,24 @@
       --fh-success-text: var(--fh-success);
       --fh-warning-text: var(--fh-warning);
       --fh-error-text: var(--fh-error);
-      --fh-background: #F1F4F8;
+      --fh-background: #F8FAFC;
       --fh-surface: #FFFFFF;
-      --fh-text: #18202C;
+      --fh-text: #0F172A;
       --fh-text-primary: var(--fh-text);
-      --fh-text-secondary: #3B4758;
-      --fh-text-tertiary: #566376;
-      --fh-placeholder: #728096;
+      --fh-text-secondary: #334155;
+      --fh-text-tertiary: #475569;
+      --fh-placeholder: #64748B;
       --fh-glass-bg: rgba(255, 255, 255, 0.92);
-      --fh-glass-border: rgba(15, 23, 42, 0.11);
-      --fh-glass-hover: rgba(15, 23, 42, 0.04);
-      --fh-glass-highlight: rgba(255, 255, 255, 0.7);
-      --fh-glass-shadow: rgba(15, 23, 42, 0.06);
-      --fh-glow: color-mix(in oklab, var(--fh-primary) 24%, transparent);
-      --fh-shadow: rgba(15, 23, 42, 0.09);
-      --fh-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-      --fh-shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --fh-shadow-hover: 0 6px 16px rgba(15, 23, 42, 0.1), 0 2px 4px rgba(15, 23, 42, 0.05);
-      --fh-shadow-overlay: 0 16px 36px rgba(15, 23, 42, 0.18);
+      --fh-glass-border: rgba(15, 23, 42, 0.09);
+      --fh-glass-hover: rgba(15, 23, 42, 0.035);
+      --fh-glass-highlight: rgba(255, 255, 255, 0.8);
+      --fh-glass-shadow: rgba(15, 23, 42, 0.05);
+      --fh-glow: color-mix(in oklab, var(--fh-primary) 22%, transparent);
+      --fh-shadow: rgba(15, 23, 42, 0.07);
+      --fh-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --fh-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+      --fh-shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --fh-shadow-overlay: 0 16px 36px rgba(15, 23, 42, 0.14);
       color-scheme: light;
     }
   }
@@ -191,11 +191,15 @@
     width: 100%;
     position: relative;
     overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
     transition: background-color 250ms ease, color 250ms ease;
   }
 
   .fh-ui :where(h1, h2, h3, h4) {
-    line-height: 1.25;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
@@ -271,35 +275,22 @@
 
   .fh-ui-section-title {
     font-family: var(--fh-font-headings);
-    font-size: var(--fh-xxl);
-    font-weight: 300;
-    letter-spacing: 0.5px;
+    font-size: clamp(1.4rem, 1.15rem + 1vw, 1.85rem);
+    font-weight: 650;
+    letter-spacing: -0.025em;
     color: var(--fh-text);
-    text-align: center;
-    margin-bottom: var(--fh-lg);
-    padding-top: var(--fh-lg);
-    position: relative;
-  }
-
-  .fh-ui-section-title::after {
-    content: "";
-    display: block;
-    width: 72px;
-    height: 3px;
-    background: var(--fh-primary);
-    margin: var(--fh-sm) auto 0;
-    border-radius: 2px;
-    opacity: 0.75;
+    margin-bottom: var(--fh-sm);
   }
 
   /* Inline code pill, keycaps (<kbd>) & code blocks */
   .fh-ui-code {
     font-family: var(--fh-font-mono);
-    font-size: 0.9em;
-    background: var(--fh-primary-soft);
+    font-size: 0.85em;
+    background: var(--fh-glass-hover);
+    border: 1px solid var(--fh-glass-border);
     color: var(--fh-text);
     padding: 0.08em 0.42em;
-    border-radius: 6px;
+    border-radius: 5px;
   }
 
   .fh-ui-kbd,
@@ -509,6 +500,7 @@
   .fh-ui-wave-divider {
     height: 24px;
     margin: var(--fh-lg) 0;
+    overflow: hidden;
     background: radial-gradient(circle at 50% 100%, color-mix(in oklab, var(--fh-primary) 16%, transparent), transparent 70%);
     border-bottom: 1px solid var(--fh-glass-border);
   }
@@ -552,9 +544,8 @@
      a.fh-ui-card for clickable cards that should lift. */
   .fh-ui-card {
     width: 100%;
-    background: var(--fh-glass-bg);
+    background: var(--fh-surface);
     border: 1px solid var(--fh-glass-border);
-    border-inline-start: 4px solid var(--fh-primary);
     border-radius: var(--fh-radius);
     box-shadow: var(--fh-shadow-card);
     padding: var(--fh-lg);
@@ -643,7 +634,13 @@
     box-shadow: var(--fh-shadow-hover);
   }
 
-  .fh-ui-stat-value { font-size: var(--fh-xl); font-weight: 700; line-height: 1.15; }
+  .fh-ui-stat-value {
+    font-size: var(--fh-xl);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+  }
   .fh-ui-stat-label {
     color: var(--fh-text-tertiary);
     font-size: 0.72rem;
@@ -917,28 +914,29 @@
   .fh-ui-button {
     background: var(--fh-primary);
     color: #fff;
-    border: 1px solid transparent;
-    border-radius: var(--fh-radius);
-    padding: var(--fh-sm) var(--fh-lg);
-    font-size: var(--fh-md);
-    font-weight: 600;
+    border: 1px solid color-mix(in oklab, var(--fh-primary) 85%, #000);
+    border-radius: var(--fh-radius-sm);
+    padding: 0.48rem 1rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
     font-family: inherit;
     line-height: 1.35;
-    min-height: 44px;
+    min-height: 38px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--fh-xs);
     text-decoration: none;
     cursor: pointer;
-    box-shadow: var(--fh-shadow-sm);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), var(--fh-shadow-sm);
     transition: transform var(--fh-transition-fast), box-shadow var(--fh-transition-fast), filter var(--fh-transition-fast), background-color var(--fh-transition-fast);
   }
 
   .fh-ui-button:hover:not(:disabled) {
     filter: brightness(1.06);
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px var(--fh-glow);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 3px 10px var(--fh-glow);
   }
 
   .fh-ui-button:active:not(:disabled) {
@@ -947,21 +945,21 @@
   }
 
   .fh-ui-button:disabled {
-    opacity: 0.55;
+    opacity: 0.5;
     cursor: not-allowed;
   }
 
   .fh-ui-button-sm {
-    min-height: 32px;
-    padding: var(--fh-xs) var(--fh-sm);
-    font-size: 0.84rem;
+    min-height: 30px;
+    padding: 0.28rem 0.72rem;
+    font-size: 0.82rem;
     border-radius: var(--fh-radius-sm);
   }
 
-  .fh-ui-button.secondary { background: var(--fh-secondary); }
-  .fh-ui-button.accent    { background: var(--fh-accent); }
-  .fh-ui-button.success   { background: var(--fh-success); }
-  .fh-ui-button.error     { background: var(--fh-error); }
+  .fh-ui-button.secondary { background: var(--fh-secondary); border-color: transparent; }
+  .fh-ui-button.accent    { background: var(--fh-accent); border-color: transparent; }
+  .fh-ui-button.success   { background: var(--fh-success); border-color: transparent; }
+  .fh-ui-button.error     { background: var(--fh-error); border-color: transparent; }
   .fh-ui-button.ghost {
     background: transparent;
     color: var(--fh-text);
@@ -1068,22 +1066,22 @@
     outline-offset: 2px;
   }
 
-  /* Badges — crisp pills with subtle hover, zero backdrop-filter stacking */
+  /* Badges — crisp hairline pills */
   .fh-ui-badge {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 0.2em 0.7em;
-    font-size: 0.8rem;
+    padding: 0.16em 0.62em;
+    font-size: 0.75rem;
     font-weight: 600;
+    letter-spacing: 0.01em;
     line-height: 1.4;
     white-space: nowrap;
     border-radius: 999px;
     background: var(--fh-surface);
     color: var(--fh-text);
     border: 1px solid var(--fh-glass-border);
-    box-shadow: var(--fh-shadow-sm);
-    transition: transform var(--fh-transition-fast), box-shadow var(--fh-transition-fast), filter var(--fh-transition-fast);
+    transition: border-color var(--fh-transition-fast), filter var(--fh-transition-fast);
   }
 
   .fh-ui-badge:hover {
@@ -1684,15 +1682,16 @@
 
   /* Styled Native <meter> Score Gauge */
   .fh-ui-meter {
+    appearance: none;
     width: 100%;
-    height: 10px;
+    height: 7px;
     border-radius: 999px;
     background: var(--fh-glass-hover);
     border: 1px solid var(--fh-glass-border);
     overflow: hidden;
     vertical-align: middle;
   }
-  .fh-ui-meter-lg { height: 14px; }
+  .fh-ui-meter-lg { height: 10px; }
   .fh-ui-meter::-webkit-meter-bar {
     background: var(--fh-glass-hover);
     border: 0;
@@ -1940,28 +1939,27 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: var(--fh-xs) var(--fh-md);
-    border-radius: var(--fh-radius-sm) var(--fh-radius-sm) 0 0;
-    border: 1px solid transparent;
-    border-bottom: 0;
+    padding: 0.45rem 0.9rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    font-size: 0.9rem;
+    font-weight: 500;
     color: var(--fh-text-secondary);
     cursor: pointer;
     position: relative;
     bottom: -1px;
-    transition: background-color var(--fh-transition-fast), color var(--fh-transition-fast), border-color var(--fh-transition-fast);
+    transition: color var(--fh-transition-fast), border-color var(--fh-transition-fast), background-color var(--fh-transition-fast);
   }
 
   .fh-ui-tab-item:hover,
   .fh-ui-css-tab-label:hover {
-    background: var(--fh-glass-hover);
     color: var(--fh-text);
   }
 
   .fh-ui-tab-item.active,
   .fh-ui-css-tab-input:checked + .fh-ui-css-tab-label {
-    background: var(--fh-surface);
     color: var(--fh-primary-text);
-    border-color: var(--fh-glass-border);
+    border-bottom-color: var(--fh-primary);
     font-weight: 600;
   }
 
@@ -1995,9 +1993,8 @@
   .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(4):checked) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(4),
   .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(5):checked) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(5),
   .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(6):checked) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(6) {
-    background: var(--fh-surface);
     color: var(--fh-primary-text);
-    border-color: var(--fh-glass-border);
+    border-bottom-color: var(--fh-primary);
     font-weight: 600;
   }
 
@@ -2414,7 +2411,6 @@
   .fh-ui-popup-content {
     background: var(--fh-surface);
     border: 1px solid var(--fh-glass-border);
-    border-inline-start: 4px solid var(--fh-primary);
     border-radius: var(--fh-radius);
     box-shadow: var(--fh-shadow-overlay);
     padding: var(--fh-lg);
@@ -2453,7 +2449,6 @@
     background: var(--fh-surface);
     color: var(--fh-text);
     border: 1px solid var(--fh-glass-border);
-    border-inline-start: 4px solid var(--fh-primary);
     border-radius: var(--fh-radius);
     box-shadow: var(--fh-shadow-overlay);
     opacity: 0;
@@ -2576,16 +2571,18 @@
     border: 1px solid var(--fh-glass-border);
   }
   .theme-toggle-label::after {
-    content: "🌙";
+    content: "";
     position: absolute;
-    left: 6px;
-    top: 3px;
-    font-size: 16px;
+    left: 4px;
+    top: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--fh-primary);
     transition: transform var(--fh-transition);
   }
   .theme-toggle-checkbox:checked ~ .theme-toggle-label::after {
-    content: "☀️";
-    transform: translateX(26px);
+    transform: translateX(28px);
   }
 
   @keyframes fh-fade-in {

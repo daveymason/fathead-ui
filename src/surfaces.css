@@ -4,9 +4,8 @@
      a.fh-ui-card for clickable cards that should lift. */
   .fh-ui-card {
     width: 100%;
-    background: var(--fh-glass-bg);
+    background: var(--fh-surface);
     border: 1px solid var(--fh-glass-border);
-    border-inline-start: 4px solid var(--fh-primary);
     border-radius: var(--fh-radius);
     box-shadow: var(--fh-shadow-card);
     padding: var(--fh-lg);
@@ -95,7 +94,13 @@
     box-shadow: var(--fh-shadow-hover);
   }
 
-  .fh-ui-stat-value { font-size: var(--fh-xl); font-weight: 700; line-height: 1.15; }
+  .fh-ui-stat-value {
+    font-size: var(--fh-xl);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+  }
   .fh-ui-stat-label {
     color: var(--fh-text-tertiary);
     font-size: 0.72rem;

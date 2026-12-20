@@ -272,15 +272,16 @@
 
   /* Styled Native <meter> Score Gauge */
   .fh-ui-meter {
+    appearance: none;
     width: 100%;
-    height: 10px;
+    height: 7px;
     border-radius: 999px;
     background: var(--fh-glass-hover);
     border: 1px solid var(--fh-glass-border);
     overflow: hidden;
     vertical-align: middle;
   }
-  .fh-ui-meter-lg { height: 14px; }
+  .fh-ui-meter-lg { height: 10px; }
   .fh-ui-meter::-webkit-meter-bar {
     background: var(--fh-glass-hover);
     border: 0;
