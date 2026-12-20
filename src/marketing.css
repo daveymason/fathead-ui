@@ -61,7 +61,7 @@
     justify-content: center;
     font-size: 1.25rem;
     background: var(--fh-primary-soft);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     margin-bottom: var(--fh-sm);
   }
 
@@ -111,7 +111,7 @@
   }
   .fh-ui-pricing-features li::before {
     content: "✓ ";
-    color: var(--fh-success);
+    color: var(--fh-success-text);
     font-weight: 700;
   }
 

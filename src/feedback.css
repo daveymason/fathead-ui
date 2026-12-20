@@ -50,7 +50,7 @@
     border-color: color-mix(in oklab, var(--fh-primary) 45%, transparent);
     box-shadow: 0 4px 14px color-mix(in oklab, var(--fh-primary) 18%, transparent);
   }
-  :is(.fh-ui-alert-info, .fh-ui-alert.info) :is(.fh-ui-alert-icon, .fh-ui-alert-title) { color: var(--fh-primary); }
+  :is(.fh-ui-alert-info, .fh-ui-alert.info) :is(.fh-ui-alert-icon, .fh-ui-alert-title) { color: var(--fh-primary-text); }
 
   :is(.fh-ui-alert-success, .fh-ui-alert.success) {
     background: color-mix(in oklab, var(--fh-success) 9%, transparent);
@@ -62,7 +62,7 @@
     border-color: color-mix(in oklab, var(--fh-success) 48%, transparent);
     box-shadow: 0 4px 14px color-mix(in oklab, var(--fh-success) 20%, transparent);
   }
-  :is(.fh-ui-alert-success, .fh-ui-alert.success) :is(.fh-ui-alert-icon, .fh-ui-alert-title) { color: var(--fh-success); }
+  :is(.fh-ui-alert-success, .fh-ui-alert.success) :is(.fh-ui-alert-icon, .fh-ui-alert-title) { color: var(--fh-success-text); }
 
   :is(.fh-ui-alert-warning, .fh-ui-alert.warning) {
     background: color-mix(in oklab, var(--fh-warning) 10%, transparent);
@@ -74,7 +74,7 @@
     border-color: color-mix(in oklab, var(--fh-warning) 50%, transparent);
     box-shadow: 0 4px 14px color-mix(in oklab, var(--fh-warning) 20%, transparent);
   }
-  :is(.fh-ui-alert-warning, .fh-ui-alert.warning) :is(.fh-ui-alert-icon, .fh-ui-alert-title) { color: var(--fh-warning); }
+  :is(.fh-ui-alert-warning, .fh-ui-alert.warning) :is(.fh-ui-alert-icon, .fh-ui-alert-title) { color: var(--fh-warning-text); }
 
   :is(.fh-ui-alert-error, .fh-ui-alert.error) {
     background: color-mix(in oklab, var(--fh-error) 9%, transparent);
@@ -86,7 +86,7 @@
     border-color: color-mix(in oklab, var(--fh-error) 48%, transparent);
     box-shadow: 0 4px 14px color-mix(in oklab, var(--fh-error) 20%, transparent);
   }
-  :is(.fh-ui-alert-error, .fh-ui-alert.error) :is(.fh-ui-alert-icon, .fh-ui-alert-title) { color: var(--fh-error); }
+  :is(.fh-ui-alert-error, .fh-ui-alert.error) :is(.fh-ui-alert-icon, .fh-ui-alert-title) { color: var(--fh-error-text); }
 
   /* Dot-variant auto-icons (.fh-ui-alert.info/.success/.warning/.error) */
   :where(.fh-ui-alert.info, .fh-ui-alert.success, .fh-ui-alert.warning, .fh-ui-alert.error)::before {
@@ -100,10 +100,10 @@
     font-weight: 700;
     font-size: 0.85rem;
   }
-  .fh-ui-alert.info::before    { content: "i"; color: var(--fh-primary); background: color-mix(in oklab, var(--fh-primary) 14%, transparent); }
-  .fh-ui-alert.success::before { content: "✓"; color: var(--fh-success); background: color-mix(in oklab, var(--fh-success) 14%, transparent); }
-  .fh-ui-alert.warning::before { content: "!"; color: var(--fh-warning); background: color-mix(in oklab, var(--fh-warning) 14%, transparent); }
-  .fh-ui-alert.error::before   { content: "×"; color: var(--fh-error);   background: color-mix(in oklab, var(--fh-error) 14%, transparent); }
+  .fh-ui-alert.info::before    { content: "i"; color: var(--fh-primary-text); background: color-mix(in oklab, var(--fh-primary) 14%, transparent); }
+  .fh-ui-alert.success::before { content: "✓"; color: var(--fh-success-text); background: color-mix(in oklab, var(--fh-success) 14%, transparent); }
+  .fh-ui-alert.warning::before { content: "!"; color: var(--fh-warning-text); background: color-mix(in oklab, var(--fh-warning) 14%, transparent); }
+  .fh-ui-alert.error::before   { content: "×"; color: var(--fh-error-text);   background: color-mix(in oklab, var(--fh-error) 14%, transparent); }
 
   /* Inline feedback */
   .fh-ui-feedback {

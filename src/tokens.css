@@ -1,13 +1,13 @@
 @layer tokens {
   :root {
-    /* Palette & semantic colors (100% color-mix ready — override any token to re-theme) */
-    --fh-primary: #219EFF;
+    /* Palette & semantic colors (WCAG AA >= 4.5:1 with #fff; 100% color-mix ready) */
+    --fh-primary: #0066CC;
     --fh-secondary: #6A0DAD;
     --fh-tertiary: var(--fh-secondary);
-    --fh-accent: #FF8A00;
-    --fh-success: #2EAD5C;
-    --fh-warning: #D97706;
-    --fh-error: #E5484D;
+    --fh-accent: #B84A00;
+    --fh-success: #147D42;
+    --fh-warning: #B45309;
+    --fh-error: #C92A2A;
     --fh-info: var(--fh-primary);
 
     /* Dark theme defaults */
@@ -70,10 +70,20 @@
     --fh-success-soft: color-mix(in oklab, var(--fh-success) 10%, transparent);
     --fh-warning-soft: color-mix(in oklab, var(--fh-warning) 11%, transparent);
     --fh-error-soft: color-mix(in oklab, var(--fh-error) 10%, transparent);
+    --fh-primary-text: color-mix(in oklab, var(--fh-primary) 55%, #fff);
+    --fh-accent-text: color-mix(in oklab, var(--fh-accent) 55%, #fff);
+    --fh-success-text: color-mix(in oklab, var(--fh-success) 55%, #fff);
+    --fh-warning-text: color-mix(in oklab, var(--fh-warning) 52%, #fff);
+    --fh-error-text: color-mix(in oklab, var(--fh-error) 55%, #fff);
   }
 
   /* Corporate light theme — WCAG AA text contrast & soft, realistic shadows */
   .fh-ui[data-theme="light"] {
+    --fh-primary-text: var(--fh-primary);
+    --fh-accent-text: var(--fh-accent);
+    --fh-success-text: var(--fh-success);
+    --fh-warning-text: var(--fh-warning);
+    --fh-error-text: var(--fh-error);
     --fh-background: #F1F4F8;
     --fh-surface: #FFFFFF;
     --fh-text: #18202C;
@@ -100,6 +110,11 @@
 
   @media (prefers-color-scheme: light) {
     .fh-ui:not([data-theme]) {
+      --fh-primary-text: var(--fh-primary);
+      --fh-accent-text: var(--fh-accent);
+      --fh-success-text: var(--fh-success);
+      --fh-warning-text: var(--fh-warning);
+      --fh-error-text: var(--fh-error);
       --fh-background: #F1F4F8;
       --fh-surface: #FFFFFF;
       --fh-text: #18202C;

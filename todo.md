@@ -1,7 +1,7 @@
-# FatheadUI — v0.2/v0.3 Completion Summary, Post-v0.3 Audit, v0.4 Roadmap & Strategy
+# FatheadUI — v0.2/v0.3/v0.4 Completion Summary & Ecosystem Strategy
 
-> **Updated:** 2026-12-20 | **Current Release:** `v0.3.0` (on branch `v0.3`)
-> **v0.3 (`dist/fathead-ui.min.css`):** **`63.12 KB` minified (`10.18 KB` gzipped)** + optional `dist/marketing.min.css` (`0.92 KB` gzipped), **`0` `*-rgb` vars** (100% `color-mix(in oklab, ...)`), **`0` `transition: all`**, SHA-384 SRI in `dist/sri.json`, **automated `npm test` suite passing live in headless Chrome**.
+> **Updated:** 2026-12-20 | **Current Release:** `v0.4.0` (on `main`)
+> **v0.4 (`dist/fathead-ui.min.css`):** **`63.95 KB` minified (`10.27 KB` gzipped)** + optional `dist/marketing.min.css` (`0.92 KB` gzipped), **`0` `*-rgb` vars** (100% `color-mix(in oklab, ...)`), **`0` `transition: all`**, **WCAG 2.1 AA contrast verified across Light (19/19) & Dark (19/19)**, SHA-384 SRI auto-synced in docs & `dist/sri.json`, **zero-dep `fathead-ui-mcp` stdio server**, and **CI + automated `npm test` suite passing live in headless Chrome**.
 
 ---
 
@@ -38,19 +38,22 @@
 
 ---
 
-## 3. Post-v0.3 Repo Audit & Planned `v0.4.0` Roadmap
+## 3. Completed in `v0.4.0` ✅ (Branch `main`)
 
-### A. Immediate Release & CI Housekeeping
-- [ ] **Merge & Tag `v0.3.0`:** Merge branch `v0.3` (`e6fc6bc`) into `main`, push to GitHub, and create git tag `v0.3.0` (currently `0` git tags exist — required for jsDelivr `@v0.3.0` CDN pinning) + optional `npm publish`.
-- [ ] **Add GitHub Actions CI (`.github/workflows/ci.yml`):** Run `npm run check && npm test` (including headless Chrome verification & `< 10.5 KB` gzip budget guard) on every PR and push to `main`.
-- [ ] **Sync to Ruby Dog `0.4`:** Already synced into **The Patroller `v0.1.0`** (cut custom playground CSS from 191 → 29 lines, fixed 390px mobile overflow); next sync `dist/fathead-ui.min.css` into Ruby Dog `0.4` (`app/assets/stylesheets/fathead_ui.css`).
+### A. Release, CI & Site Housekeeping
+- [x] **Merge & Tag `v0.3.0`:** Merged into `main`, pushed, and tagged `v0.3.0` for jsDelivr `@v0.3.0` CDN pinning.
+- [x] **GitHub Actions CI (`.github/workflows/ci.yml`):** Runs `npm run check && npm test` (Ubuntu latest, Node 22, including headless Chrome WCAG AA/A11y verification, `< 10.5 KB` gzip budget guard, and `fathead-ui-mcp` stdio integration tests) on every PR and push to `main`.
+- [x] **Retire Obsolete `ROADMAP.md`:** Deleted obsolete June 2026 `ROADMAP.md` referencing deleted `FIXES.md`.
+- [x] **Modernize Legacy Site Links (`index.html`, `components.html`, `documentation.html`):** Linked prominently to `./explorer.html` ("Interactive Explorer") and switched stylesheet links to `./dist/fathead-ui.min.css`.
+- [x] **Auto-Sync Version/Size/SRI in Docs:** Enhanced `scripts/build.mjs` (and `--check`) so `npm run build` automatically keeps version, core gzip size, marketing gzip size, and SHA-384 SRI synced in `readme.md` and `available-html-elements.md`.
 
-### B. Legacy Site Cleanup, Docs Automation & A11y (`v0.4.0`)
-- [ ] **Retire Obsolete `ROADMAP.md`:** `ROADMAP.md` (dated June 2026) references a deleted `FIXES.md` and duplicates `todo.md` — remove or replace with a pointer to `todo.md`.
-- [ ] **Modernize Legacy Demo Pages (`index.html`, `components.html`, `documentation.html`):** Link `explorer.html` prominently from the homepage/nav, switch `<link>` tags to `./dist/fathead-ui.min.css`, and break the monolithic 70 KB `documentation.html` into focused guides (*Quickstart*, *Theming with `color-mix()`*, *Zero-JS Contracts*, *Migrating from Bootstrap 5*, *Strict CSP*).
-- [ ] **Auto-Sync Version/Size/SRI in Docs:** Have `scripts/build.mjs` inject the exact version, gzip size, and SHA-384 hash into docs so figures never drift.
-- [ ] **Automated WCAG AA Contrast Audit:** Add axe-core contrast & ARIA checks inside `scripts/test.mjs` across light & dark themes (plus `:user-invalid` and anchored popover assertions).
-- [ ] **Build `fathead-ui-mcp` (`v0.4`):** Ship a lightweight read-only local/npx MCP server exposing `list_components`, `get_component`, `get_tokens`, and `validate_html` so coding agents generate valid zero-JS FatheadUI markup on the first try.
+### B. Automated WCAG 2.1 AA Contrast, A11y & `fathead-ui-mcp`
+- [x] **Automated WCAG 2.1 AA Contrast & A11y Audit (`scripts/test.mjs`):** Added headless Chrome canvas RGBA contrast verification across BOTH Light (19/19, min `4.84:1`) and Dark (19/19, min `5.20:1`) themes, upgraded semantic palette + `color-mix(in oklab)` `--fh-*-text` foreground tokens in `src/tokens.css`, and added live `:user-invalid` form validation and anchored `[popover]` click assertions.
+- [x] **Zero-Dependency `fathead-ui-mcp` Server (`mcp/server.mjs`):** Shipped executable Node 22 stdio JSON-RPC 2.0 MCP server (`"bin": { "fathead-ui-mcp": "./mcp/server.mjs" }`) with 4 read-only tools (`list_components`, `get_component`, `get_tokens`, `validate_html`) and full automated stdio integration tests in `scripts/test.mjs`.
+
+### C. Upcoming Ecosystem Follow-Ups
+- [ ] **Sync to Ruby Dog `0.4`:** Sync `v0.4.0` `dist/fathead-ui.min.css` (with WCAG AA tokens) into Ruby Dog `0.4` (`app/assets/stylesheets/fathead_ui.css`).
+- [ ] **Optional `npm publish`:** Publish `fathead-ui@0.4.0` (including `fathead-ui-mcp` bin) to npmjs.com.
 
 ---
 

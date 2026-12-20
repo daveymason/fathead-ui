@@ -10,7 +10,7 @@
     <meta property="og:title" content="Fathead UI – CSS-First UI Kit" />
     <meta property="og:description" content="A futuristic, CSS-first framework with golden-ratio spacing, glassmorphism, and light/dark themes." />
     <meta property="og:type" content="website" />
-    <link rel="stylesheet" href="./fathead-ui.css" />
+    <link rel="stylesheet" href="./dist/fathead-ui.min.css" />
     <link rel="stylesheet" href="./demo/demo.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
@@ -20,7 +20,8 @@
   <div class="fh-ui-navbar">
     <a href="/" class="logo">Fathead UI</a>
     <div class="nav-links">
-      <a href="/" class="nav-link active">Home</a>
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="./explorer.html" class="nav-link">Interactive Explorer</a>
       <a href="components.html" class="nav-link">Components</a>
       <a href="documentation.html" class="nav-link">Docs</a>
     </div>
@@ -47,7 +48,7 @@
           <button class="copy-button" data-clipboard-target="#copy-text-npm"><i class="fa-solid fa-copy"></i> Copy</button>
         </div>
         <div class="hero-cta-buttons">
-          <!-- <button id="prompt-btn" class="fh-ui-button hero-action-button orange-btn"><i class="fa-solid fa-magic"></i> Prompt</button> -->
+          <a href="./explorer.html" class="fh-ui-button hero-action-button"><i class="fa-solid fa-compass"></i> Interactive Explorer</a>
           <a href="https://github.com/daveymason/fathead-ui" target="_blank" class="fh-ui-button hero-action-button purple-btn"><i class="fa-brands fa-github"></i> Code</a>
         </div>
       </div>

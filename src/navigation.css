@@ -46,7 +46,7 @@
     background: var(--fh-glass-hover);
   }
   .fh-ui-navigation-item.active {
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     background: color-mix(in oklab, var(--fh-primary) 12%, transparent);
     font-weight: 600;
   }
@@ -72,7 +72,7 @@
     opacity: 0.55;
   }
   .fh-ui-breadcrumb-item a { color: var(--fh-text-secondary); text-decoration: none; }
-  .fh-ui-breadcrumb-item a:hover { color: var(--fh-primary); text-decoration: underline; }
+  .fh-ui-breadcrumb-item a:hover { color: var(--fh-primary-text); text-decoration: underline; }
 
   /* Pagination */
   .fh-ui-pagination {
@@ -105,7 +105,7 @@
   }
   .fh-ui-pagination :where(a, button, .fh-ui-pagination-item):hover:not(.disabled) {
     border-color: var(--fh-primary);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     background: color-mix(in oklab, var(--fh-primary) 8%, transparent);
   }
   .fh-ui-pagination .disabled { opacity: 0.45; pointer-events: none; }

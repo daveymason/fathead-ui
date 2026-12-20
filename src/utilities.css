@@ -7,11 +7,11 @@
 
   /* Compact utility helpers */
   .fh-ui-text-center  { text-align: center; }
-  .fh-ui-text-primary { color: var(--fh-primary); }
-  .fh-ui-text-accent  { color: var(--fh-accent); }
-  .fh-ui-text-success { color: var(--fh-success); }
-  .fh-ui-text-warning { color: var(--fh-warning); }
-  .fh-ui-text-error   { color: var(--fh-error); }
+  .fh-ui-text-primary { color: var(--fh-primary-text); }
+  .fh-ui-text-accent  { color: var(--fh-accent-text); }
+  .fh-ui-text-success { color: var(--fh-success-text); }
+  .fh-ui-text-warning { color: var(--fh-warning-text); }
+  .fh-ui-text-error   { color: var(--fh-error-text); }
   .fh-ui-text-muted   { color: var(--fh-text-tertiary); }
   .fh-ui-mono         { font-family: var(--fh-font-mono); }
   .fh-ui-flex         { display: flex; }

@@ -18,8 +18,8 @@
     font-size: 0.8rem;
     color: var(--fh-text-tertiary);
   }
-  .fh-ui-form-help.valid { color: var(--fh-success); }
-  .fh-ui-form-help.error { color: var(--fh-error); }
+  .fh-ui-form-help.valid { color: var(--fh-success-text); }
+  .fh-ui-form-help.error { color: var(--fh-error-text); }
 
   :where(.fh-ui-input, .fh-ui-form-input, .fh-ui-textarea, .fh-ui-select) {
     width: 100%;
@@ -64,7 +64,7 @@
     margin-top: var(--fh-xxs);
     font-size: 0.82rem;
     font-weight: 500;
-    color: var(--fh-error);
+    color: var(--fh-error-text);
   }
   .fh-ui-form-group:has(:user-invalid) > .fh-ui-form-error,
   :where(.fh-ui-input, .fh-ui-form-input, .fh-ui-textarea, .fh-ui-select):user-invalid + .fh-ui-form-error {
@@ -240,7 +240,7 @@
     transform: translateX(-50%);
     font-size: 0.78rem;
     font-weight: 600;
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     opacity: 0;
     transition: opacity var(--fh-transition-fast);
   }

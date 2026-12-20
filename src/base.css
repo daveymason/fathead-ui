@@ -39,7 +39,7 @@
   }
 
   .fh-ui :where(a) {
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     text-underline-offset: 2px;
   }
   .fh-ui :where(a):hover {

@@ -1,5 +1,5 @@
 /*!
- * FatheadUI v0.3.0
+ * FatheadUI v0.4.0
  * Minimalist CSS-First Design Kit — Golden Ratio, Refined Surfaces, Zero JS Required
  * https://github.com/daveymason/fathead-ui | MIT License
  */
@@ -9,14 +9,14 @@
 /* --- ./tokens.css --- */
 @layer tokens {
   :root {
-    /* Palette & semantic colors (100% color-mix ready — override any token to re-theme) */
-    --fh-primary: #219EFF;
+    /* Palette & semantic colors (WCAG AA >= 4.5:1 with #fff; 100% color-mix ready) */
+    --fh-primary: #0066CC;
     --fh-secondary: #6A0DAD;
     --fh-tertiary: var(--fh-secondary);
-    --fh-accent: #FF8A00;
-    --fh-success: #2EAD5C;
-    --fh-warning: #D97706;
-    --fh-error: #E5484D;
+    --fh-accent: #B84A00;
+    --fh-success: #147D42;
+    --fh-warning: #B45309;
+    --fh-error: #C92A2A;
     --fh-info: var(--fh-primary);
 
     /* Dark theme defaults */
@@ -79,10 +79,20 @@
     --fh-success-soft: color-mix(in oklab, var(--fh-success) 10%, transparent);
     --fh-warning-soft: color-mix(in oklab, var(--fh-warning) 11%, transparent);
     --fh-error-soft: color-mix(in oklab, var(--fh-error) 10%, transparent);
+    --fh-primary-text: color-mix(in oklab, var(--fh-primary) 55%, #fff);
+    --fh-accent-text: color-mix(in oklab, var(--fh-accent) 55%, #fff);
+    --fh-success-text: color-mix(in oklab, var(--fh-success) 55%, #fff);
+    --fh-warning-text: color-mix(in oklab, var(--fh-warning) 52%, #fff);
+    --fh-error-text: color-mix(in oklab, var(--fh-error) 55%, #fff);
   }
 
   /* Corporate light theme — WCAG AA text contrast & soft, realistic shadows */
   .fh-ui[data-theme="light"] {
+    --fh-primary-text: var(--fh-primary);
+    --fh-accent-text: var(--fh-accent);
+    --fh-success-text: var(--fh-success);
+    --fh-warning-text: var(--fh-warning);
+    --fh-error-text: var(--fh-error);
     --fh-background: #F1F4F8;
     --fh-surface: #FFFFFF;
     --fh-text: #18202C;
@@ -109,6 +119,11 @@
 
   @media (prefers-color-scheme: light) {
     .fh-ui:not([data-theme]) {
+      --fh-primary-text: var(--fh-primary);
+      --fh-accent-text: var(--fh-accent);
+      --fh-success-text: var(--fh-success);
+      --fh-warning-text: var(--fh-warning);
+      --fh-error-text: var(--fh-error);
       --fh-background: #F1F4F8;
       --fh-surface: #FFFFFF;
       --fh-text: #18202C;
@@ -189,7 +204,7 @@
   }
 
   .fh-ui :where(a) {
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     text-underline-offset: 2px;
   }
   .fh-ui :where(a):hover {
@@ -565,7 +580,7 @@
   }
   details.fh-ui-card > summary:hover {
     background: var(--fh-glass-hover);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
   }
 
   /* Info Cards — localized subtle hover feedback */
@@ -588,10 +603,10 @@
   }
 
   .fh-ui-info-card.with-icon { display: flex; align-items: flex-start; gap: var(--fh-md); }
-  .fh-ui-info-card-icon { font-size: var(--fh-xl); color: var(--fh-primary); display: flex; align-items: center; }
+  .fh-ui-info-card-icon { font-size: var(--fh-xl); color: var(--fh-primary-text); display: flex; align-items: center; }
   .fh-ui-info-card-content { flex: 1; min-width: 0; }
   .fh-ui-info-card h3,
-  .fh-ui-info-card-title { margin: 0 0 var(--fh-xs); font-size: calc(var(--fh-base) * 1.15); color: var(--fh-primary); }
+  .fh-ui-info-card-title { margin: 0 0 var(--fh-xs); font-size: calc(var(--fh-base) * 1.15); color: var(--fh-primary-text); }
   .fh-ui-info-card-text { color: var(--fh-text-secondary); }
 
   .fh-ui-info-card.primary    { border-inline-start-color: var(--fh-primary); }
@@ -701,12 +716,12 @@
   }
   :where(a.fh-ui-list-item, button.fh-ui-list-item, .fh-ui-list-item-action):hover {
     background: var(--fh-glass-hover);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     cursor: pointer;
   }
   .fh-ui-list-item.active {
     background: var(--fh-primary-soft);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     font-weight: 600;
   }
 
@@ -844,7 +859,7 @@
     color: #fff;
   }
   .fh-ui-step.done:not(:last-child)::after { background: var(--fh-success); }
-  .fh-ui-step.current { color: var(--fh-primary); font-weight: 600; }
+  .fh-ui-step.current { color: var(--fh-primary-text); font-weight: 600; }
   .fh-ui-step.current::before {
     background: var(--fh-primary);
     border-color: var(--fh-primary);
@@ -1003,7 +1018,7 @@
   }
   .fh-ui-segmented > label:has(> input:checked) {
     background: var(--fh-surface);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     font-weight: 600;
     box-shadow: var(--fh-shadow-sm);
   }
@@ -1043,7 +1058,7 @@
   .fh-ui-chip.active {
     background: var(--fh-primary-soft);
     border-color: var(--fh-primary);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     font-weight: 600;
   }
   .fh-ui-chip:has(> input:focus-visible) {
@@ -1135,8 +1150,8 @@
     font-size: 0.8rem;
     color: var(--fh-text-tertiary);
   }
-  .fh-ui-form-help.valid { color: var(--fh-success); }
-  .fh-ui-form-help.error { color: var(--fh-error); }
+  .fh-ui-form-help.valid { color: var(--fh-success-text); }
+  .fh-ui-form-help.error { color: var(--fh-error-text); }
 
   :where(.fh-ui-input, .fh-ui-form-input, .fh-ui-textarea, .fh-ui-select) {
     width: 100%;
@@ -1181,7 +1196,7 @@
     margin-top: var(--fh-xxs);
     font-size: 0.82rem;
     font-weight: 500;
-    color: var(--fh-error);
+    color: var(--fh-error-text);
   }
   .fh-ui-form-group:has(:user-invalid) > .fh-ui-form-error,
   :where(.fh-ui-input, .fh-ui-form-input, .fh-ui-textarea, .fh-ui-select):user-invalid + .fh-ui-form-error {
@@ -1357,7 +1372,7 @@
     transform: translateX(-50%);
     font-size: 0.78rem;
     font-weight: 600;
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     opacity: 0;
     transition: opacity var(--fh-transition-fast);
   }
@@ -1445,7 +1460,7 @@
     border-color: color-mix(in oklab, var(--fh-primary) 45%, transparent);
     box-shadow: 0 4px 14px color-mix(in oklab, var(--fh-primary) 18%, transparent);
   }
-  :is(.fh-ui-alert-info, .fh-ui-alert.info) :is(.fh-ui-alert-icon, .fh-ui-alert-title) { color: var(--fh-primary); }
+  :is(.fh-ui-alert-info, .fh-ui-alert.info) :is(.fh-ui-alert-icon, .fh-ui-alert-title) { color: var(--fh-primary-text); }
 
   :is(.fh-ui-alert-success, .fh-ui-alert.success) {
     background: color-mix(in oklab, var(--fh-success) 9%, transparent);
@@ -1457,7 +1472,7 @@
     border-color: color-mix(in oklab, var(--fh-success) 48%, transparent);
     box-shadow: 0 4px 14px color-mix(in oklab, var(--fh-success) 20%, transparent);
   }
-  :is(.fh-ui-alert-success, .fh-ui-alert.success) :is(.fh-ui-alert-icon, .fh-ui-alert-title) { color: var(--fh-success); }
+  :is(.fh-ui-alert-success, .fh-ui-alert.success) :is(.fh-ui-alert-icon, .fh-ui-alert-title) { color: var(--fh-success-text); }
 
   :is(.fh-ui-alert-warning, .fh-ui-alert.warning) {
     background: color-mix(in oklab, var(--fh-warning) 10%, transparent);
@@ -1469,7 +1484,7 @@
     border-color: color-mix(in oklab, var(--fh-warning) 50%, transparent);
     box-shadow: 0 4px 14px color-mix(in oklab, var(--fh-warning) 20%, transparent);
   }
-  :is(.fh-ui-alert-warning, .fh-ui-alert.warning) :is(.fh-ui-alert-icon, .fh-ui-alert-title) { color: var(--fh-warning); }
+  :is(.fh-ui-alert-warning, .fh-ui-alert.warning) :is(.fh-ui-alert-icon, .fh-ui-alert-title) { color: var(--fh-warning-text); }
 
   :is(.fh-ui-alert-error, .fh-ui-alert.error) {
     background: color-mix(in oklab, var(--fh-error) 9%, transparent);
@@ -1481,7 +1496,7 @@
     border-color: color-mix(in oklab, var(--fh-error) 48%, transparent);
     box-shadow: 0 4px 14px color-mix(in oklab, var(--fh-error) 20%, transparent);
   }
-  :is(.fh-ui-alert-error, .fh-ui-alert.error) :is(.fh-ui-alert-icon, .fh-ui-alert-title) { color: var(--fh-error); }
+  :is(.fh-ui-alert-error, .fh-ui-alert.error) :is(.fh-ui-alert-icon, .fh-ui-alert-title) { color: var(--fh-error-text); }
 
   /* Dot-variant auto-icons (.fh-ui-alert.info/.success/.warning/.error) */
   :where(.fh-ui-alert.info, .fh-ui-alert.success, .fh-ui-alert.warning, .fh-ui-alert.error)::before {
@@ -1495,10 +1510,10 @@
     font-weight: 700;
     font-size: 0.85rem;
   }
-  .fh-ui-alert.info::before    { content: "i"; color: var(--fh-primary); background: color-mix(in oklab, var(--fh-primary) 14%, transparent); }
-  .fh-ui-alert.success::before { content: "✓"; color: var(--fh-success); background: color-mix(in oklab, var(--fh-success) 14%, transparent); }
-  .fh-ui-alert.warning::before { content: "!"; color: var(--fh-warning); background: color-mix(in oklab, var(--fh-warning) 14%, transparent); }
-  .fh-ui-alert.error::before   { content: "×"; color: var(--fh-error);   background: color-mix(in oklab, var(--fh-error) 14%, transparent); }
+  .fh-ui-alert.info::before    { content: "i"; color: var(--fh-primary-text); background: color-mix(in oklab, var(--fh-primary) 14%, transparent); }
+  .fh-ui-alert.success::before { content: "✓"; color: var(--fh-success-text); background: color-mix(in oklab, var(--fh-success) 14%, transparent); }
+  .fh-ui-alert.warning::before { content: "!"; color: var(--fh-warning-text); background: color-mix(in oklab, var(--fh-warning) 14%, transparent); }
+  .fh-ui-alert.error::before   { content: "×"; color: var(--fh-error-text);   background: color-mix(in oklab, var(--fh-error) 14%, transparent); }
 
   /* Inline feedback */
   .fh-ui-feedback {
@@ -1764,7 +1779,7 @@
     background: var(--fh-glass-hover);
   }
   .fh-ui-navigation-item.active {
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     background: color-mix(in oklab, var(--fh-primary) 12%, transparent);
     font-weight: 600;
   }
@@ -1790,7 +1805,7 @@
     opacity: 0.55;
   }
   .fh-ui-breadcrumb-item a { color: var(--fh-text-secondary); text-decoration: none; }
-  .fh-ui-breadcrumb-item a:hover { color: var(--fh-primary); text-decoration: underline; }
+  .fh-ui-breadcrumb-item a:hover { color: var(--fh-primary-text); text-decoration: underline; }
 
   /* Pagination */
   .fh-ui-pagination {
@@ -1823,7 +1838,7 @@
   }
   .fh-ui-pagination :where(a, button, .fh-ui-pagination-item):hover:not(.disabled) {
     border-color: var(--fh-primary);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     background: color-mix(in oklab, var(--fh-primary) 8%, transparent);
   }
   .fh-ui-pagination .disabled { opacity: 0.45; pointer-events: none; }
@@ -1937,7 +1952,7 @@
   .fh-ui-tab-item.active,
   .fh-ui-css-tab-input:checked + .fh-ui-css-tab-label {
     background: var(--fh-surface);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     border-color: var(--fh-glass-border);
     font-weight: 600;
   }
@@ -1973,7 +1988,7 @@
   .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(5):checked) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(5),
   .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(6):checked) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(6) {
     background: var(--fh-surface);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     border-color: var(--fh-glass-border);
     font-weight: 600;
   }
@@ -2032,7 +2047,7 @@
   .fh-ui-accordion-header:hover,
   .fh-ui-css-accordion-header:hover {
     background: var(--fh-glass-hover);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
   }
 
   .fh-ui-css-accordion-header::after {
@@ -2049,7 +2064,7 @@
 
   .fh-ui-css-accordion-checkbox:checked + .fh-ui-css-accordion-header {
     background: color-mix(in oklab, var(--fh-primary) 8%, transparent);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     font-weight: 600;
   }
   .fh-ui-css-accordion-checkbox:checked + .fh-ui-css-accordion-header::after {
@@ -2101,7 +2116,7 @@
   }
   .fh-ui-accordion > details[open] > summary {
     background: var(--fh-primary-soft);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     font-weight: 600;
   }
   .fh-ui-accordion > details[open] > summary::before { rotate: 45deg; }
@@ -2311,7 +2326,7 @@
   .fh-ui-dropdown-item:hover,
   .fh-ui-css-dropdown-item:hover {
     background: color-mix(in oklab, var(--fh-primary) 10%, transparent);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
   }
 
   /* Native Popover Action Panel + CSS Anchor Positioning (progressive enhancement).
@@ -2403,7 +2418,7 @@
   .fh-ui-dialog-content h3,
   .fh-ui-popup-content h3 {
     margin: 0 0 var(--fh-sm);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     font-size: 1.2rem;
     font-weight: 600;
   }
@@ -2496,11 +2511,11 @@
 
   /* Compact utility helpers */
   .fh-ui-text-center  { text-align: center; }
-  .fh-ui-text-primary { color: var(--fh-primary); }
-  .fh-ui-text-accent  { color: var(--fh-accent); }
-  .fh-ui-text-success { color: var(--fh-success); }
-  .fh-ui-text-warning { color: var(--fh-warning); }
-  .fh-ui-text-error   { color: var(--fh-error); }
+  .fh-ui-text-primary { color: var(--fh-primary-text); }
+  .fh-ui-text-accent  { color: var(--fh-accent-text); }
+  .fh-ui-text-success { color: var(--fh-success-text); }
+  .fh-ui-text-warning { color: var(--fh-warning-text); }
+  .fh-ui-text-error   { color: var(--fh-error-text); }
   .fh-ui-text-muted   { color: var(--fh-text-tertiary); }
   .fh-ui-mono         { font-family: var(--fh-font-mono); }
   .fh-ui-flex         { display: flex; }

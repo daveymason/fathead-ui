@@ -1,4 +1,4 @@
-/*! FatheadUI Marketing Add-On v0.3.0 | MIT License */
+/*! FatheadUI Marketing Add-On v0.4.0 | MIT License */
 /* Optional FatheadUI Marketing Add-On (`fathead-ui/marketing.css`).
    Kept outside the core bundle so dashboard apps never pay for landing-page styles. */
 @layer components {
@@ -62,7 +62,7 @@
     justify-content: center;
     font-size: 1.25rem;
     background: var(--fh-primary-soft);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     margin-bottom: var(--fh-sm);
   }
 
@@ -112,7 +112,7 @@
   }
   .fh-ui-pricing-features li::before {
     content: "✓ ";
-    color: var(--fh-success);
+    color: var(--fh-success-text);
     font-weight: 700;
   }
 

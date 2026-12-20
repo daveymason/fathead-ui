@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <title>FatheadUI v0.3 — Interactive Component Explorer</title>
+  <title>FatheadUI v0.4 — Interactive Component Explorer</title>
   <link rel="icon" href="./favicon.ico" />
   <link rel="stylesheet" href="./dist/fathead-ui.min.css" />
   <link rel="stylesheet" href="./dist/marketing.min.css" />
@@ -40,7 +40,7 @@
   <!-- Zero-JS Dismissible Announcement Banner -->
   <input type="checkbox" id="top-banner-dismiss" class="fh-ui-banner-checkbox" />
   <div class="fh-ui-banner" role="region" aria-label="Release announcement">
-    <span><strong>FatheadUI v0.3.0</strong> — 100% <span class="fh-ui-code">color-mix(in oklab)</span>, <span class="fh-ui-code">@container</span> queries, <span class="fh-ui-code">@starting-style</span>, timeline, stepper, meter, banner &amp; toast stack — ~10 KB gzipped, zero JS.</span>
+    <span><strong>FatheadUI v0.4.0</strong> — 100% <span class="fh-ui-code">color-mix(in oklab)</span>, WCAG AA contrast verified, <span class="fh-ui-code">@container</span> queries, <span class="fh-ui-code">@starting-style</span> &amp; <span class="fh-ui-code">fathead-ui-mcp</span> — ~10 KB gzipped, zero JS.</span>
     <label for="top-banner-dismiss" class="fh-ui-banner-close" aria-label="Dismiss announcement">✕</label>
   </div>
 
@@ -49,20 +49,20 @@
     <div class="fh-ui-flex fh-ui-items-center fh-ui-gap-sm fh-ui-flex-wrap">
       <button type="button" class="fh-ui-button fh-ui-button-sm ghost ex-nav-mobile" popovertarget="mobile-nav">☰ Menu</button>
       <strong>FatheadUI</strong>
-      <span class="fh-ui-code">v0.3.0</span>
+      <span class="fh-ui-code">v0.4.0</span>
       <span class="fh-ui-badge primary">Explorer</span>
     </div>
 
     <div class="fh-ui-flex fh-ui-items-center fh-ui-gap-sm fh-ui-flex-wrap" aria-label="Live theme customizer">
       <label class="fh-ui-flex fh-ui-items-center fh-ui-gap-xs" title="Live --fh-primary color">
         <span class="fh-ui-text-muted" style="font-size:0.8rem;">Primary</span>
-        <input type="color" id="primary-picker" class="ex-color-input" value="#219EFF" aria-label="Pick primary brand color" />
+        <input type="color" id="primary-picker" class="ex-color-input" value="#0066CC" aria-label="Pick primary brand color" />
       </label>
       <div class="fh-ui-flex fh-ui-gap-xs" role="group" aria-label="Preset brand colors">
-        <button type="button" class="ex-swatch" data-color="#219EFF" style="background:#219EFF" title="Ocean Blue"></button>
+        <button type="button" class="ex-swatch" data-color="#0066CC" style="background:#0066CC" title="Ocean Blue"></button>
         <button type="button" class="ex-swatch" data-color="#7C3AED" style="background:#7C3AED" title="Electric Violet"></button>
-        <button type="button" class="ex-swatch" data-color="#10B981" style="background:#10B981" title="Emerald"></button>
-        <button type="button" class="ex-swatch" data-color="#E11D48" style="background:#E11D48" title="Crimson"></button>
+        <button type="button" class="ex-swatch" data-color="#147D42" style="background:#147D42" title="Emerald"></button>
+        <button type="button" class="ex-swatch" data-color="#C92A2A" style="background:#C92A2A" title="Crimson"></button>
       </div>
       <label class="fh-ui-chip" title="Toggle zero-blur flat mode"><input type="checkbox" id="flat-toggle" /> Flat</label>
       <button type="button" id="theme-toggle" class="fh-ui-button fh-ui-button-sm ghost">🌙 Dark</button>
@@ -125,7 +125,7 @@
             <span>Drop-in CDN + SHA-384 SRI (from dist/sri.json)</span>
             <button type="button" class="fh-ui-button fh-ui-button-sm ghost" data-copy="sri-snippet">Copy</button>
           </div>
-          <pre><code id="sri-snippet">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fathead-ui@0.3.0/dist/fathead-ui.min.css" /&gt;</code></pre>
+          <pre><code id="sri-snippet">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fathead-ui@0.4.0/dist/fathead-ui.min.css" /&gt;</code></pre>
         </div>
       </section>
 

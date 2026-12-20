@@ -33,7 +33,7 @@
   }
   details.fh-ui-card > summary:hover {
     background: var(--fh-glass-hover);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
   }
 
   /* Info Cards — localized subtle hover feedback */
@@ -56,10 +56,10 @@
   }
 
   .fh-ui-info-card.with-icon { display: flex; align-items: flex-start; gap: var(--fh-md); }
-  .fh-ui-info-card-icon { font-size: var(--fh-xl); color: var(--fh-primary); display: flex; align-items: center; }
+  .fh-ui-info-card-icon { font-size: var(--fh-xl); color: var(--fh-primary-text); display: flex; align-items: center; }
   .fh-ui-info-card-content { flex: 1; min-width: 0; }
   .fh-ui-info-card h3,
-  .fh-ui-info-card-title { margin: 0 0 var(--fh-xs); font-size: calc(var(--fh-base) * 1.15); color: var(--fh-primary); }
+  .fh-ui-info-card-title { margin: 0 0 var(--fh-xs); font-size: calc(var(--fh-base) * 1.15); color: var(--fh-primary-text); }
   .fh-ui-info-card-text { color: var(--fh-text-secondary); }
 
   .fh-ui-info-card.primary    { border-inline-start-color: var(--fh-primary); }
@@ -169,12 +169,12 @@
   }
   :where(a.fh-ui-list-item, button.fh-ui-list-item, .fh-ui-list-item-action):hover {
     background: var(--fh-glass-hover);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     cursor: pointer;
   }
   .fh-ui-list-item.active {
     background: var(--fh-primary-soft);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     font-weight: 600;
   }
 
@@ -312,7 +312,7 @@
     color: #fff;
   }
   .fh-ui-step.done:not(:last-child)::after { background: var(--fh-success); }
-  .fh-ui-step.current { color: var(--fh-primary); font-weight: 600; }
+  .fh-ui-step.current { color: var(--fh-primary-text); font-weight: 600; }
   .fh-ui-step.current::before {
     background: var(--fh-primary);
     border-color: var(--fh-primary);

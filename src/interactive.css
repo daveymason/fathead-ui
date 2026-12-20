@@ -41,7 +41,7 @@
   .fh-ui-tab-item.active,
   .fh-ui-css-tab-input:checked + .fh-ui-css-tab-label {
     background: var(--fh-surface);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     border-color: var(--fh-glass-border);
     font-weight: 600;
   }
@@ -77,7 +77,7 @@
   .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(5):checked) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(5),
   .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(6):checked) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(6) {
     background: var(--fh-surface);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     border-color: var(--fh-glass-border);
     font-weight: 600;
   }
@@ -136,7 +136,7 @@
   .fh-ui-accordion-header:hover,
   .fh-ui-css-accordion-header:hover {
     background: var(--fh-glass-hover);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
   }
 
   .fh-ui-css-accordion-header::after {
@@ -153,7 +153,7 @@
 
   .fh-ui-css-accordion-checkbox:checked + .fh-ui-css-accordion-header {
     background: color-mix(in oklab, var(--fh-primary) 8%, transparent);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     font-weight: 600;
   }
   .fh-ui-css-accordion-checkbox:checked + .fh-ui-css-accordion-header::after {
@@ -205,7 +205,7 @@
   }
   .fh-ui-accordion > details[open] > summary {
     background: var(--fh-primary-soft);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     font-weight: 600;
   }
   .fh-ui-accordion > details[open] > summary::before { rotate: 45deg; }
@@ -415,7 +415,7 @@
   .fh-ui-dropdown-item:hover,
   .fh-ui-css-dropdown-item:hover {
     background: color-mix(in oklab, var(--fh-primary) 10%, transparent);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
   }
 
   /* Native Popover Action Panel + CSS Anchor Positioning (progressive enhancement).
@@ -507,7 +507,7 @@
   .fh-ui-dialog-content h3,
   .fh-ui-popup-content h3 {
     margin: 0 0 var(--fh-sm);
-    color: var(--fh-primary);
+    color: var(--fh-primary-text);
     font-size: 1.2rem;
     font-weight: 600;
   }
