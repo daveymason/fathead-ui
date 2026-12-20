@@ -51,6 +51,26 @@
   :where(.fh-ui-input, .fh-ui-form-input, .fh-ui-textarea, .fh-ui-select).valid   { border-color: var(--fh-success); }
   :where(.fh-ui-input, .fh-ui-form-input, .fh-ui-textarea, .fh-ui-select).invalid { border-color: var(--fh-error); }
 
+  /* Zero-JS post-interaction HTML5 constraint validation (:user-invalid / :user-valid) */
+  :where(.fh-ui-input, .fh-ui-form-input, .fh-ui-textarea, .fh-ui-select):user-invalid {
+    border-color: var(--fh-error);
+    background: var(--fh-error-soft);
+  }
+  :where(.fh-ui-input, .fh-ui-form-input, .fh-ui-textarea, .fh-ui-select):user-valid {
+    border-color: var(--fh-success);
+  }
+  .fh-ui-form-error {
+    display: none;
+    margin-top: var(--fh-xxs);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--fh-error);
+  }
+  .fh-ui-form-group:has(:user-invalid) > .fh-ui-form-error,
+  :where(.fh-ui-input, .fh-ui-form-input, .fh-ui-textarea, .fh-ui-select):user-invalid + .fh-ui-form-error {
+    display: block;
+  }
+
   /* Floating label group */
   .fh-ui-form-floating {
     position: relative;
@@ -71,7 +91,7 @@
   .fh-ui-textarea { min-height: 110px; resize: vertical; }
 
   /* Compact dashboard density modifiers */
-  :where(.fh-ui-input-sm, .fh-ui-select-sm) {
+  :is(.fh-ui-input-sm, .fh-ui-select-sm) {
     padding: var(--fh-xs) var(--fh-sm);
     font-size: 0.85rem;
     border-radius: var(--fh-radius-sm);

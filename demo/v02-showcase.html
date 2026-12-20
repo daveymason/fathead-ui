@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>FatheadUI v0.2 — Zero-JS Component Showcase</title>
+  <link rel="stylesheet" href="../dist/fathead-ui.min.css" />
+</head>
+<body class="fh-ui" data-theme="light">
+  <header class="fh-ui-navbar">
+    <div class="fh-ui-flex fh-ui-gap-sm" style="align-items:center;">
+      <label for="nav-drawer" class="fh-ui-button fh-ui-button-sm ghost" aria-label="Open menu">☰ Menu</label>
+      <strong>FatheadUI <span class="fh-ui-code">v0.2.0</span></strong>
+    </div>
+    <button type="button" class="fh-ui-button fh-ui-button-sm" popovertarget="pop-drawer">Native Popover Drawer →</button>
+  </header>
+
+  <!-- Zero-JS Checkbox Off-Canvas Drawer -->
+  <input type="checkbox" id="nav-drawer" class="fh-ui-drawer-checkbox" />
+  <div class="fh-ui-drawer">
+    <label for="nav-drawer" class="fh-ui-close-overlay" aria-label="Close menu"></label>
+    <aside class="fh-ui-drawer-panel" aria-label="Primary navigation">
+      <h3>Off-Canvas Drawer</h3>
+      <p class="fh-ui-m-2">Zero-JS slide-over navigation.</p>
+      <div class="fh-ui-list-group">
+        <a href="#tabs-demo" class="fh-ui-list-item active">Zero-JS Tabs <span class="fh-ui-badge primary">New</span></a>
+        <a href="#controls-demo" class="fh-ui-list-item">Chips &amp; Segmented</a>
+        <a href="#validation-demo" class="fh-ui-list-item">:user-invalid Form</a>
+        <a href="#accordion-demo" class="fh-ui-list-item">Native &lt;details&gt;</a>
+      </div>
+      <div class="fh-ui-m-3">
+        <label for="nav-drawer" class="fh-ui-button fh-ui-button-sm ghost">Close</label>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Native [popover] Drawer (Esc-to-close + light-dismiss built in) -->
+  <aside id="pop-drawer" popover class="fh-ui-drawer-panel" aria-label="Quick details">
+    <h3>Native Popover Drawer</h3>
+    <p class="fh-ui-m-2">Press <kbd>Esc</kbd> or click outside to dismiss — zero JavaScript.</p>
+    <button type="button" class="fh-ui-button fh-ui-button-sm" popovertarget="pop-drawer" popovertargetaction="hide">Dismiss</button>
+  </aside>
+
+  <main class="fh-ui-container">
+    <section class="fh-ui-card" id="tabs-demo">
+      <h2>1. Zero-JS Horizontal Tabs + Grounded Card</h2>
+      <p class="fh-ui-m-2">Notice this outer card stays calm while internal controls highlight cleanly on hover.</p>
+
+      <div class="fh-ui-tabs">
+        <input type="radio" name="demo-tabs" id="t1" class="fh-ui-css-tab-input" checked />
+        <input type="radio" name="demo-tabs" id="t2" class="fh-ui-css-tab-input" />
+        <input type="radio" name="demo-tabs" id="t3" class="fh-ui-css-tab-input" />
+
+        <div class="fh-ui-tabs-nav" role="tablist">
+          <label for="t1" class="fh-ui-tab-item">Overview</label>
+          <label for="t2" class="fh-ui-tab-item">Details &amp; List</label>
+          <label for="t3" class="fh-ui-tab-item">Skeletons</label>
+        </div>
+
+        <div class="fh-ui-tabs-content">
+          <div class="fh-ui-tab-pane">
+            <div class="fh-ui-alert fh-ui-alert-success">
+              <span class="fh-ui-alert-icon">✅</span>
+              <div class="fh-ui-alert-content">
+                <p class="fh-ui-alert-title">Hover this alert</p>
+                <p class="fh-ui-alert-text">Localized semantic border &amp; soft green shadow on hover.</p>
+              </div>
+            </div>
+            <div class="fh-ui-stat-grid">
+              <div class="fh-ui-stat"><div class="fh-ui-stat-value">7.9 KB</div><div class="fh-ui-stat-label">Gzipped Min</div></div>
+              <div class="fh-ui-stat"><div class="fh-ui-stat-value">0 KB</div><div class="fh-ui-stat-label">JS Required</div></div>
+              <div class="fh-ui-stat"><div class="fh-ui-stat-value">100%</div><div class="fh-ui-stat-label">Pure CSS</div></div>
+            </div>
+          </div>
+
+          <div class="fh-ui-tab-pane">
+            <dl class="fh-ui-dl">
+              <dt>Version</dt><dd><span class="fh-ui-code">0.2.0</span></dd>
+              <dt>Shortcut</dt><dd><kbd>Ctrl</kbd> + <kbd>K</kbd></dd>
+              <dt>Team</dt>
+              <dd>
+                <div class="fh-ui-avatar-group">
+                  <span class="fh-ui-avatar fh-ui-avatar-sm">DM<span class="fh-ui-avatar-status"></span></span>
+                  <span class="fh-ui-avatar fh-ui-avatar-sm" style="background:var(--fh-secondary)">RD</span>
+                  <span class="fh-ui-avatar fh-ui-avatar-sm" style="background:var(--fh-accent)">TP</span>
+                </div>
+              </dd>
+            </dl>
+          </div>
+
+          <div class="fh-ui-tab-pane">
+            <div class="fh-ui-flex fh-ui-gap-sm" style="align-items:center;">
+              <span class="fh-ui-skeleton fh-ui-skeleton-circle"></span>
+              <div style="flex:1;">
+                <span class="fh-ui-skeleton fh-ui-skeleton-text" style="width:60%;"></span>
+                <span class="fh-ui-skeleton fh-ui-skeleton-text" style="width:90%;"></span>
+              </div>
+            </div>
+            <span class="fh-ui-skeleton fh-ui-skeleton-card fh-ui-m-2"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fh-ui-card" id="controls-demo">
+      <h2>2. Filter Chips, Segmented Control &amp; Button Group</h2>
+      <div class="fh-ui-flex fh-ui-gap-sm fh-ui-m-2" style="flex-wrap:wrap;align-items:center;">
+        <label class="fh-ui-chip"><input type="checkbox" checked /> KEV Only</label>
+        <label class="fh-ui-chip"><input type="checkbox" /> Fix Available</label>
+        <label class="fh-ui-chip"><input type="checkbox" /> Unresolved VEX</label>
+      </div>
+      <div class="fh-ui-flex fh-ui-gap-sm fh-ui-m-2" style="flex-wrap:wrap;align-items:center;">
+        <div class="fh-ui-segmented" role="radiogroup" aria-label="View mode">
+          <label><input type="radio" name="view" checked /> Table</label>
+          <label><input type="radio" name="view" /> Cards</label>
+          <label><input type="radio" name="view" /> JSON</label>
+        </div>
+        <div class="fh-ui-button-group">
+          <button type="button" class="fh-ui-button fh-ui-button-sm">Export PDF</button>
+          <button type="button" class="fh-ui-button fh-ui-button-sm">SBOM</button>
+          <button type="button" class="fh-ui-button fh-ui-button-sm">CSV</button>
+        </div>
+      </div>
+      <div class="fh-ui-code-block">
+        <div class="fh-ui-code-block-header"><span>Install</span><kbd>npm</kbd></div>
+        <pre><code>npm install fathead-ui</code></pre>
+      </div>
+    </section>
+
+    <section class="fh-ui-card" id="validation-demo">
+      <h2>3. Zero-JS Post-Interaction Validation (:user-invalid)</h2>
+      <form novalidate>
+        <div class="fh-ui-form-group">
+          <label for="email-test" class="fh-ui-form-label">Work Email</label>
+          <input id="email-test" type="email" required class="fh-ui-input" placeholder="you@company.eu" />
+          <div class="fh-ui-form-error">❌ Enter a valid email address (e.g. you@company.eu).</div>
+        </div>
+        <button type="submit" class="fh-ui-button fh-ui-button-sm">Validate</button>
+      </form>
+    </section>
+
+    <section class="fh-ui-card" id="accordion-demo">
+      <h2>4. Native Exclusive &lt;details name="faq"&gt; Accordion</h2>
+      <div class="fh-ui-accordion">
+        <details name="faq" open>
+          <summary>How does single-open exclusivity work without JS?</summary>
+          <p>HTML's native <code>&lt;details name="faq"&gt;</code> groups items natively and animates cleanly via <code>::details-content</code>.</p>
+        </details>
+        <details name="faq">
+          <summary>How does dynamic theming work?</summary>
+          <p>Override <code>--fh-primary</code> on <code>:root</code> and <code>color-mix(in oklab, ...)</code> automatically derives soft tints, borders, and focus glow.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

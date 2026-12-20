@@ -177,6 +177,127 @@
     display: block;
   }
 
+  /* Native <details> Accordion (supports exclusive `name="..."` + smooth ::details-content) */
+  .fh-ui-accordion > details:not(:last-child) {
+    border-bottom: 1px solid var(--fh-glass-border);
+  }
+  .fh-ui-accordion > details > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: var(--fh-sm);
+    padding: var(--fh-sm) var(--fh-md);
+    font-weight: 500;
+    color: var(--fh-text);
+    cursor: pointer;
+    transition: background-color var(--fh-transition-fast), color var(--fh-transition-fast);
+  }
+  .fh-ui-accordion > details > summary::-webkit-details-marker { display: none; }
+  .fh-ui-accordion > details > summary::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    rotate: -45deg;
+    flex-shrink: 0;
+    transition: rotate var(--fh-transition-fast);
+  }
+  .fh-ui-accordion > details[open] > summary {
+    background: var(--fh-primary-soft);
+    color: var(--fh-primary);
+    font-weight: 600;
+  }
+  .fh-ui-accordion > details[open] > summary::before { rotate: 45deg; }
+  .fh-ui-accordion > details > summary:hover { background: var(--fh-glass-hover); }
+  .fh-ui-accordion > details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+  .fh-ui-accordion > details:not([open])::details-content { block-size: 0; }
+  .fh-ui-accordion > details > :not(summary) {
+    padding: var(--fh-sm) var(--fh-md) var(--fh-md);
+    color: var(--fh-text-secondary);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .fh-ui-accordion > details::details-content {
+      transition: block-size 240ms ease-in-out, content-visibility 240ms ease-in-out, display 240ms ease-in-out;
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  /* =========================
+     Off-Canvas Drawer (Zero-JS via checkbox OR native [popover])
+     ========================= */
+  .fh-ui-drawer-checkbox {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .fh-ui-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 2050;
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--fh-transition), visibility 0s linear 220ms;
+  }
+  .fh-ui-drawer-panel {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(320px, 86vw);
+    background: var(--fh-surface);
+    border-right: 1px solid var(--fh-glass-border);
+    box-shadow: var(--fh-shadow-overlay);
+    padding: var(--fh-lg);
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform var(--fh-transition);
+  }
+  .fh-ui-drawer-right .fh-ui-drawer-panel {
+    left: auto;
+    right: 0;
+    border-right: 0;
+    border-left: 1px solid var(--fh-glass-border);
+    transform: translateX(100%);
+  }
+  .fh-ui-drawer-checkbox:checked + .fh-ui-drawer {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity var(--fh-transition), visibility 0s;
+  }
+  .fh-ui-drawer-checkbox:checked + .fh-ui-drawer .fh-ui-drawer-panel {
+    transform: translateX(0);
+  }
+
+  /* Native [popover] drawer variant (Esc-to-close + light-dismiss built in) */
+  .fh-ui-drawer-panel[popover] {
+    margin: 0;
+    height: 100dvh;
+    border: 0;
+    border-right: 1px solid var(--fh-glass-border);
+  }
+  .fh-ui-drawer-panel[popover]:is(:popover-open, .\:popover-open) {
+    transform: translateX(0);
+  }
+  .fh-ui-drawer-panel[popover]::backdrop {
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(4px);
+  }
+
   /* =========================
      Dropdowns & Native Disclosures (JS + CSS-Only + <details>)
      ========================= */

@@ -2,7 +2,7 @@
 
 > **Updated:** 2026-12-20 | **Branch:** `v0.2` | **Audited against real production use in `ruby-dog`**
 > **Before v0.2:** `115.5 KB` raw (4,725 lines across 3 files), `40` `backdrop-filter` rules, `20` `transition: all` rules, `7` duplicate selectors, hidden Font Awesome dependency, broken `components.js` 404.
-> **After v0.2 (`dist/fathead-ui.min.css`):** **`34.9 KB` minified (`6.42 KB` gzipped)**, **`4` `backdrop-filter` rules**, **`0` `transition: all`**, **`0` duplicate selectors**, **`0` external icon/JS deps**, SHA-384 SRI hashes in `dist/sri.json`.
+> **After v0.2 (`dist/fathead-ui.min.css`):** **`53.2 KB` minified (`8.90 KB` gzipped)**, **`5` `backdrop-filter` rules**, **`0` `transition: all`**, **`0` duplicate selectors**, **`0` external icon/JS deps**, SHA-384 SRI hashes in `dist/sri.json`, **100% verified live in headless Chrome**.
 
 ---
 
@@ -33,6 +33,7 @@
 
 ## 4. Dashboard Components & Demo Cleanup — Completed ✅
 
+- [x] **Shipped Bootstrap-replacement Tier-1 components natively:** Off-canvas drawer (`.fh-ui-drawer` checkbox + native `[popover]`), list group (`.fh-ui-list-group`), filter chips (`.fh-ui-chip`), segmented control (`.fh-ui-segmented`), button group (`.fh-ui-button-group`), skeleton loaders (`.fh-ui-skeleton`), avatars & avatar stack (`.fh-ui-avatar*`), key-value description list (`.fh-ui-dl`), keycaps & code blocks (`.fh-ui-kbd`, `.fh-ui-code-block`), native exclusive `<details name>` accordion, `:user-invalid` zero-JS form validation, and `color-mix(in oklab, ...)` dynamic theming (`demo/v02-showcase.html` verified in Chrome).
 - [x] **Shipped dashboard essentials natively:** `.fh-ui-button-sm`, `.fh-ui-input-sm`, `.fh-ui-select-sm`, semantic severity badges (`.fh-ui-badge-critical/-high/-medium/-low`), `.fh-ui-stat` KPI tiles, `.fh-ui-dropzone`, `.fh-ui-empty`, `.fh-ui-callout`, `.fh-ui-code`, `.fh-ui-disclosure`, native `dialog.fh-ui-dialog`, and zero-JS horizontal tabs (1–6 tabs via `:has()`).
 - [x] **Restored 100% of demo & documented classes:** Zero missing `.fh-ui-*` classes across `index.html`, `components.html`, `documentation.html`, and `ruby-dog`.
 - [x] **Compressed oversized assets:** `logo.png` (1.25 MB → 34 KB) and `favicon.ico` (1.25 MB → 15 KB, proper 16/32/48px multi-size ICO).

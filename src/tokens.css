@@ -34,7 +34,12 @@
     --fh-glass-blur: 14px;
     --fh-bg-blur: 10px;
 
-    --fh-glow: rgba(33, 158, 255, 0.35);
+    --fh-glow: color-mix(in oklab, var(--fh-primary) 35%, transparent);
+    --fh-primary-soft: color-mix(in oklab, var(--fh-primary) 12%, transparent);
+    --fh-primary-border: color-mix(in oklab, var(--fh-primary) 38%, transparent);
+    --fh-success-soft: color-mix(in oklab, var(--fh-success) 10%, transparent);
+    --fh-warning-soft: color-mix(in oklab, var(--fh-warning) 11%, transparent);
+    --fh-error-soft: color-mix(in oklab, var(--fh-error) 10%, transparent);
     --fh-shadow: rgba(0, 0, 0, 0.32);
     --fh-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
     --fh-shadow-card: 0 2px 12px rgba(0, 0, 0, 0.28), 0 1px 3px rgba(0, 0, 0, 0.18);
@@ -83,7 +88,7 @@
     --fh-glass-highlight: rgba(255, 255, 255, 0.7);
     --fh-glass-shadow: rgba(15, 23, 42, 0.06);
 
-    --fh-glow: rgba(33, 158, 255, 0.22);
+    --fh-glow: color-mix(in oklab, var(--fh-primary) 24%, transparent);
     --fh-shadow: rgba(15, 23, 42, 0.09);
     --fh-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
     --fh-shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
@@ -107,7 +112,7 @@
       --fh-glass-hover: rgba(15, 23, 42, 0.04);
       --fh-glass-highlight: rgba(255, 255, 255, 0.7);
       --fh-glass-shadow: rgba(15, 23, 42, 0.06);
-      --fh-glow: rgba(33, 158, 255, 0.22);
+      --fh-glow: color-mix(in oklab, var(--fh-primary) 24%, transparent);
       --fh-shadow: rgba(15, 23, 42, 0.09);
       --fh-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
       --fh-shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);

@@ -1,17 +1,17 @@
 {
   "name": "fathead-ui",
   "version": "0.2.0",
-  "generatedAt": "2026-12-20T12:33:17.832Z",
+  "generatedAt": "2026-12-20T12:41:25.546Z",
   "files": {
     "dist/fathead-ui.css": {
-      "bytes": 57781,
-      "gzipBytes": 10006,
-      "sri": "sha384-677R/NgZHEm191A/C/0lv/fXcy7y//8VwtLdm7nkPxNDOsc3a2PnhA6oBqA9EPn0"
+      "bytes": 70835,
+      "gzipBytes": 11902,
+      "sri": "sha384-Fcn+u3qM3m0XtToWJHZRLyGqcBUeIZCZ7tUzA+SvQ98Y2BigZ7oQyx1r6d1h6lVz"
     },
     "dist/fathead-ui.min.css": {
-      "bytes": 44407,
-      "gzipBytes": 7665,
-      "sri": "sha384-JqLSzy90/qzJmkGMqA+yKAm4c6ivI8tw8595YnDV64pdo6cPKxyela/Vop2rEiMr"
+      "bytes": 54522,
+      "gzipBytes": 9112,
+      "sri": "sha384-5PCZelRpAKNCEMab0CJp67LehJhfTuwy2lkU8aaR2RxHKzNUBSOis6i3h/9D/g5w"
     }
   }
 }

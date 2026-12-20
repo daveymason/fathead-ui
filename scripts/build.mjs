@@ -33,20 +33,20 @@ function bundleEntry(entryPath) {
 function minifyCss(css) {
   const banner = `/*! FatheadUI v${pkg.version} | MIT License | https://github.com/daveymason/fathead-ui */\n`;
   const body = css
-    // Preserve strings while stripping /* ... */ comments
+    // Strip /* ... */ comments
     .replace(/\/\*[\s\S]*?\*\//g, "")
-    // Collapse whitespace
+    // Collapse whitespace runs to a single space
     .replace(/\s+/g, " ")
-    // Tighten punctuation spacing safely (preserve spaces around + and - inside calc())
-    .replace(/\s*([{}:;,>~])\s*/g, "$1")
+    // Safely tighten spaces around delimiters without breaking descendant `:is()` / `:where()` / `:hover`
+    .replace(/\s*([{};,>~])\s*/g, "$1")
+    .replace(/:\s+/g, ":")
+    .replace(/\(\s+/g, "(")
+    .replace(/\s+\)/g, ")")
     .replace(/;}/g, "}")
-    .replace(/\s*\(\s*/g, "(")
-    .replace(/\s*\)\s*/g, ")")
     // Restore required spaces after at-rule and logical keywords
     .replace(/@(media|supports|container|layer)\(/g, "@$1 (")
     .replace(/\b(and|or|not)\(/g, "$1 (")
     .replace(/\)(and|or)\b/g, ") $1")
-    // Ensure calc(+ / -) operators retain surrounding spaces if needed
     .trim();
   return banner + body + "\n";
 }

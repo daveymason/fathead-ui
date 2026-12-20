@@ -140,6 +140,100 @@
     background: rgba(var(--fh-error-rgb), 0.06);
   }
 
+  /* List Group (settings, activity feeds, history menus) */
+  .fh-ui-list-group {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: var(--fh-surface);
+    border: 1px solid var(--fh-glass-border);
+    border-radius: var(--fh-radius);
+    overflow: hidden;
+  }
+  .fh-ui-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--fh-sm);
+    padding: var(--fh-sm) var(--fh-md);
+    color: var(--fh-text);
+    text-decoration: none;
+    transition: background-color var(--fh-transition-fast), color var(--fh-transition-fast);
+  }
+  .fh-ui-list-item:not(:last-child) {
+    border-bottom: 1px solid var(--fh-glass-border);
+  }
+  :where(a.fh-ui-list-item, button.fh-ui-list-item, .fh-ui-list-item-action):hover {
+    background: var(--fh-glass-hover);
+    color: var(--fh-primary);
+    cursor: pointer;
+  }
+  .fh-ui-list-item.active {
+    background: var(--fh-primary-soft);
+    color: var(--fh-primary);
+    font-weight: 600;
+  }
+
+  /* Avatar & Avatar Stack */
+  .fh-ui-avatar {
+    --_size: 40px;
+    width: var(--_size);
+    height: var(--_size);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: calc(var(--_size) * 0.4);
+    color: #fff;
+    background: var(--fh-primary);
+    border: 2px solid var(--fh-surface);
+    position: relative;
+    flex-shrink: 0;
+    overflow: hidden;
+    vertical-align: middle;
+  }
+  .fh-ui-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fh-ui-avatar-sm { --_size: 28px; }
+  .fh-ui-avatar-lg { --_size: 56px; }
+  .fh-ui-avatar-status {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--fh-success);
+    border: 2px solid var(--fh-surface);
+  }
+  .fh-ui-avatar-group {
+    display: inline-flex;
+    align-items: center;
+  }
+  .fh-ui-avatar-group > .fh-ui-avatar:not(:first-child) {
+    margin-left: -10px;
+  }
+
+  /* Skeleton Loaders (reduced-motion safe) */
+  .fh-ui-skeleton {
+    display: block;
+    border-radius: var(--fh-radius-sm);
+    background: var(--fh-glass-hover);
+    min-height: 1em;
+    position: relative;
+    overflow: hidden;
+  }
+  .fh-ui-skeleton-text   { height: 0.9em; margin-bottom: 0.5em; width: 100%; }
+  .fh-ui-skeleton-circle { width: 40px; height: 40px; border-radius: 50%; }
+  .fh-ui-skeleton-card   { height: 120px; border-radius: var(--fh-radius); }
+  @media (prefers-reduced-motion: no-preference) {
+    .fh-ui-skeleton {
+      background: linear-gradient(90deg, var(--fh-glass-hover) 25%, var(--fh-glass-border) 50%, var(--fh-glass-hover) 75%);
+      background-size: 200% 100%;
+      animation: fh-shimmer 1.5s ease-in-out infinite;
+    }
+  }
+
   /* Empty state */
   .fh-ui-empty {
     text-align: center;

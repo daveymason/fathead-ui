@@ -88,4 +88,8 @@
     from { background-position: 1rem 0; }
     to   { background-position: 0 0; }
   }
+  @keyframes fh-shimmer {
+    from { background-position: 200% 0; }
+    to   { background-position: -200% 0; }
+  }
 }
