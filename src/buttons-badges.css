@@ -1,0 +1,123 @@
+@layer components {
+  /* Buttons — crisp localized hover + tactile active press */
+  .fh-ui-button {
+    background: var(--fh-primary);
+    color: #fff;
+    border: 1px solid transparent;
+    border-radius: var(--fh-radius);
+    padding: var(--fh-sm) var(--fh-lg);
+    font-size: var(--fh-md);
+    font-weight: 600;
+    font-family: inherit;
+    line-height: 1.35;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--fh-xs);
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: var(--fh-shadow-sm);
+    transition: transform var(--fh-transition-fast), box-shadow var(--fh-transition-fast), filter var(--fh-transition-fast), background-color var(--fh-transition-fast);
+  }
+
+  .fh-ui-button:hover:not(:disabled) {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px var(--fh-glow);
+  }
+
+  .fh-ui-button:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+    box-shadow: var(--fh-shadow-sm);
+  }
+
+  .fh-ui-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .fh-ui-button-sm {
+    min-height: 32px;
+    padding: var(--fh-xs) var(--fh-sm);
+    font-size: 0.84rem;
+    border-radius: var(--fh-radius-sm);
+  }
+
+  .fh-ui-button.secondary { background: var(--fh-secondary); }
+  .fh-ui-button.accent    { background: var(--fh-accent); }
+  .fh-ui-button.success   { background: var(--fh-success); }
+  .fh-ui-button.error     { background: var(--fh-error); }
+  .fh-ui-button.ghost {
+    background: transparent;
+    color: var(--fh-text);
+    border-color: var(--fh-glass-border);
+    box-shadow: none;
+  }
+  .fh-ui-button.ghost:hover:not(:disabled) {
+    background: var(--fh-glass-hover);
+    box-shadow: var(--fh-shadow-sm);
+  }
+
+  /* Badges — crisp pills with subtle hover, zero backdrop-filter stacking */
+  .fh-ui-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0.2em 0.7em;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    border-radius: 999px;
+    background: var(--fh-surface);
+    color: var(--fh-text);
+    border: 1px solid var(--fh-glass-border);
+    box-shadow: var(--fh-shadow-sm);
+    transition: transform var(--fh-transition-fast), box-shadow var(--fh-transition-fast), filter var(--fh-transition-fast);
+  }
+
+  .fh-ui-badge:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px var(--fh-shadow);
+  }
+
+  .fh-ui-badge.primary   { background: var(--fh-primary); color: #fff; border-color: transparent; }
+  .fh-ui-badge.secondary { background: var(--fh-secondary); color: #fff; border-color: transparent; }
+  .fh-ui-badge.accent,
+  .fh-ui-badge-high      { background: var(--fh-accent); color: #fff; border-color: transparent; }
+  .fh-ui-badge.success,
+  .fh-ui-badge-low       { background: var(--fh-success); color: #fff; border-color: transparent; }
+  .fh-ui-badge.warning,
+  .fh-ui-badge-medium    { background: #F59E0B; color: #181205; border-color: transparent; }
+  .fh-ui-badge.error,
+  .fh-ui-badge-critical  { background: var(--fh-error); color: #fff; border-color: transparent; }
+
+  /* Tooltip */
+  .fh-ui-tooltip {
+    position: relative;
+    display: inline-block;
+  }
+  .fh-ui-tooltip[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    background: var(--fh-text);
+    color: var(--fh-background);
+    font-size: 0.78rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--fh-transition-fast), transform var(--fh-transition-fast);
+    z-index: 40;
+  }
+  .fh-ui-tooltip[data-tooltip]:hover::after,
+  .fh-ui-tooltip[data-tooltip]:focus-visible::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}

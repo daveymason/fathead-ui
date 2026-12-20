@@ -1,0 +1,1551 @@
+/*! FatheadUI Demo & Documentation Site Styles (excluded from core library dist) */
+
+/* =========================
+   12. Custom Styles
+   ========================= */
+.fh-ui-link-box {
+    background: var(--fh-glass-bg);
+    border: 1px solid var(--fh-glass-border);
+    border-radius: var(--fh-radius);
+    padding: var(--fh-sm) var(--fh-md);
+    margin: var(--fh-sm) 0;
+    display: inline-block; /* To keep it on one line */
+    box-shadow: 0 2px 5px var(--fh-shadow);
+    backdrop-filter: blur(var(--fh-glass-blur));
+    -webkit-backdrop-filter: blur(var(--fh-glass-blur));
+}
+
+.fh-ui-link-box a {
+    color: var(--fh-primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.fh-ui-link-box a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   13. Hero Section
+   ========================= */
+.hero-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-items: safe center;
+  justify-content: center;
+  justify-content: safe center;
+  text-align: center;
+  min-height: 80vh;
+  padding: var(--fh-xxl) var(--fh-lg) var(--fh-xl) var(--fh-lg);
+  background: linear-gradient(120deg, rgba(45,192,255,0.08) 0%, rgba(255,138,0,0.06) 100%);
+  border-radius: 0 0 var(--fh-xl) var(--fh-xl);
+  box-shadow: 0 8px 32px var(--fh-shadow);
+  position: relative;
+  overflow: hidden;
+}
+.hero-section h1 {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-family: 'SF Pro Display', 'Segoe UI', Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, var(--fh-primary), var(--fh-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 24px var(--fh-glow);
+  margin-bottom: var(--fh-lg);
+  animation: fh-fade-in 0.8s cubic-bezier(0.23,1,0.32,1);
+}
+.hero-section p {
+  font-size: clamp(1.25rem, 1rem + 1.8vw, var(--fh-xl)); /* Fluid: tagline-sized on desktop, readable on phones */
+  font-weight: 400;
+  color: var(--fh-text-secondary);
+  margin-bottom: var(--fh-xl);
+  max-width: 700px;
+  animation: fh-fade-in 1s cubic-bezier(0.23,1,0.32,1) 0.2s both;
+}
+.hero-section h4 {
+  font-size: var(--fh-lg);
+  font-weight: 600;
+  color: var(--fh-text-secondary);
+  margin-bottom: var(--fh-lg);
+  max-width: 700px;
+  animation: fh-fade-in 1s cubic-bezier(0.23,1,0.32,1) 0.4s both;
+}
+
+.hero-section .cta-button {
+  margin-top: var(--fh-lg);
+  font-size: var(--fh-lg);
+  padding: var(--fh-sm) var(--fh-xl);
+  border-radius: var(--fh-radius);
+  box-shadow: 0 4px 24px var(--fh-glow);
+}
+
+.hero-cta h4 {
+  margin-bottom: var(--fh-xs);
+}
+
+.hero-link a {
+  color: var(--fh-primary);
+  font-family: 'Fira Code', monospace;
+  font-size: 1em;
+  text-decoration: none;
+  display: inline-block;
+  padding: 0;
+  margin-bottom: var(--fh-sm);
+}
+
+.hero-buttons {
+  display: flex;
+  gap: var(--fh-md);
+}
+
+.hero-buttons button,
+.hero-buttons .code-btn {
+  padding: var(--fh-md) var(--fh-lg);
+  font-size: 1em;
+  border: none;
+  border-radius: var(--fh-radius);
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fh-xs);
+  transition: transform 0.2s ease;
+}
+
+.blue-btn {
+  background: var(--fh-primary);
+}
+.orange-btn {
+  background: var(--fh-accent);
+}
+.purple-btn {
+  background: var(--fh-tertiary);
+}
+
+.hero-buttons button:hover,
+.hero-buttons .code-btn:hover {
+  transform: translateY(-3px);
+}
+
+/* =========================
+   14. Code Snippet + Copy
+   ========================= */
+.code-snippet {
+  position: relative;
+  background: var(--fh-glass-bg);
+  border: 1px solid var(--fh-glass-border);
+  border-radius: var(--fh-radius);
+  padding: var(--fh-lg) var(--fh-xl) var(--fh-lg) var(--fh-lg);
+  margin-top: var(--fh-lg);
+  font-family: 'JetBrains Mono', 'Fira Mono', 'Courier New', monospace;
+  font-size: var(--fh-md);
+  box-shadow: 0 2px 12px var(--fh-shadow);
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+  transition: box-shadow 0.2s;
+  animation: float-animation 6s ease-in-out infinite;
+}
+.code-snippet h4 {
+  color: var(--fh-primary);
+  margin-top: 0;
+  margin-bottom: var(--fh-sm);
+  font-size: var(--fh-md);
+  text-align: left;
+}
+.code-snippet pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--fh-text-secondary);
+}
+.code-snippet .copy-btn {
+  position: absolute;
+  top: var(--fh-sm);
+  right: var(--fh-sm);
+  background: var(--fh-primary);
+  color: #fff;
+  border: none;
+  padding: var(--fh-xs) var(--fh-sm);
+  border-radius: var(--fh-radius);
+  font-size: var(--fh-xs);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px var(--fh-glow);
+  transition: background 0.3s, box-shadow 0.2s;
+}
+.code-snippet .copy-btn:hover {
+  background: var(--fh-accent);
+  box-shadow: 0 4px 16px var(--fh-glow);
+}
+.code-snippet .copy-btn::after {
+  content: "✓ Copied";
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(33, 150, 243, 0.8);
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: var(--fh-radius);
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+  backdrop-filter: blur(2px);
+  box-shadow: 0 0 10px rgba(33, 150, 243, 0.4);
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+}
+.code-snippet .copy-btn:active::after,
+.code-snippet .copy-btn:focus::after,
+.code-snippet .copy-btn.copied::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-5px);
+  animation: hologram-fade 1.5s forwards;
+}
+
+.code-snippet .copy-btn.copied {
+  background: var(--fh-accent);
+  animation: copy-btn-success 2s forwards;
+}
+
+@keyframes hologram-fade {
+  0%, 10% {
+    opacity: 0.9;
+    transform: translateX(-50%) translateY(-5px);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translateX(-50%) translateY(-15px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-25px) scale(0.9);
+  }
+}
+
+@keyframes copy-btn-success {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 138, 0, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(255, 138, 0, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 138, 0, 0);
+    background: var(--fh-primary);
+  }
+}
+
+/* Hero section code snippet buttons */
+.code-snippet {
+  background: rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(8px);
+  border-radius: var(--fh-radius);
+  padding: var(--fh-md);
+  max-width: 600px;
+  margin: var(--fh-lg) auto;
+  position: relative;
+}
+
+.code-snippet h4 {
+  margin: 0 0 var(--fh-sm);
+}
+
+.code-snippet pre {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--fh-radius);
+  padding: var(--fh-sm);
+  overflow-x: auto;
+  margin: 0 0 var(--fh-sm);
+  font-family: monospace;
+}
+
+.code-buttons {
+  display: flex;
+  gap: var(--fh-sm);
+  margin-top: var(--fh-sm);
+}
+
+.code-buttons button,
+.code-buttons .code-btn {
+  background: var(--fh-primary);
+  color: #fff;
+  border: none;
+  padding: var(--fh-xs) var(--fh-sm);
+  border-radius: var(--fh-radius);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--fh-xs);
+  font-size: 0.9em;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.code-buttons button:hover,
+.code-buttons .code-btn:hover {
+  background: var(--fh-secondary);
+  transform: translateY(-2px);
+}
+
+.code-snippet .inline-code {
+  background-color: #2d2d2d;
+  color: #f8f8f2;
+  padding: var(--fh-sm);
+  border-radius: var(--fh-radius);
+  font-family: 'Fira Code', monospace;
+  font-size: 0.95em;
+  overflow-x: auto;
+  border: 1px solid #444;
+}
+
+.code-snippet .inline-code.light {
+  background-color: #f6f8fa;
+  color: #24292e;
+  border-color: #e1e4e8;
+}
+
+.copy-btn, .prompt-btn, .code-btn {
+  background: var(--fh-primary);
+  color: white;
+  border: none;
+  border-radius: var(--fh-radius);
+  padding: var(--fh-xs) var(--fh-sm);
+  cursor: pointer;
+  font-size: 0.9em;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fh-xs);
+  text-decoration: none;
+}
+
+.copy-btn {
+  background: var(--fh-primary);
+}
+
+.prompt-btn {
+  background: var(--fh-accent);
+}
+
+.code-btn {
+  background: var(--fh-secondary);
+}
+
+.copy-btn:hover, .prompt-btn:hover, .code-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.copy-btn.copied {
+  background: var(--fh-success, #28a745);
+}
+
+.code-buttons i,
+.demo-controls i {
+  animation: icon-bounce 2s ease-in-out infinite;
+}
+
+@keyframes icon-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* =========================
+   15. Floating Library Link
+   ========================= */
+.floating-link {
+  position: fixed;
+  bottom: var(--fh-xl);
+  right: var(--fh-xl);
+  background: var(--fh-glass-bg);
+  border: 1px solid var(--fh-glass-border);
+  padding: var(--fh-sm) var(--fh-xl);
+  border-radius: var(--fh-radius);
+  backdrop-filter: blur(var(--fh-glass-blur));
+  box-shadow: 0 4px 24px var(--fh-shadow);
+  text-decoration: none;
+  color: var(--fh-primary);
+  font-weight: 700;
+  font-size: var(--fh-lg);
+  letter-spacing: 1px;
+  transition: transform 0.3s, box-shadow 0.3s, color 0.2s;
+  z-index: 1200;
+}
+.floating-link:hover {
+  transform: translateY(-4px) scale(1.04);
+  color: var(--fh-accent);
+  box-shadow: 0 8px 32px var(--fh-glow);
+}
+
+/* =========================
+   13. Glass Grid & Backgrounds
+   ========================= */
+.fh-ui-bg {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, #0c0d10, #161925);
+    z-index: -2;
+}
+.fh-ui-bg::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at 25% 25%, rgba(45,192,255,0.15), transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(251,195,5,0.15), transparent 50%);
+    opacity: 0.2;
+    z-index: -1;
+}
+.fh-ui-grid {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+    z-index: -1;
+    pointer-events: none;
+    transform: perspective(500px) rotateX(60deg);
+    transform-origin: center top;
+    opacity: 0.3;
+}
+
+
+/* =========================
+   16. Components Page Layout & Snap Scroll
+   ========================= */
+.fh-ui-components-layout {
+  display: flex;
+  /* Navbar + layout = exactly one viewport, so the body itself never scrolls
+     and fragment navigation only scrolls the <main> column */
+  min-height: calc(100dvh - var(--fh-navbar-height));
+  padding-left: var(--fh-sidebar-width); /* Match sidebar width */
+  width: 100%;
+  position: relative;
+  overflow: hidden; /* Remove overflow to prevent extra scrollbar */
+}
+
+/* Add styles for the main element in documentation page */
+.fh-ui-components-layout main {
+  flex: 1;
+  overflow-y: auto; /* Enable scrolling only on the main content */
+  height: calc(100dvh - var(--fh-navbar-height)); /* Match navbar height */
+  padding: var(--fh-lg);
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+.fh-ui-components-sidebar {
+  position: fixed;
+  top: var(--fh-navbar-height); /* Match navbar height */
+  left: 0;
+  width: var(--fh-sidebar-width);
+  height: calc(100dvh - var(--fh-navbar-height));
+  overflow-y: auto;
+  background: var(--fh-glass-bg);
+  border-right: 1px solid var(--fh-glass-border);
+  padding: var(--fh-xl) var(--fh-lg);
+  z-index: 10;
+  box-shadow: 2px 0 16px var(--fh-shadow);
+  transition: transform 0.1s ease;
+}
+.fh-ui-components-sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--fh-xs);
+}
+.fh-ui-components-sidebar a {
+  color: var(--fh-text-secondary);
+  text-decoration: none;
+  font-size: var(--fh-md);
+  font-weight: 500;
+  padding: var(--fh-sm) var(--fh-md);
+  border-radius: var(--fh-radius);
+  transition: background 0.2s, color 0.2s;
+  display: block;
+}
+.fh-ui-components-sidebar a.active,
+.fh-ui-components-sidebar a:hover {
+  color: var(--fh-primary);
+  background: rgba(45,192,255,0.10);
+}
+
+.fh-ui-component-section {
+  scroll-snap-align: start;
+  min-height: calc(100dvh - var(--fh-navbar-height));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  justify-content: safe center;
+  align-items: center;
+  align-items: safe center;
+  padding: var(--fh-xxl) var(--fh-xl);
+  position: relative;
+  margin-bottom: var(--fh-xxl);
+  animation: fh-fade-in-permanent 1s cubic-bezier(0.23,1,0.32,1);
+  border-bottom: 1px solid var(--fh-glass-border);
+}
+.fh-ui-component-section h2 {
+  font-size: var(--fh-xxl);
+  margin-bottom: var(--fh-md);
+  background: linear-gradient(90deg, var(--fh-primary), var(--fh-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 15px var(--fh-glow);
+  align-self: flex-start;
+}
+.fh-ui-component-section .description {
+  font-size: var(--fh-lg);
+  color: var(--fh-text-secondary);
+  margin-bottom: var(--fh-xl);
+  align-self: flex-start;
+  max-width: 800px;
+}
+
+/* 2-column layout for component and code */
+.fh-ui-component-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--fh-xl);
+  width: 100%;
+  margin-top: var(--fh-lg);
+}
+.fh-ui-component-demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--fh-sm);
+  min-height: 100px;
+}
+.fh-ui-component-code {
+  background: var(--fh-glass-bg);
+  border: 1px solid var(--fh-glass-border);
+  border-radius: var(--fh-radius);
+  padding: var(--fh-lg);
+  position: relative;
+  font-family: 'JetBrains Mono', 'Fira Mono', 'Courier New', monospace;
+  font-size: var(--fh-sm);
+  box-shadow: 0 2px 12px var(--fh-shadow);
+  max-height: 300px;
+  overflow-y: auto;
+  color: var(--fh-text-secondary);
+}
+.fh-ui-component-code pre {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.fh-ui-component-code .copy-btn {
+  position: absolute;
+  top: var(--fh-sm);
+  right: var(--fh-sm);
+  background: var(--fh-primary);
+  color: #fff;
+  border: none;
+  padding: var(--fh-xs) var(--fh-sm);
+  border-radius: var(--fh-radius);
+  font-size: var(--fh-xs);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px var(--fh-glow);
+  transition: background 0.3s, box-shadow 0.2s;
+}
+.fh-ui-component-code .copy-btn:hover {
+  background: var(--fh-accent);
+}
+
+.fh-ui-component-code .copy-btn.copied {
+  background: var(--fh-accent);
+  animation: copy-btn-success 2s forwards;
+}
+
+.fh-ui-component-code .copy-btn::after {
+  content: "✓ Copied";
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(33, 150, 243, 0.8);
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: var(--fh-radius);
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+  backdrop-filter: blur(2px);
+  box-shadow: 0 0 10px rgba(33, 150, 243, 0.4);
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+.fh-ui-component-code .copy-btn.copied::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-5px);
+  animation: hologram-fade 1.5s forwards;
+}
+
+/* Section entry animation on scroll */
+.fh-ui-component-section {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.7s cubic-bezier(0.23,1,0.32,1), transform 0.7s cubic-bezier(0.23,1,0.32,1);
+}
+.fh-ui-component-section:target {
+  animation: highlight-section 1.5s ease-out;
+}
+
+@keyframes highlight-section {
+  0% { background-color: rgba(195,49,125,0.1); }
+  100% { background-color: transparent; }
+}
+
+@keyframes fh-fade-in-permanent {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Fix components layout for sidebar */
+@media (max-width: 900px) {
+  .fh-ui-component-row { grid-template-columns: 1fr; }
+  .fh-ui-components-sidebar { 
+    position: static;
+    width: 100%;
+    height: auto;
+    border-bottom: 1px solid var(--fh-glass-border);
+    border-right: none;
+  }
+  .fh-ui-components-layout { padding-left: 0; }
+  .fh-ui-components-layout { flex-direction: column; }
+  .fh-ui-components-layout main {
+    height: auto;
+    min-height: calc(100vh - 72px - 220px); /* Navbar height + approx sidebar height on mobile */
+  }
+  .fh-ui-component-section { min-height: 80vh; padding: var(--fh-xl) var(--fh-md); }
+}
+
+/* Popup improvements */
+.fh-ui-popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(20,20,30,0.7);
+  backdrop-filter: blur(5px);
+  z-index: 2100;
+  align-items: center;
+  justify-content: center;
+  animation: fh-fade-in 0.4s;
+  text-align: center;
+}
+
+.fh-ui-popup-checkbox:checked + .fh-ui-popup {
+  display: flex;
+}
+
+.fh-ui-popup-content {
+  background: linear-gradient(120deg, var(--fh-glass-bg) 80%, rgba(255,138,0,0.05) 100%);
+  border: 1px solid var(--fh-glass-border);
+  border-left: 4px solid var(--fh-accent);
+  border-radius: var(--fh-radius);
+  backdrop-filter: blur(var(--fh-glass-blur));
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 15px var(--fh-glow);
+  padding: var(--fh-xl);
+  margin: var(--fh-md);
+  min-width: 320px;
+  max-width: calc(90vw - var(--fh-xl) * 2);
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+  transform-origin: center center;
+}
+
+/* =========================
+   16. Full-height Sections with Scroll Snap
+   ========================= */
+.fh-ui-snap-container {
+  height: calc(100vh - var(--fh-navbar-height));  /* Fallback */
+  height: calc(100dvh - var(--fh-navbar-height)); /* Stable on mobile URL-bar show/hide */
+  overflow-y: auto;
+  /* proximity instead of mandatory: sections taller than the viewport
+     (common on phones) stay fully reachable instead of snapping away */
+  scroll-snap-type: y proximity;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  display: flex;
+  flex-direction: column;
+  width: 100%; /* Ensure it takes full width */
+}
+
+.fh-ui-snap-section {
+  scroll-snap-align: start;
+  min-height: 100%; /* Fill the snap container exactly — no content cut off behind the navbar */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* "safe" keeps tall content reachable instead of overflowing out the top */
+  justify-content: safe center;
+  align-items: center;
+  align-items: safe center;
+  padding: var(--fh-lg) var(--fh-md);
+  position: relative; /* For positioning child elements like dividers */
+}
+
+#footer.fh-ui-snap-section {
+  justify-content: space-between; /* This will push the .see-it-in-action-wrapper towards the top/middle and .actual-footer-content to the bottom */
+}
+
+/* Animation for scroll-snap sections.
+   Sections are visible by default (no-JS safe); the entry animation only
+   plays when JS tags the section as active. */
+@media (prefers-reduced-motion: no-preference) {
+  .fh-ui-snap-section.active-section {
+    animation: fade-in-up 0.7s ease-out;
+  }
+
+  /* Entry animations for elements within active sections */
+  .fh-ui-snap-section.active-section h1,
+  .fh-ui-snap-section.active-section h2 {
+    animation: slide-in-left 0.7s ease-out forwards;
+  }
+  
+  .fh-ui-snap-section.active-section p,
+  .fh-ui-snap-section.active-section .fh-ui-button {
+    animation: slide-in-right 0.7s ease-out 0.2s forwards;
+    opacity: 0;
+  }
+  
+  /* Direct entry animation classes */
+  .entry-top-left {
+    animation: smooth-fade-in-top-left 2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    opacity: 0;
+  }
+  
+  .entry-top {
+    animation: smooth-fade-in-top 2s cubic-bezier(0.25, 0.1, 0.25, 1) 0.2s forwards;
+    opacity: 0;
+  }
+  
+  .entry-top-right {
+    animation: smooth-fade-in-top-right 2s cubic-bezier(0.25, 0.1, 0.25, 1) 0.4s forwards;
+    opacity: 0;
+  }
+  
+  .entry-bottom-left {
+    animation: smooth-fade-in-bottom-left 2s cubic-bezier(0.25, 0.1, 0.25, 1) 0.6s forwards;
+    opacity: 0;
+  }
+  
+  .entry-bottom {
+    animation: smooth-fade-in-bottom 2s cubic-bezier(0.25, 0.1, 0.25, 1) 0.8s forwards;
+    opacity: 0;
+  }
+  
+  .entry-bottom-right {
+    animation: smooth-fade-in-bottom-right 2s cubic-bezier(0.25, 0.1, 0.25, 1) 1s forwards;
+    opacity: 0;
+  }
+  
+  .fh-ui-snap-section.active-section .demo-controls > * {
+    animation: fade-in-up 0.6s ease-out forwards;
+    opacity: 0;
+  }
+  
+  .fh-ui-snap-section.active-section .demo-controls > *:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  
+  .fh-ui-snap-section.active-section .demo-controls > *:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  
+  @keyframes slide-in-left {
+    from {
+      opacity: 0;
+      transform: translateX(-50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  @keyframes slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes smooth-fade-in-top-left {
+    0% {
+      opacity: 0;
+      transform: translate(-20px, -20px);
+    }
+    30% {
+      opacity: 0.3;
+    }
+    70% {
+      opacity: 0.8;
+      transform: translate(-5px, -5px);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+  }
+  
+  @keyframes smooth-fade-in-top {
+    0% {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    30% {
+      opacity: 0.3;
+    }
+    70% {
+      opacity: 0.8;
+      transform: translateY(-5px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes smooth-fade-in-top-right {
+    0% {
+      opacity: 0;
+      transform: translate(20px, -20px);
+    }
+    30% {
+      opacity: 0.3;
+    }
+    70% {
+      opacity: 0.8;
+      transform: translate(5px, -5px);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+  }
+  
+  @keyframes smooth-fade-in-bottom-left {
+    0% {
+      opacity: 0;
+      transform: translate(-20px, 20px);
+    }
+    30% {
+      opacity: 0.3;
+    }
+    70% {
+      opacity: 0.8;
+      transform: translate(-5px, 5px);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+  }
+  
+  @keyframes smooth-fade-in-bottom {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    30% {
+      opacity: 0.3;
+    }
+    70% {
+      opacity: 0.8;
+      transform: translateY(5px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes smooth-fade-in-bottom-right {
+    0% {
+      opacity: 0;
+      transform: translate(20px, 20px);
+    }
+    30% {
+      opacity: 0.3;
+    }
+    70% {
+      opacity: 0.8;
+      transform: translate(5px, 5px);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+  }
+}
+
+/* =========================
+   17. Copy Button Tooltip
+   ========================= */
+.fh-ui-tooltip {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--fh-accent);
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: var(--fh-radius);
+  font-size: var(--fh-xs);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1000;
+  box-shadow: 0 4px 12px var(--fh-shadow);
+  animation: tooltip-fade 2s forwards;
+}
+
+@keyframes tooltip-fade {
+  0%, 10% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(0);
+  }
+  20% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-5px);
+  }
+  80% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-5px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+}
+
+/* =========================
+   18. Scroll Snap Navigation
+   ========================= */
+.fh-ui-snap-dots {
+  position: fixed;
+  right: var(--fh-lg);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--fh-md);
+  z-index: 50;
+}
+
+.fh-ui-snap-dots .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--fh-glass-border);
+  transition: var(--fh-transition);
+  cursor: pointer;
+  position: relative;
+}
+
+.fh-ui-snap-dots .dot:hover {
+  background: var(--fh-primary);
+  transform: scale(1.2);
+}
+
+.fh-ui-snap-dots .dot.active {
+  background: var(--fh-accent);
+  transform: scale(1.3);
+}
+
+.fh-ui-snap-dots .dot::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: var(--fh-transition);
+}
+
+.fh-ui-snap-dots .dot.active::after {
+  border-color: var(--fh-accent);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0;
+  }
+}
+
+
+/* =========================
+   Enhanced Index Page Styles
+   ========================= */
+.features-section {
+  padding: var(--fh-xl) var(--fh-lg);
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.features-section h2 {
+  font-size: var(--fh-xl);
+  margin-bottom: var(--fh-lg);
+  background: linear-gradient(90deg, var(--fh-primary), var(--fh-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--fh-lg);
+  margin: var(--fh-lg) 0;
+}
+
+.features-grid .fh-ui-info-card {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--fh-md);
+}
+
+.features-grid .fh-ui-info-card i {
+  color: var(--fh-primary);
+  font-size: 2.5rem;
+  margin-bottom: var(--fh-sm);
+  opacity: 0.9;
+}
+
+.features-grid .fh-ui-info-card.accent i {
+  color: var(--fh-accent);
+}
+
+.features-grid .fh-ui-info-card.secondary i {
+  color: var(--fh-secondary);
+}
+
+.features-grid .fh-ui-info-card.tertiary i {
+  color: #4CAF50; /* Vibrant green */
+}
+
+.features-grid .fh-ui-info-card.quaternary i {
+  color: #E91E63; /* Bright pink */
+}
+
+.features-grid .fh-ui-info-card.quinary i {
+  color: #00BCD4; /* Cyan */
+}
+
+.fh-ui-navigation.tabs {
+  display: inline-flex;
+  margin: var(--fh-xl) auto;
+  background: var(--fh-glass-bg);
+  border-radius: var(--fh-radius);
+  padding: var(--fh-xs);
+  position: relative;
+}
+
+.tab-content {
+  background: var(--fh-glass-bg);
+  backdrop-filter: blur(var(--fh-glass-blur));
+  -webkit-backdrop-filter: blur(var(--fh-glass-blur));
+  padding: var(--fh-lg);
+  border-radius: var(--fh-radius);
+  margin-bottom: var(--fh-lg);
+  text-align: left;
+}
+
+.tab-content h3 {
+  color: var(--fh-primary);
+  margin-bottom: var(--fh-sm);
+  font-size: var(--fh-lg);
+}
+
+.demo-area {
+  margin-top: var(--fh-md);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--fh-sm);
+}
+
+.demo-section {
+  padding: var(--fh-xxl) var(--fh-lg);
+  text-align: center;
+  background: linear-gradient(135deg, rgba(33, 158, 255, 0.05), rgba(255, 138, 0, 0.05));
+  border-radius: var(--fh-radius);
+  margin: var(--fh-xl) auto;
+  max-width: 1200px;
+}
+
+.demo-section h2 {
+  font-size: var(--fh-xxl);
+  margin-bottom: var(--fh-xl);
+  background: linear-gradient(90deg, var(--fh-primary), var(--fh-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
+
+.demo-controls {
+  display: flex;
+  gap: var(--fh-lg);
+  justify-content: center;
+  margin-bottom: var(--fh-xl);
+  flex-wrap: wrap;
+}
+
+.demo-controls .fh-ui-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fh-sm);
+}
+
+.spinner-showcase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fh-lg);
+  margin: var(--fh-xl) 0;
+}
+
+.color-theory-section {
+  padding: var(--fh-xxl) var(--fh-lg);
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.color-theory-section h2 {
+  font-size: var(--fh-xxl);
+  margin-bottom: var(--fh-md);
+  background: linear-gradient(90deg, var(--fh-primary), var(--fh-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
+
+.color-showcase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fh-lg);
+  margin: var(--fh-xl) 0;
+}
+
+.color-box {
+  padding: var(--fh-lg);
+  width: 220px;
+  height: 160px;
+  border-radius: var(--fh-radius);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+.color-box:hover {
+  transform: translateY(-5px);
+}
+
+.color-box.primary {
+  background: var(--fh-primary);
+}
+
+.color-box.accent {
+  background: var(--fh-accent);
+}
+
+.color-box span {
+  font-size: var(--fh-lg);
+}
+
+.color-box code {
+  font-family: monospace;
+  font-size: var(--fh-md);
+  background: rgba(255, 255, 255, 0.2);
+  padding: var(--fh-xs) var(--fh-sm);
+  border-radius: calc(var(--fh-radius) / 2);
+}
+
+.color-arrow {
+  font-size: var(--fh-xl);
+  color: var(--fh-text-secondary);
+}
+
+.color-explanation {
+  margin-top: var(--fh-lg);
+  font-style: italic;
+  color: var(--fh-text-secondary);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Footer styles */
+.fh-ui-footer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--fh-glass-bg);
+  backdrop-filter: blur(var(--fh-glass-blur));
+  -webkit-backdrop-filter: blur(var(--fh-glass-blur));
+  padding: var(--fh-xl) var(--fh-lg) var(--fh-md);
+  border-top: 1px solid var(--fh-glass-border);
+  margin-top: auto; /* Sticks to the bottom in a flex-column page */
+}
+
+.see-it-in-action-wrapper {
+  text-align: center;
+  margin-bottom: var(--fh-xxl); 
+  padding: 1rem;
+  width: 100%;
+  flex-grow: 1; 
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+}
+
+.actual-footer-content {
+  width: 100%;
+  padding-top: 0; 
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--fh-xl);
+  max-width: 1200px;
+  margin: 0 auto var(--fh-xl);
+}
+
+.footer-logo h3 {
+  font-size: var(--fh-xl);
+  color: var(--fh-primary);
+  margin-bottom: var(--fh-xs);
+}
+
+.footer-logo p {
+  color: var(--fh-text-secondary);
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fh-sm);
+}
+
+.footer-links h4 {
+  margin-bottom: var(--fh-sm);
+  color: var(--fh-text);
+}
+
+.footer-links a {
+  color: var(--fh-text-secondary);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  color: var(--fh-primary);
+}
+
+.footer-links a i {
+  margin-right: var(--fh-xs);
+  width: 20px;
+  text-align: center;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--fh-glass-border);
+  padding-top: var(--fh-md);
+  text-align: center;
+  color: var(--fh-text-tertiary);
+  font-size: calc(var(--fh-md) * 0.9);
+}
+
+.fh-ui-button::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: transparent;
+  border-radius: calc(var(--fh-radius) + 2px);
+  border: 2px solid transparent;
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+}
+
+.fh-ui-button:hover::after {
+  opacity: 1;
+  border-color: var(--fh-primary);
+  animation: fh-border-pulse 1.5s infinite;
+}
+
+@keyframes fh-border-pulse {
+  0% {
+    border-color: rgba(33, 158, 255, 0.6);
+    box-shadow: 0 0 0 0 rgba(33, 158, 255, 0.4);
+  }
+  70% {
+    border-color: rgba(33, 158, 255, 0);
+    box-shadow: 0 0 0 10px rgba(33, 158, 255, 0);
+  }
+  100% {
+    border-color: rgba(33, 158, 255, 0);
+    box-shadow: 0 0 0 0 rgba(33, 158, 255, 0);
+  }
+}
+
+.copy-btn:active::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: -30%;
+  width: 160%;
+  height: 160%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0%,
+    rgba(33, 158, 255, 0.4) 15%,
+    var(--fh-accent) 35%,
+    rgba(33, 158, 255, 0.4) 65%,
+    transparent 100%
+  );
+  border-radius: 50%;
+  z-index: -1;
+  animation: fh-copy-hologram 2s linear;
+  opacity: 0.7;
+  filter: blur(8px);
+}
+
+@keyframes fh-copy-hologram {
+  0% {
+    transform: scale(0.8) rotate(0deg);
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.2) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 992px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .demo-area {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .demo-area {
+    grid-template-columns: 1fr;
+  }
+  
+  .demo-controls {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .spinner-showcase {
+    flex-wrap: wrap;
+  }
+  
+  .color-showcase {
+    flex-direction: column;
+  }
+  
+  .footer-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  .footer-links {
+    align-items: center;
+  }
+}
+
+/* Float animation for code snippet */
+@keyframes float-animation {
+  0% {
+    transform: translateY(0);
+    box-shadow: 0 2px 12px var(--fh-shadow);
+  }
+  50% {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 20px var(--fh-shadow);
+  }
+  100% {
+    transform: translateY(0);
+    box-shadow: 0 2px 12px var(--fh-shadow);
+  }
+}
+
+
+/* Hero CTA Enhancements */
+
+/* hero-cta.css */
+
+.hero-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center items horizontally */
+    margin-top: var(--fh-lg);
+    padding: var(--fh-md);
+    width: 100%;
+    max-width: 760px;
+}
+
+.hero-cta .fh-ui-section-subtitle { /* Target the subtitle class used in index.html */
+    margin-bottom: var(--fh-sm);
+    font-size: var(--fh-lg); /* Or use a specific variable if defined for this context */
+    color: var(--fh-text-secondary);
+    text-align: center; /* Ensure it's centered if not already */
+}
+
+.code-snippet-box {
+    background: var(--fh-glass-bg);
+    border: 1px solid var(--fh-glass-border);
+    border-radius: var(--fh-radius);
+    padding: var(--fh-sm) var(--fh-md);
+    margin-bottom: var(--fh-md);
+    width: 100%;
+    max-width: 700px; /* Adjusted max-width */
+    box-shadow: 0 2px 5px var(--fh-shadow);
+    backdrop-filter: blur(var(--fh-glass-blur));
+    -webkit-backdrop-filter: blur(var(--fh-glass-blur));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.code-snippet-box pre {
+    margin: 0;
+    flex-grow: 1;
+    min-width: 0; /* Let the flex item shrink so long code scrolls instead of overflowing */
+    margin-right: var(--fh-sm);
+    overflow-x: auto; /* Allow horizontal scroll for long code lines */
+    white-space: pre; /* Preserve whitespace and line breaks in pre */
+}
+
+.code-snippet-box code {
+    color: var(--fh-primary); /* Style for the code text itself */
+    font-family: 'Courier New', Courier, monospace; /* Monospace font for code */
+    font-size: var(--fh-md); /* Adjust size as needed */
+}
+
+.copy-button {
+    background-color: var(--fh-primary);
+    color: white;
+    border: none;
+    border-radius: var(--fh-radius);
+    padding: var(--fh-xs) var(--fh-sm);
+    cursor: pointer;
+    font-size: var(--fh-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--fh-xs);
+    transition: background-color 0.3s, transform 0.2s;
+    flex-shrink: 0; /* Prevent button from shrinking */
+}
+
+.copy-button:hover {
+    background-color: var(--fh-accent);
+    transform: scale(1.05);
+}
+
+.hero-cta-buttons {
+    display: flex;
+    gap: var(--fh-md); /* Space between buttons */
+    margin-top: var(--fh-md);
+}
+
+.hero-action-button {
+    padding: var(--fh-md) var(--fh-xl); /* Larger padding for hero buttons */
+    font-size: var(--fh-lg); /* Larger font size */
+}
+
+.hero-action-button i {
+    margin-right: var(--fh-xs); /* Space between icon and text */
+}
+
+/* Specific style for the purple button to ensure text visibility in light mode */
+.hero-action-button.purple-btn {
+    color: var(--fh-button-text-color, white); /* Default to white, can be overridden by theme */
+}
+
+[data-theme="light"] .hero-action-button.purple-btn {
+    color: white; /* Ensure text is white in light mode */
+}
+
+/* Styles for .copied state (feedback on button click) */
+.copy-button.copied {
+    background-color: #28a745; /* Green for success */
+    color: white;
+}
+
+#prompt-btn.copied {
+    background-color: #28a745 !important; /* Ensure override if other styles conflict */
+    color: white !important;
+}
+
+.copy-button.copied i,
+#prompt-btn.copied i {
+    color: white !important; 
+}
+
+

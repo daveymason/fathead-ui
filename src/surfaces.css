@@ -1,0 +1,122 @@
+@layer components {
+  /* Grounded container card: subtle, calm elevation — does NOT leap on hover
+     while the user explores internal elements. Use .fh-ui-card-interactive or
+     a.fh-ui-card for clickable cards that should lift. */
+  .fh-ui-card {
+    background: var(--fh-glass-bg);
+    border: 1px solid var(--fh-glass-border);
+    border-left: 4px solid var(--fh-primary);
+    border-radius: var(--fh-radius);
+    box-shadow: var(--fh-shadow-card);
+    padding: var(--fh-lg);
+    margin-bottom: var(--fh-lg);
+    position: relative;
+    font-size: var(--fh-md);
+    transition: border-color var(--fh-transition-fast), box-shadow var(--fh-transition-fast), transform var(--fh-transition-fast);
+  }
+
+  /* Opt-in interactive card lift (clickable cards & <details class="fh-ui-card">) */
+  :where(a.fh-ui-card, .fh-ui-card-interactive):hover {
+    transform: translateY(-2px);
+    border-color: rgba(var(--fh-primary-rgb), 0.35);
+    box-shadow: var(--fh-shadow-hover);
+  }
+
+  /* Collapsible <details class="fh-ui-card"> gives subtle feedback on its summary bar */
+  details.fh-ui-card > summary {
+    cursor: pointer;
+    border-radius: var(--fh-radius-sm);
+    padding: 2px 6px;
+    margin: -2px -6px;
+    transition: background-color var(--fh-transition-fast), color var(--fh-transition-fast);
+  }
+  details.fh-ui-card > summary:hover {
+    background: var(--fh-glass-hover);
+    color: var(--fh-primary);
+  }
+
+  /* Info Cards — localized subtle hover feedback */
+  .fh-ui-info-card {
+    padding: var(--fh-lg);
+    margin-bottom: var(--fh-md);
+    border-radius: var(--fh-radius);
+    background: var(--fh-glass-bg);
+    border: 1px solid var(--fh-glass-border);
+    border-left: 4px solid var(--fh-primary);
+    box-shadow: var(--fh-shadow-sm);
+    transition: transform var(--fh-transition-fast), box-shadow var(--fh-transition-fast), border-color var(--fh-transition-fast);
+    position: relative;
+  }
+
+  .fh-ui-info-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(var(--fh-primary-rgb), 0.35);
+    box-shadow: var(--fh-shadow-hover);
+  }
+
+  .fh-ui-info-card.with-icon { display: flex; align-items: flex-start; gap: var(--fh-md); }
+  .fh-ui-info-card-icon { font-size: var(--fh-xl); color: var(--fh-primary); display: flex; align-items: center; }
+  .fh-ui-info-card-content { flex: 1; min-width: 0; }
+  .fh-ui-info-card h3,
+  .fh-ui-info-card-title { margin: 0 0 var(--fh-xs); font-size: calc(var(--fh-base) * 1.15); color: var(--fh-primary); }
+  .fh-ui-info-card-text { color: var(--fh-text-secondary); }
+
+  .fh-ui-info-card.primary    { border-left-color: var(--fh-primary); }
+  .fh-ui-info-card.accent     { border-left-color: var(--fh-accent); }
+  .fh-ui-info-card.secondary  { border-left-color: var(--fh-secondary); }
+  .fh-ui-info-card.tertiary   { border-left-color: var(--fh-success); }
+  .fh-ui-info-card.quaternary { border-left-color: #E91E63; }
+  .fh-ui-info-card.quinary    { border-left-color: #00BCD4; }
+
+  /* Dashboard KPI / Stat Tiles */
+  .fh-ui-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: var(--fh-sm);
+  }
+
+  .fh-ui-stat {
+    background: var(--fh-surface);
+    border: 1px solid var(--fh-glass-border);
+    border-radius: var(--fh-radius);
+    padding: var(--fh-sm) var(--fh-md);
+    box-shadow: var(--fh-shadow-sm);
+    transition: transform var(--fh-transition-fast), box-shadow var(--fh-transition-fast), border-color var(--fh-transition-fast);
+  }
+
+  .fh-ui-stat:hover {
+    transform: translateY(-2px);
+    border-color: rgba(var(--fh-primary-rgb), 0.3);
+    box-shadow: var(--fh-shadow-hover);
+  }
+
+  .fh-ui-stat-value { font-size: var(--fh-xl); font-weight: 700; line-height: 1.15; }
+  .fh-ui-stat-label {
+    color: var(--fh-text-tertiary);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 2px;
+  }
+
+  /* Empty state */
+  .fh-ui-empty {
+    text-align: center;
+    padding: var(--fh-xxl) var(--fh-md);
+    color: var(--fh-text-secondary);
+  }
+  .fh-ui-empty p { color: var(--fh-text-tertiary); max-width: 460px; margin: var(--fh-xs) auto 0; }
+
+  /* Explicit glass utility (one of only 4 backdrop-filter surfaces in the kit) */
+  .fh-ui-glass {
+    background: var(--fh-glass-bg);
+    border: 1px solid var(--fh-glass-border);
+    backdrop-filter: blur(var(--fh-glass-blur));
+    border-radius: var(--fh-radius);
+    box-shadow: var(--fh-shadow-card);
+  }
+
+  @media (max-width: 768px) {
+    .fh-ui-card { padding: var(--fh-md); }
+  }
+}

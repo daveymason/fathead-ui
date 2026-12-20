@@ -1,0 +1,143 @@
+@layer reset {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  .fh-ui {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Targeted element resets inside .fh-ui instead of a global `*` margin/padding wipe */
+  .fh-ui :where(h1, h2, h3, h4, h5, h6, p, figure, blockquote) {
+    margin: 0;
+  }
+}
+
+@layer base {
+  .fh-ui {
+    font-family: var(--fh-font-body);
+    color: var(--fh-text);
+    background: var(--fh-background);
+    accent-color: var(--fh-primary);
+    line-height: var(--fh-golden);
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    position: relative;
+    overflow-x: clip;
+    transition: background-color 250ms ease, color 250ms ease;
+  }
+
+  .fh-ui :where(h1, h2, h3, h4) {
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .fh-ui :where(p) {
+    text-wrap: pretty;
+  }
+
+  .fh-ui :where(a) {
+    color: var(--fh-primary);
+    text-underline-offset: 2px;
+  }
+  .fh-ui :where(a):hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* Consistent accessible keyboard focus ring across all controls */
+  .fh-ui :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--fh-primary);
+    outline-offset: 2px;
+  }
+
+  /* Visually hidden but keyboard-focusable inputs for CSS-only controls */
+  :where(
+    .fh-ui-loader-checkbox,
+    .fh-ui-toast-checkbox,
+    .fh-ui-dialog-checkbox,
+    .fh-ui-popup-checkbox,
+    .theme-toggle-checkbox,
+    .fh-ui-css-tab-input,
+    .fh-ui-css-accordion-checkbox,
+    .fh-ui-css-dropdown-checkbox
+  ) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Typography helpers */
+  .fh-ui-main-title {
+    font-family: var(--fh-font-headings);
+    font-size: calc(var(--fh-xxl) * 1.4);
+    font-weight: 300;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, var(--fh-primary), var(--fh-secondary), var(--fh-accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: var(--fh-sm);
+  }
+
+  .fh-ui-subtitle {
+    font-family: var(--fh-font-headings);
+    font-size: var(--fh-xl);
+    font-weight: 400;
+    color: var(--fh-text-secondary);
+    margin-bottom: var(--fh-xs);
+  }
+
+  .fh-ui-description {
+    font-size: var(--fh-md);
+    color: var(--fh-text-tertiary);
+    max-width: 600px;
+    margin: 0 auto var(--fh-lg);
+    line-height: 1.6;
+  }
+
+  .fh-ui-section-title {
+    font-family: var(--fh-font-headings);
+    font-size: var(--fh-xxl);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    color: var(--fh-text);
+    text-align: center;
+    margin-bottom: var(--fh-lg);
+    padding-top: var(--fh-lg);
+    position: relative;
+  }
+
+  .fh-ui-section-title::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 3px;
+    background: var(--fh-primary);
+    margin: var(--fh-sm) auto 0;
+    border-radius: 2px;
+    opacity: 0.75;
+  }
+
+  /* Prose wrapper for rendered markdown / rich content */
+  .fh-ui-prose :where(p) { margin-bottom: 0.65em; }
+  .fh-ui-prose :where(p:last-child) { margin-bottom: 0; }
+  .fh-ui-prose :where(ul, ol) { margin: 0.4em 0 0.75em; padding-left: 1.4em; }
+  .fh-ui-prose :where(li) { margin-bottom: 0.25em; }
+  .fh-ui-prose :where(pre) {
+    font-family: var(--fh-font-mono);
+    background: var(--fh-glass-hover);
+    border: 1px solid var(--fh-glass-border);
+    border-radius: var(--fh-radius-sm);
+    padding: var(--fh-xs) var(--fh-sm);
+    overflow-x: auto;
+    margin: 0.5em 0;
+  }
+}
