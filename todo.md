@@ -1,4 +1,4 @@
-# FatheadUI — v0.2 Completion Summary, v0.3 Roadmap & Strategic Considerations
+# FatheadUI — v0.2/v0.3 Completion Summary, Post-v0.3 Audit, v0.4 Roadmap & Strategy
 
 > **Updated:** 2026-12-20 | **Current Release:** `v0.3.0` (on branch `v0.3`)
 > **v0.3 (`dist/fathead-ui.min.css`):** **`63.12 KB` minified (`10.18 KB` gzipped)** + optional `dist/marketing.min.css` (`0.92 KB` gzipped), **`0` `*-rgb` vars** (100% `color-mix(in oklab, ...)`), **`0` `transition: all`**, SHA-384 SRI in `dist/sri.json`, **automated `npm test` suite passing live in headless Chrome**.
@@ -35,11 +35,26 @@
 ### C. Code Quality, Automated Testing & Explorer
 - [x] **Automated Headless Chrome Test Suite (`scripts/test.mjs` / `npm test`):** Static CSS checks (0 `*-rgb`, 0 `transition: all`, minifier safety, `< 10.5 KB` gzip budget) + live Chrome checks for dynamic `color-mix()`, tabs, banner, accordion, `<dialog>`, `[popover]`, and zero horizontal overflow at `1366×900` & `390×844` in light/dark themes.
 - [x] **Zero-Backend Storybook Explorer (`explorer.html`):** Categorized sidebar, Light/Dark toggle, live `--fh-primary` color picker + swatches, `.fh-ui-flat` toggle, and live CDN + SHA-384 SRI generator from `dist/sri.json`.
-- [ ] **Next (`v0.4`):** Add axe-core WCAG AA automated audit in `npm test`, publish git tag / npm release, modularize legacy `documentation.html`, and build `fathead-ui-mcp` server.
 
 ---
 
-## 3. Points to Consider (Strategic & Ecosystem Opportunities)
+## 3. Post-v0.3 Repo Audit & Planned `v0.4.0` Roadmap
+
+### A. Immediate Release & CI Housekeeping
+- [ ] **Merge & Tag `v0.3.0`:** Merge branch `v0.3` (`e6fc6bc`) into `main`, push to GitHub, and create git tag `v0.3.0` (currently `0` git tags exist — required for jsDelivr `@v0.3.0` CDN pinning) + optional `npm publish`.
+- [ ] **Add GitHub Actions CI (`.github/workflows/ci.yml`):** Run `npm run check && npm test` (including headless Chrome verification & `< 10.5 KB` gzip budget guard) on every PR and push to `main`.
+- [ ] **Sync to Ruby Dog `0.4`:** Already synced into **The Patroller `v0.1.0`** (cut custom playground CSS from 191 → 29 lines, fixed 390px mobile overflow); next sync `dist/fathead-ui.min.css` into Ruby Dog `0.4` (`app/assets/stylesheets/fathead_ui.css`).
+
+### B. Legacy Site Cleanup, Docs Automation & A11y (`v0.4.0`)
+- [ ] **Retire Obsolete `ROADMAP.md`:** `ROADMAP.md` (dated June 2026) references a deleted `FIXES.md` and duplicates `todo.md` — remove or replace with a pointer to `todo.md`.
+- [ ] **Modernize Legacy Demo Pages (`index.html`, `components.html`, `documentation.html`):** Link `explorer.html` prominently from the homepage/nav, switch `<link>` tags to `./dist/fathead-ui.min.css`, and break the monolithic 70 KB `documentation.html` into focused guides (*Quickstart*, *Theming with `color-mix()`*, *Zero-JS Contracts*, *Migrating from Bootstrap 5*, *Strict CSP*).
+- [ ] **Auto-Sync Version/Size/SRI in Docs:** Have `scripts/build.mjs` inject the exact version, gzip size, and SHA-384 hash into docs so figures never drift.
+- [ ] **Automated WCAG AA Contrast Audit:** Add axe-core contrast & ARIA checks inside `scripts/test.mjs` across light & dark themes (plus `:user-invalid` and anchored popover assertions).
+- [ ] **Build `fathead-ui-mcp` (`v0.4`):** Ship a lightweight read-only local/npx MCP server exposing `list_components`, `get_component`, `get_tokens`, and `validate_html` so coding agents generate valid zero-JS FatheadUI markup on the first try.
+
+---
+
+## 4. Points to Consider (Strategic & Ecosystem Opportunities)
 
 ### 1. Build a FatheadUI MCP Server (`fathead-ui-mcp`)
 - **Why this is a massive differentiator:** Modern developers increasingly build UIs with coding agents (Claude Code, Antigravity, Cursor, Codex). Coding agents default to Tailwind or hallucinate Bootstrap classes unless given exact, structured component contracts.
@@ -57,9 +72,9 @@ Don't try to out-Tailwind Tailwind in React/Next.js SPA land. Own the rapidly gr
   - **HTMX / Alpine / Go (`templ`) / Phoenix LiveView / Django / FastAPI** builders who hate `node_modules` build chains
   - **Rust + WASM micro-apps & playgrounds** (dogfooded by **The Patroller**!)
   - **Security-conscious / air-gapped EU & GovTech teams** who want strict CSP (`script-src 'self'; style-src 'self'`, zero `unsafe-inline`, zero third-party CDN leaks, published SHA-384 SRI hashes)
-- **Core pitch:** *"The 9 KB Zero-JS Bootstrap for Rails 8, HTMX, Go, WASM & AI Agents — Drop in one CSS file and get tabs, off-canvas drawers, modals, exclusive accordions, `:user-invalid` validation, and dynamic dark mode with zero JavaScript."*
+- **Core pitch:** *"The 10 KB Zero-JS Bootstrap for Rails 8, HTMX, Go, WASM & AI Agents — Drop in one CSS file and get tabs, off-canvas drawers, modals, exclusive accordions, `:user-invalid` validation, timelines, steppers, meters, and dynamic `color-mix()` dark mode with zero JavaScript."*
 
 ### 3. Ecosystem Dogfooding Loop
-- **Ruby Dog** validates FatheadUI for dense, data-heavy enterprise dashboards (tables, KPI metrics, VEX forms, compliance callouts, strict CSP).
-- **The Patroller Playground** validates FatheadUI for fast, zero-build developer tools & client-side WASM apps (split editor/findings view, filter chips, tabs, dark mode).
+- **Ruby Dog** (`v0.3.0` shipped, `0.4`/`0.5` planned) validates FatheadUI for dense, data-heavy enterprise dashboards (tables, KPI metrics, VEX forms, compliance callouts, meters, timelines, strict CSP).
+- **The Patroller Playground** (`v0.1.0` shipped on FatheadUI `v0.3.0`) already validated FatheadUI for fast, zero-build developer tools & client-side WASM apps — directly driving `v0.3`'s `.fh-ui-split`, `.fh-ui-textarea-code`, `.fh-ui-dropzone-sm`, `.fh-ui-toast-stack`, and responsive navbar/button-group fixes.
 - Every missing pattern discovered in either app feeds straight back into FatheadUI `src/` — keeping the kit grounded in real shipping software instead of theoretical demo cards.
