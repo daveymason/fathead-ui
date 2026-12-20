@@ -1,8 +1,8 @@
-# FatheadUI (v2.0.0)
+# FatheadUI (v0.2.0)
 
 A minimalist, **CSS-first** design kit with golden-ratio spacing (`φ = 1.618`), calibrated light/dark themes, grounded surfaces with localized hover feedback, and **zero JavaScript or icon-font requirements**.
 
-- **Tiny footprint:** **6.4 KB gzipped** (`dist/fathead-ui.min.css`, down from 115.5 KB raw in v1.x)
+- **Tiny footprint:** **6.4 KB gzipped** (`dist/fathead-ui.min.css`, down from 115.5 KB raw in v0.1)
 - **Zero build dependencies:** Modular `@layer`-ordered partials in `src/` bundled with Node (`npm run build`)
 - **Pinned versioning & SRI:** SemVer `package.json` with subpath exports + generated `dist/sri.json` SHA-384 hashes
 
@@ -14,7 +14,7 @@ A minimalist, **CSS-first** design kit with golden-ratio spacing (`φ = 1.618`),
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v2.0.0/dist/fathead-ui.min.css"
+  href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v0.2.0/dist/fathead-ui.min.css"
 />
 ```
 

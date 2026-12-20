@@ -1,8 +1,8 @@
-# FatheadUI v2.0 — Audit, Architecture, Packaging & Implementation To-Do
+# FatheadUI v0.2 — Audit, Architecture, Packaging & Implementation To-Do
 
-> **Updated:** 2026-12-20 | **Branch:** `v2.0` | **Audited against real production use in `ruby-dog`**
-> **Before v2.0:** `115.5 KB` raw (4,725 lines across 3 files), `40` `backdrop-filter` rules, `20` `transition: all` rules, `7` duplicate selectors, hidden Font Awesome dependency, broken `components.js` 404.
-> **After v2.0 (`dist/fathead-ui.min.css`):** **`34.9 KB` minified (`6.42 KB` gzipped)**, **`4` `backdrop-filter` rules**, **`0` `transition: all`**, **`0` duplicate selectors**, **`0` external icon/JS deps**, SHA-384 SRI hashes in `dist/sri.json`.
+> **Updated:** 2026-12-20 | **Branch:** `v0.2` | **Audited against real production use in `ruby-dog`**
+> **Before v0.2:** `115.5 KB` raw (4,725 lines across 3 files), `40` `backdrop-filter` rules, `20` `transition: all` rules, `7` duplicate selectors, hidden Font Awesome dependency, broken `components.js` 404.
+> **After v0.2 (`dist/fathead-ui.min.css`):** **`34.9 KB` minified (`6.42 KB` gzipped)**, **`4` `backdrop-filter` rules**, **`0` `transition: all`**, **`0` duplicate selectors**, **`0` external icon/JS deps**, SHA-384 SRI hashes in `dist/sri.json`.
 
 ---
 
@@ -27,7 +27,7 @@
 ## 3. Packaging, Versioning & Distribution — Completed ✅
 
 - [x] **Zero-dependency build pipeline (`scripts/build.mjs`)** — outputs `dist/fathead-ui.css`, `dist/fathead-ui.min.css`, `dist/sri.json` (SHA-384 hashes + sizes), and syncs root `fathead-ui.css` for GitHub Pages backward compatibility.
-- [x] **SemVer `package.json` (`v2.0.0`) with subpath exports** (`fathead-ui`, `fathead-ui/full`, `fathead-ui/forms.css`, etc.) ready for `git tag v2.0.0` (jsDelivr pinned CDN) and `npm publish`.
+- [x] **SemVer `package.json` (`v0.2.0`) with subpath exports** (`fathead-ui`, `fathead-ui/full`, `fathead-ui/forms.css`, etc.) ready for `git tag v0.2.0` (jsDelivr pinned CDN) and `npm publish`.
 
 ---
 
@@ -38,9 +38,9 @@
 
 ---
 
-## 5. Remaining Follow-Ups for v2.1
+## 5. Remaining Follow-Ups for v0.3
 
 - [ ] **Compress 1.25 MB `favicon.ico` & `logo.png`** (currently ~2.5 MB combined; shrink to ≤ 40 KB PNG + ≤ 15 KB ICO/SVG).
 - [ ] **Adopt Popover API + Anchor Positioning** for dropdowns & tooltips (with progressive fallback per Modern Web Guidance).
 - [ ] **Add visual regression & axe-core contrast CI checks** across `index.html`, `components.html`, and `documentation.html` in both light and dark themes.
-- [ ] **Publish tag `v2.0.0` & npm package** once visual review of demo pages looks good.
+- [ ] **Publish tag `v0.2.0` & npm package** once visual review of demo pages looks good.
