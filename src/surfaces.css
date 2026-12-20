@@ -1,0 +1,257 @@
+@layer components {
+  /* Grounded container card: subtle, calm elevation — does NOT leap on hover
+     while the user explores internal elements. Use .fh-ui-card-interactive or
+     a.fh-ui-card for clickable cards that should lift. */
+  .fh-ui-card {
+    background: var(--fh-glass-bg);
+    border: 1px solid var(--fh-glass-border);
+    border-left: 4px solid var(--fh-primary);
+    border-radius: var(--fh-radius);
+    box-shadow: var(--fh-shadow-card);
+    padding: var(--fh-lg);
+    margin-bottom: var(--fh-lg);
+    position: relative;
+    font-size: var(--fh-md);
+    transition: border-color var(--fh-transition-fast), box-shadow var(--fh-transition-fast), transform var(--fh-transition-fast);
+  }
+
+  /* Opt-in interactive card lift (clickable cards & <details class="fh-ui-card">) */
+  :where(a.fh-ui-card, .fh-ui-card-interactive):hover {
+    transform: translateY(-2px);
+    border-color: rgba(var(--fh-primary-rgb), 0.35);
+    box-shadow: var(--fh-shadow-hover);
+  }
+
+  /* Collapsible <details class="fh-ui-card"> gives subtle feedback on its summary bar */
+  details.fh-ui-card > summary {
+    cursor: pointer;
+    border-radius: var(--fh-radius-sm);
+    padding: 2px 6px;
+    margin: -2px -6px;
+    transition: background-color var(--fh-transition-fast), color var(--fh-transition-fast);
+  }
+  details.fh-ui-card > summary:hover {
+    background: var(--fh-glass-hover);
+    color: var(--fh-primary);
+  }
+
+  /* Info Cards — localized subtle hover feedback */
+  .fh-ui-info-card {
+    padding: var(--fh-lg);
+    margin-bottom: var(--fh-md);
+    border-radius: var(--fh-radius);
+    background: var(--fh-glass-bg);
+    border: 1px solid var(--fh-glass-border);
+    border-left: 4px solid var(--fh-primary);
+    box-shadow: var(--fh-shadow-sm);
+    transition: transform var(--fh-transition-fast), box-shadow var(--fh-transition-fast), border-color var(--fh-transition-fast);
+    position: relative;
+  }
+
+  .fh-ui-info-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(var(--fh-primary-rgb), 0.35);
+    box-shadow: var(--fh-shadow-hover);
+  }
+
+  .fh-ui-info-card.with-icon { display: flex; align-items: flex-start; gap: var(--fh-md); }
+  .fh-ui-info-card-icon { font-size: var(--fh-xl); color: var(--fh-primary); display: flex; align-items: center; }
+  .fh-ui-info-card-content { flex: 1; min-width: 0; }
+  .fh-ui-info-card h3,
+  .fh-ui-info-card-title { margin: 0 0 var(--fh-xs); font-size: calc(var(--fh-base) * 1.15); color: var(--fh-primary); }
+  .fh-ui-info-card-text { color: var(--fh-text-secondary); }
+
+  .fh-ui-info-card.primary    { border-left-color: var(--fh-primary); }
+  .fh-ui-info-card.accent     { border-left-color: var(--fh-accent); }
+  .fh-ui-info-card.secondary  { border-left-color: var(--fh-secondary); }
+  .fh-ui-info-card.tertiary   { border-left-color: var(--fh-success); }
+  .fh-ui-info-card.quaternary { border-left-color: #E91E63; }
+  .fh-ui-info-card.quinary    { border-left-color: #00BCD4; }
+
+  /* Dashboard KPI / Stat Tiles */
+  .fh-ui-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: var(--fh-sm);
+  }
+
+  .fh-ui-stat {
+    background: var(--fh-surface);
+    border: 1px solid var(--fh-glass-border);
+    border-radius: var(--fh-radius);
+    padding: var(--fh-sm) var(--fh-md);
+    box-shadow: var(--fh-shadow-sm);
+    transition: transform var(--fh-transition-fast), box-shadow var(--fh-transition-fast), border-color var(--fh-transition-fast);
+  }
+
+  .fh-ui-stat:hover {
+    transform: translateY(-2px);
+    border-color: rgba(var(--fh-primary-rgb), 0.3);
+    box-shadow: var(--fh-shadow-hover);
+  }
+
+  .fh-ui-stat-value { font-size: var(--fh-xl); font-weight: 700; line-height: 1.15; }
+  .fh-ui-stat-label {
+    color: var(--fh-text-tertiary);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 2px;
+  }
+
+  /* Callout block — left-accented container with localized subtle hover */
+  .fh-ui-callout {
+    border: 1px solid rgba(var(--fh-primary-rgb), 0.18);
+    border-left: 3px solid var(--fh-primary);
+    border-radius: 0 var(--fh-radius) var(--fh-radius) 0;
+    padding: var(--fh-sm) var(--fh-md);
+    margin-bottom: var(--fh-sm);
+    background: rgba(var(--fh-primary-rgb), 0.05);
+    transition: transform var(--fh-transition-fast), box-shadow var(--fh-transition-fast), border-color var(--fh-transition-fast), background-color var(--fh-transition-fast);
+  }
+  .fh-ui-callout:hover {
+    transform: translateY(-1px);
+    border-color: rgba(var(--fh-primary-rgb), 0.38);
+    background: rgba(var(--fh-primary-rgb), 0.08);
+    box-shadow: var(--fh-shadow-hover);
+  }
+  .fh-ui-callout.secondary {
+    border-color: rgba(var(--fh-secondary-rgb), 0.18);
+    border-left-color: var(--fh-secondary);
+    background: rgba(var(--fh-secondary-rgb), 0.05);
+  }
+  .fh-ui-callout.secondary:hover {
+    border-color: rgba(var(--fh-secondary-rgb), 0.4);
+    background: rgba(var(--fh-secondary-rgb), 0.09);
+  }
+  .fh-ui-callout.success {
+    border-color: rgba(var(--fh-success-rgb), 0.22);
+    border-left-color: var(--fh-success);
+    background: rgba(var(--fh-success-rgb), 0.06);
+  }
+  .fh-ui-callout.warning {
+    border-color: rgba(var(--fh-warning-rgb), 0.24);
+    border-left-color: var(--fh-warning);
+    background: rgba(var(--fh-warning-rgb), 0.07);
+  }
+  .fh-ui-callout.error {
+    border-color: rgba(var(--fh-error-rgb), 0.22);
+    border-left-color: var(--fh-error);
+    background: rgba(var(--fh-error-rgb), 0.06);
+  }
+
+  /* List Group (settings, activity feeds, history menus) */
+  .fh-ui-list-group {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: var(--fh-surface);
+    border: 1px solid var(--fh-glass-border);
+    border-radius: var(--fh-radius);
+    overflow: hidden;
+  }
+  .fh-ui-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--fh-sm);
+    padding: var(--fh-sm) var(--fh-md);
+    color: var(--fh-text);
+    text-decoration: none;
+    transition: background-color var(--fh-transition-fast), color var(--fh-transition-fast);
+  }
+  .fh-ui-list-item:not(:last-child) {
+    border-bottom: 1px solid var(--fh-glass-border);
+  }
+  :where(a.fh-ui-list-item, button.fh-ui-list-item, .fh-ui-list-item-action):hover {
+    background: var(--fh-glass-hover);
+    color: var(--fh-primary);
+    cursor: pointer;
+  }
+  .fh-ui-list-item.active {
+    background: var(--fh-primary-soft);
+    color: var(--fh-primary);
+    font-weight: 600;
+  }
+
+  /* Avatar & Avatar Stack */
+  .fh-ui-avatar {
+    --_size: 40px;
+    width: var(--_size);
+    height: var(--_size);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: calc(var(--_size) * 0.4);
+    color: #fff;
+    background: var(--fh-primary);
+    border: 2px solid var(--fh-surface);
+    position: relative;
+    flex-shrink: 0;
+    overflow: hidden;
+    vertical-align: middle;
+  }
+  .fh-ui-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fh-ui-avatar-sm { --_size: 28px; }
+  .fh-ui-avatar-lg { --_size: 56px; }
+  .fh-ui-avatar-status {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--fh-success);
+    border: 2px solid var(--fh-surface);
+  }
+  .fh-ui-avatar-group {
+    display: inline-flex;
+    align-items: center;
+  }
+  .fh-ui-avatar-group > .fh-ui-avatar:not(:first-child) {
+    margin-left: -10px;
+  }
+
+  /* Skeleton Loaders (reduced-motion safe) */
+  .fh-ui-skeleton {
+    display: block;
+    border-radius: var(--fh-radius-sm);
+    background: var(--fh-glass-hover);
+    min-height: 1em;
+    position: relative;
+    overflow: hidden;
+  }
+  .fh-ui-skeleton-text   { height: 0.9em; margin-bottom: 0.5em; width: 100%; }
+  .fh-ui-skeleton-circle { width: 40px; height: 40px; border-radius: 50%; }
+  .fh-ui-skeleton-card   { height: 120px; border-radius: var(--fh-radius); }
+  @media (prefers-reduced-motion: no-preference) {
+    .fh-ui-skeleton {
+      background: linear-gradient(90deg, var(--fh-glass-hover) 25%, var(--fh-glass-border) 50%, var(--fh-glass-hover) 75%);
+      background-size: 200% 100%;
+      animation: fh-shimmer 1.5s ease-in-out infinite;
+    }
+  }
+
+  /* Empty state */
+  .fh-ui-empty {
+    text-align: center;
+    padding: var(--fh-xxl) var(--fh-md);
+    color: var(--fh-text-secondary);
+  }
+  .fh-ui-empty p { color: var(--fh-text-tertiary); max-width: 460px; margin: var(--fh-xs) auto 0; }
+
+  /* Explicit glass utility (one of only 4 backdrop-filter surfaces in the kit) */
+  .fh-ui-glass {
+    background: var(--fh-glass-bg);
+    border: 1px solid var(--fh-glass-border);
+    backdrop-filter: blur(var(--fh-glass-blur));
+    border-radius: var(--fh-radius);
+    box-shadow: var(--fh-shadow-card);
+  }
+
+  @media (max-width: 768px) {
+    .fh-ui-card { padding: var(--fh-md); }
+  }
+}

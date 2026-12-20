@@ -1,0 +1,211 @@
+@layer components {
+  /* Buttons — crisp localized hover + tactile active press */
+  .fh-ui-button {
+    background: var(--fh-primary);
+    color: #fff;
+    border: 1px solid transparent;
+    border-radius: var(--fh-radius);
+    padding: var(--fh-sm) var(--fh-lg);
+    font-size: var(--fh-md);
+    font-weight: 600;
+    font-family: inherit;
+    line-height: 1.35;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--fh-xs);
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: var(--fh-shadow-sm);
+    transition: transform var(--fh-transition-fast), box-shadow var(--fh-transition-fast), filter var(--fh-transition-fast), background-color var(--fh-transition-fast);
+  }
+
+  .fh-ui-button:hover:not(:disabled) {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px var(--fh-glow);
+  }
+
+  .fh-ui-button:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+    box-shadow: var(--fh-shadow-sm);
+  }
+
+  .fh-ui-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .fh-ui-button-sm {
+    min-height: 32px;
+    padding: var(--fh-xs) var(--fh-sm);
+    font-size: 0.84rem;
+    border-radius: var(--fh-radius-sm);
+  }
+
+  .fh-ui-button.secondary { background: var(--fh-secondary); }
+  .fh-ui-button.accent    { background: var(--fh-accent); }
+  .fh-ui-button.success   { background: var(--fh-success); }
+  .fh-ui-button.error     { background: var(--fh-error); }
+  .fh-ui-button.ghost {
+    background: transparent;
+    color: var(--fh-text);
+    border-color: var(--fh-glass-border);
+    box-shadow: none;
+  }
+  .fh-ui-button.ghost:hover:not(:disabled) {
+    background: var(--fh-glass-hover);
+    box-shadow: var(--fh-shadow-sm);
+  }
+
+  /* Button Group & Zero-JS Segmented Control */
+  .fh-ui-button-group {
+    display: inline-flex;
+    align-items: stretch;
+  }
+  .fh-ui-button-group > .fh-ui-button {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .fh-ui-button-group > .fh-ui-button:first-child { border-radius: var(--fh-radius) 0 0 var(--fh-radius); }
+  .fh-ui-button-group > .fh-ui-button:last-child  { border-radius: 0 var(--fh-radius) var(--fh-radius) 0; }
+  .fh-ui-button-group > .fh-ui-button:not(:last-child) { border-right: 1px solid rgba(255, 255, 255, 0.25); }
+
+  .fh-ui-segmented {
+    display: inline-flex;
+    padding: 3px;
+    gap: 2px;
+    background: var(--fh-glass-hover);
+    border: 1px solid var(--fh-glass-border);
+    border-radius: var(--fh-radius);
+  }
+  .fh-ui-segmented > label {
+    padding: var(--fh-xs) var(--fh-md);
+    border-radius: calc(var(--fh-radius) - 3px);
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--fh-text-secondary);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--fh-transition-fast), color var(--fh-transition-fast), box-shadow var(--fh-transition-fast);
+  }
+  .fh-ui-segmented > label:hover { color: var(--fh-text); }
+  .fh-ui-segmented > label input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .fh-ui-segmented > label:has(> input:checked) {
+    background: var(--fh-surface);
+    color: var(--fh-primary);
+    font-weight: 600;
+    box-shadow: var(--fh-shadow-sm);
+  }
+  .fh-ui-segmented > label:has(> input:focus-visible) {
+    outline: 2px solid var(--fh-primary);
+    outline-offset: 2px;
+  }
+
+  /* Interactive Filter Chips (zero-JS selectable via :has(:checked)) */
+  .fh-ui-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.28em 0.8em;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--fh-text-secondary);
+    background: var(--fh-surface);
+    border: 1px solid var(--fh-glass-border);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--fh-transition-fast), border-color var(--fh-transition-fast), color var(--fh-transition-fast), transform var(--fh-transition-fast);
+  }
+  .fh-ui-chip:hover {
+    border-color: var(--fh-primary-border);
+    color: var(--fh-text);
+    transform: translateY(-1px);
+  }
+  .fh-ui-chip > input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .fh-ui-chip:has(> input:checked),
+  .fh-ui-chip.active {
+    background: var(--fh-primary-soft);
+    border-color: var(--fh-primary);
+    color: var(--fh-primary);
+    font-weight: 600;
+  }
+  .fh-ui-chip:has(> input:focus-visible) {
+    outline: 2px solid var(--fh-primary);
+    outline-offset: 2px;
+  }
+
+  /* Badges — crisp pills with subtle hover, zero backdrop-filter stacking */
+  .fh-ui-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0.2em 0.7em;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    border-radius: 999px;
+    background: var(--fh-surface);
+    color: var(--fh-text);
+    border: 1px solid var(--fh-glass-border);
+    box-shadow: var(--fh-shadow-sm);
+    transition: transform var(--fh-transition-fast), box-shadow var(--fh-transition-fast), filter var(--fh-transition-fast);
+  }
+
+  .fh-ui-badge:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px var(--fh-shadow);
+  }
+
+  .fh-ui-badge.primary   { background: var(--fh-primary); color: #fff; border-color: transparent; }
+  .fh-ui-badge.secondary { background: var(--fh-secondary); color: #fff; border-color: transparent; }
+  .fh-ui-badge.accent,
+  .fh-ui-badge-high      { background: var(--fh-accent); color: #fff; border-color: transparent; }
+  .fh-ui-badge.success,
+  .fh-ui-badge-low       { background: var(--fh-success); color: #fff; border-color: transparent; }
+  .fh-ui-badge.warning,
+  .fh-ui-badge-medium    { background: #F59E0B; color: #181205; border-color: transparent; }
+  .fh-ui-badge.error,
+  .fh-ui-badge-critical  { background: var(--fh-error); color: #fff; border-color: transparent; }
+
+  /* Tooltip */
+  .fh-ui-tooltip {
+    position: relative;
+    display: inline-block;
+  }
+  .fh-ui-tooltip[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    background: var(--fh-text);
+    color: var(--fh-background);
+    font-size: 0.78rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--fh-transition-fast), transform var(--fh-transition-fast);
+    z-index: 40;
+  }
+  .fh-ui-tooltip[data-tooltip]:hover::after,
+  .fh-ui-tooltip[data-tooltip]:focus-visible::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}

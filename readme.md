@@ -1,59 +1,67 @@
-# Fathead UI
+# FatheadUI (v0.2.0)
 
-A futuristic, CSS-first framework for building modern web interfaces with mathematically precise design & applied cognitive psychology principles. ✨🧠
+A minimalist, **CSS-first** design kit with golden-ratio spacing (`φ = 1.618`), calibrated light/dark themes, grounded surfaces with localized hover feedback, and **zero JavaScript or icon-font requirements**.
 
-**CSS-first implementation - minimal JavaScript dependencies - maximum psychological impact**
+- **Tiny footprint:** **6.4 KB gzipped** (`dist/fathead-ui.min.css`, down from 115.5 KB raw in v0.1)
+- **Zero build dependencies:** Modular `@layer`-ordered partials in `src/` bundled with Node (`npm run build`)
+- **Pinned versioning & SRI:** SemVer `package.json` with subpath exports + generated `dist/sri.json` SHA-384 hashes
 
-**Features**
-- ➗ Golden ratio & Fibonacci-based spacing and layout (precisely 1.618:1 ratio)
-- 🌠 Glassmorphism & psychologically-optimized microfeedback animations
-- 🧠 Cognitive psychology HCI principles & accessibility compliant (WCAG 2.1)
-- 🌓 Light & dark themes with mathematically-derived color harmonics
-- ✨ Font Awesome 6 integration with context-aware animated icons
-- 🚀 Easy CDN or local install
+---
 
-**Quickstart - Add to your project:**
+## Quickstart
+
+### Pinned Version via jsDelivr (Recommended for CDN)
 ```html
-<!-- Add Fathead UI CSS -->
-<link rel="stylesheet" href="https://daveymason.github.io/fathead-ui/fathead-ui.css" />
-<!-- Optional: Font Awesome 6 for icons -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v0.2.0/dist/fathead-ui.min.css"
+/>
 ```
 
-**Usage**
-Wrap your app in the root class and set theme:
+### GitHub Pages (Latest)
+```html
+<link rel="stylesheet" href="https://daveymason.github.io/fathead-ui/fathead-ui.css" />
+```
+
+### Self-Hosted / Subpath Imports (`package.json` exports)
+- Full minified kit: `fathead-ui` (`dist/fathead-ui.min.css`)
+- Full readable kit: `fathead-ui/full` (`dist/fathead-ui.css`)
+- Cherry-pick partials: `fathead-ui/tokens.css`, `fathead-ui/forms.css`, `fathead-ui/tables.css`, `fathead-ui/interactive.css`, etc.
+
+### Usage
 ```html
 <body class="fh-ui" data-theme="light">
-  <!-- Header, Navbar, Components... -->
+  <!-- data-theme="light" | "dark" | omit to follow OS prefers-color-scheme -->
 </body>
 ```
 
-**CSS-First Interactive Components**
-- Popups/Modals: Hidden checkbox technique with `:checked` pseudo-class
-- Toasts: Auto-hiding notifications with CSS animations
-- Loaders: Self-dismissing spinners and overlays
-- Info Cards: Glowing borders and hover animations
-- Alerts: Four severity levels with icons
-- Navigation: Horizontal, vertical and tab styles
-- Copy Buttons: Hologram feedback animation
-- Button Border Animation: Pulse effect on hover
+---
 
-**Theme Colors**
-- Primary Blue: #219EFF
-- Complementary Orange: #FF8A00 (mathematically derived)
+## Architecture & Building
 
-**Stylesheet Link**
-```html
-<!-- Add to your project -->
-<link rel="stylesheet" href="https://daveymason.github.io/fathead-ui/fathead-ui.css" />
+```text
+src/
+├── index.css           # @layer reset, tokens, base, layout, components, utilities
+├── tokens.css          # Theme tokens, φ scale, calibrated elevation shadows
+├── base.css            # Targeted resets, typography, .fh-ui-prose, focus-visible
+├── layout.css          # Container, grid, two-columns, dividers, footer
+├── surfaces.css        # Grounded .fh-ui-card, .fh-ui-card-interactive, .fh-ui-stat, .fh-ui-info-card
+├── buttons-badges.css  # Buttons (+ -sm), semantic badges, tooltips
+├── forms.css           # Inputs (+ -sm), selects, switches, ranges, .fh-ui-dropzone
+├── feedback.css        # Unified alerts (with subtle hover), spinners, toasts, progress bars
+├── navigation.css      # Navbar, nav bars, breadcrumbs, pagination
+├── tables.css          # WCAG AA tables (+ hover, striped, compact, bordered)
+├── interactive.css     # Unified JS + CSS-only Tabs, Accordions (pure CSS chevron), Dropdowns, Dialogs
+└── utilities.css       # .fh-ui-flat (zero blur), opt-in [data-animate], keyframes
+demo/demo.css           # Demo-site-only styles (never shipped in dist/)
+scripts/build.mjs       # Zero-dependency bundler, minifier & SHA-384 SRI manifest generator
 ```
 
-**New Components**
-- CSS-first Spinner with multiple sizes
-- Enhanced Alerts with 4 types (info, success, warning, error)
-- Info Cards with icons and animations
-- Advanced Navigation components
-- Border animations and holographic effects
+```bash
+npm run build   # Builds dist/fathead-ui.css, dist/fathead-ui.min.css, dist/sri.json & root fathead-ui.css
+npm run check   # Verifies dist artifacts match src/
+```
 
-🛠️ Learn more at https://fatheadsolutions.com/fathead-ui  
+---
+
 📦 Repository: https://github.com/daveymason/fathead-ui

@@ -1,0 +1,495 @@
+@layer components {
+  /* =========================
+     Tabs (JS + CSS-Only unified)
+     ========================= */
+  .fh-ui-tabs,
+  .fh-ui-css-tabs {
+    position: relative;
+  }
+
+  .fh-ui-tabs-nav,
+  .fh-ui-css-tabs-labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    border-bottom: 1px solid var(--fh-glass-border);
+    margin-bottom: var(--fh-md);
+  }
+
+  .fh-ui-tab-item,
+  .fh-ui-css-tab-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: var(--fh-xs) var(--fh-md);
+    border-radius: var(--fh-radius-sm) var(--fh-radius-sm) 0 0;
+    border: 1px solid transparent;
+    border-bottom: 0;
+    color: var(--fh-text-secondary);
+    cursor: pointer;
+    position: relative;
+    bottom: -1px;
+    transition: background-color var(--fh-transition-fast), color var(--fh-transition-fast), border-color var(--fh-transition-fast);
+  }
+
+  .fh-ui-tab-item:hover,
+  .fh-ui-css-tab-label:hover {
+    background: var(--fh-glass-hover);
+    color: var(--fh-text);
+  }
+
+  .fh-ui-tab-item.active,
+  .fh-ui-css-tab-input:checked + .fh-ui-css-tab-label {
+    background: var(--fh-surface);
+    color: var(--fh-primary);
+    border-color: var(--fh-glass-border);
+    font-weight: 600;
+  }
+
+  .fh-ui-css-tab-input:focus-visible + .fh-ui-css-tab-label {
+    outline: 2px solid var(--fh-primary);
+    outline-offset: 2px;
+  }
+
+  .fh-ui-tabs-content {
+    background: var(--fh-surface);
+    border: 1px solid var(--fh-glass-border);
+    border-radius: var(--fh-radius);
+    padding: var(--fh-md);
+  }
+
+  .fh-ui-tab-pane,
+  .fh-ui-css-tab-content {
+    display: none;
+  }
+
+  .fh-ui-tab-pane.active,
+  .fh-ui-css-tab-input:checked + .fh-ui-css-tab-label + .fh-ui-css-tab-content {
+    display: block;
+  }
+
+  /* Zero-JS horizontal tabs (1–6 tabs) via :has() — drop .fh-ui-css-tab-input
+     radios before .fh-ui-tabs-nav + .fh-ui-tabs-content with zero custom IDs. */
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(1):checked) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(1),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(2):checked) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(2),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(3):checked) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(3),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(4):checked) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(4),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(5):checked) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(5),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(6):checked) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(6) {
+    background: var(--fh-surface);
+    color: var(--fh-primary);
+    border-color: var(--fh-glass-border);
+    font-weight: 600;
+  }
+
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(1):checked) > .fh-ui-tabs-content > .fh-ui-tab-pane:nth-of-type(1),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(2):checked) > .fh-ui-tabs-content > .fh-ui-tab-pane:nth-of-type(2),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(3):checked) > .fh-ui-tabs-content > .fh-ui-tab-pane:nth-of-type(3),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(4):checked) > .fh-ui-tabs-content > .fh-ui-tab-pane:nth-of-type(4),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(5):checked) > .fh-ui-tabs-content > .fh-ui-tab-pane:nth-of-type(5),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(6):checked) > .fh-ui-tabs-content > .fh-ui-tab-pane:nth-of-type(6) {
+    display: block;
+  }
+
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(1):focus-visible) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(1),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(2):focus-visible) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(2),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(3):focus-visible) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(3),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(4):focus-visible) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(4),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(5):focus-visible) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(5),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(6):focus-visible) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(6) {
+    outline: 2px solid var(--fh-primary);
+    outline-offset: 2px;
+  }
+
+  .fh-ui-tabs-vertical { display: flex; gap: var(--fh-md); }
+  .fh-ui-tabs-vertical .fh-ui-tabs-nav { flex-direction: column; border-bottom: 0; border-right: 1px solid var(--fh-glass-border); padding-right: var(--fh-xs); }
+  .fh-ui-tabs-vertical .fh-ui-tabs-content { flex: 1; }
+
+  /* =========================
+     Accordion (Pure CSS chevron — zero Font Awesome dependency)
+     ========================= */
+  .fh-ui-accordion,
+  .fh-ui-css-accordion {
+    border: 1px solid var(--fh-glass-border);
+    border-radius: var(--fh-radius);
+    background: var(--fh-surface);
+    overflow: hidden;
+  }
+
+  .fh-ui-accordion-item:not(:last-child),
+  .fh-ui-css-accordion-item:not(:last-child) {
+    border-bottom: 1px solid var(--fh-glass-border);
+  }
+
+  .fh-ui-accordion-header,
+  .fh-ui-css-accordion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--fh-sm) var(--fh-md);
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--fh-text);
+    transition: background-color var(--fh-transition-fast), color var(--fh-transition-fast);
+  }
+
+  .fh-ui-accordion-header:hover,
+  .fh-ui-css-accordion-header:hover {
+    background: var(--fh-glass-hover);
+    color: var(--fh-primary);
+  }
+
+  .fh-ui-css-accordion-header::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform var(--fh-transition-fast);
+    margin-left: var(--fh-sm);
+    flex-shrink: 0;
+  }
+
+  .fh-ui-css-accordion-checkbox:checked + .fh-ui-css-accordion-header {
+    background: rgba(var(--fh-primary-rgb), 0.08);
+    color: var(--fh-primary);
+    font-weight: 600;
+  }
+  .fh-ui-css-accordion-checkbox:checked + .fh-ui-css-accordion-header::after {
+    transform: rotate(225deg);
+  }
+  .fh-ui-css-accordion-checkbox:focus-visible + .fh-ui-css-accordion-header {
+    outline: 2px solid var(--fh-primary);
+    outline-offset: -2px;
+  }
+
+  .fh-ui-accordion-body,
+  .fh-ui-css-accordion-content {
+    display: none;
+    padding: var(--fh-sm) var(--fh-md) var(--fh-md);
+    color: var(--fh-text-secondary);
+    border-top: 1px solid var(--fh-glass-border);
+  }
+
+  .fh-ui-accordion-item.active .fh-ui-accordion-body,
+  .fh-ui-css-accordion-checkbox:checked ~ .fh-ui-css-accordion-content {
+    display: block;
+  }
+
+  /* Native <details> Accordion (supports exclusive `name="..."` + smooth ::details-content) */
+  .fh-ui-accordion > details:not(:last-child) {
+    border-bottom: 1px solid var(--fh-glass-border);
+  }
+  .fh-ui-accordion > details > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: var(--fh-sm);
+    padding: var(--fh-sm) var(--fh-md);
+    font-weight: 500;
+    color: var(--fh-text);
+    cursor: pointer;
+    transition: background-color var(--fh-transition-fast), color var(--fh-transition-fast);
+  }
+  .fh-ui-accordion > details > summary::-webkit-details-marker { display: none; }
+  .fh-ui-accordion > details > summary::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    rotate: -45deg;
+    flex-shrink: 0;
+    transition: rotate var(--fh-transition-fast);
+  }
+  .fh-ui-accordion > details[open] > summary {
+    background: var(--fh-primary-soft);
+    color: var(--fh-primary);
+    font-weight: 600;
+  }
+  .fh-ui-accordion > details[open] > summary::before { rotate: 45deg; }
+  .fh-ui-accordion > details > summary:hover { background: var(--fh-glass-hover); }
+  .fh-ui-accordion > details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+  .fh-ui-accordion > details:not([open])::details-content { block-size: 0; }
+  .fh-ui-accordion > details > :not(summary) {
+    padding: var(--fh-sm) var(--fh-md) var(--fh-md);
+    color: var(--fh-text-secondary);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .fh-ui-accordion > details::details-content {
+      transition: block-size 240ms ease-in-out, content-visibility 240ms ease-in-out, display 240ms ease-in-out;
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  /* =========================
+     Off-Canvas Drawer (Zero-JS via checkbox OR native [popover])
+     ========================= */
+  .fh-ui-drawer-checkbox {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .fh-ui-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 2050;
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--fh-transition), visibility 0s linear 220ms;
+  }
+  .fh-ui-drawer-panel {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(320px, 86vw);
+    background: var(--fh-surface);
+    border-right: 1px solid var(--fh-glass-border);
+    box-shadow: var(--fh-shadow-overlay);
+    padding: var(--fh-lg);
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform var(--fh-transition);
+  }
+  .fh-ui-drawer-right .fh-ui-drawer-panel {
+    left: auto;
+    right: 0;
+    border-right: 0;
+    border-left: 1px solid var(--fh-glass-border);
+    transform: translateX(100%);
+  }
+  .fh-ui-drawer-checkbox:checked + .fh-ui-drawer {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity var(--fh-transition), visibility 0s;
+  }
+  .fh-ui-drawer-checkbox:checked + .fh-ui-drawer .fh-ui-drawer-panel {
+    transform: translateX(0);
+  }
+
+  /* Native [popover] drawer variant (Esc-to-close + light-dismiss built in) */
+  .fh-ui-drawer-panel[popover] {
+    margin: 0;
+    height: 100dvh;
+    border: 0;
+    border-right: 1px solid var(--fh-glass-border);
+  }
+  .fh-ui-drawer-panel[popover]:is(:popover-open, .\:popover-open) {
+    transform: translateX(0);
+  }
+  .fh-ui-drawer-panel[popover]::backdrop {
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(4px);
+  }
+
+  /* =========================
+     Dropdowns & Native Disclosures (JS + CSS-Only + <details>)
+     ========================= */
+  .fh-ui-dropdown,
+  .fh-ui-css-dropdown,
+  .fh-ui-disclosure {
+    position: relative;
+    display: inline-block;
+  }
+
+  .fh-ui-dropdown-toggle,
+  .fh-ui-css-dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fh-xs);
+    padding: var(--fh-xs) var(--fh-md);
+    border-radius: var(--fh-radius);
+    background: var(--fh-primary);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    box-shadow: var(--fh-shadow-sm);
+    transition: transform var(--fh-transition-fast), box-shadow var(--fh-transition-fast), filter var(--fh-transition-fast);
+  }
+  .fh-ui-dropdown-toggle:hover,
+  .fh-ui-css-dropdown-toggle:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px var(--fh-glow);
+  }
+  .fh-ui-css-dropdown-checkbox:focus-visible + .fh-ui-css-dropdown-toggle {
+    outline: 2px solid var(--fh-primary);
+    outline-offset: 2px;
+  }
+
+  .fh-ui-disclosure > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  .fh-ui-disclosure > summary::-webkit-details-marker { display: none; }
+  .fh-ui-disclosure-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: min(360px, 90vw);
+    z-index: 120;
+    margin-bottom: 0;
+  }
+  .fh-ui-disclosure-right .fh-ui-disclosure-panel {
+    left: auto;
+    right: 0;
+  }
+
+  .fh-ui-dropdown-menu,
+  .fh-ui-css-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 200px;
+    background: var(--fh-surface);
+    border: 1px solid var(--fh-glass-border);
+    border-radius: var(--fh-radius);
+    box-shadow: var(--fh-shadow-overlay);
+    padding: var(--fh-xxs) 0;
+    z-index: 120;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: opacity var(--fh-transition-fast), transform var(--fh-transition-fast), visibility var(--fh-transition-fast);
+  }
+
+  .fh-ui-dropdown-right .fh-ui-dropdown-menu { left: auto; right: 0; }
+  .fh-ui-dropdown-up .fh-ui-dropdown-menu    { top: auto; bottom: calc(100% + 6px); }
+
+  .fh-ui-dropdown.open .fh-ui-dropdown-menu,
+  .fh-ui-css-dropdown-checkbox:checked ~ .fh-ui-css-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .fh-ui-dropdown-item,
+  .fh-ui-css-dropdown-item {
+    display: block;
+    padding: var(--fh-xs) var(--fh-md);
+    color: var(--fh-text-secondary);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color var(--fh-transition-fast), color var(--fh-transition-fast);
+  }
+  .fh-ui-dropdown-item:hover,
+  .fh-ui-css-dropdown-item:hover {
+    background: rgba(var(--fh-primary-rgb), 0.1);
+    color: var(--fh-primary);
+  }
+
+  .fh-ui-dropdown-divider,
+  .fh-ui-css-dropdown-divider {
+    height: 1px;
+    background: var(--fh-glass-border);
+    margin: var(--fh-xxs) 0;
+  }
+
+  /* =========================
+     Dialogs & Popups (grounded modal surface, no hover-jump)
+     ========================= */
+  .fh-ui-dialog,
+  .fh-ui-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(4px);
+    z-index: 2100;
+    align-items: center;
+    justify-content: center;
+    padding: var(--fh-md);
+  }
+
+  .fh-ui-dialog-checkbox:checked + .fh-ui-dialog,
+  .fh-ui-popup-checkbox:checked + .fh-ui-popup,
+  .fh-ui-dialog:target,
+  .fh-ui-popup:target {
+    display: flex;
+  }
+
+  .fh-ui-close-overlay {
+    position: fixed;
+    inset: 0;
+    background: transparent;
+    z-index: -1;
+    cursor: pointer;
+  }
+
+  .fh-ui-dialog-content,
+  .fh-ui-popup-content {
+    background: var(--fh-surface);
+    border: 1px solid var(--fh-glass-border);
+    border-left: 4px solid var(--fh-primary);
+    border-radius: var(--fh-radius);
+    box-shadow: var(--fh-shadow-overlay);
+    padding: var(--fh-lg);
+    min-width: min(320px, 92vw);
+    max-width: min(640px, 92vw);
+    position: relative;
+  }
+
+  .fh-ui-dialog-content h3,
+  .fh-ui-popup-content h3 {
+    margin: 0 0 var(--fh-sm);
+    color: var(--fh-primary);
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  .fh-ui-dialog-content .popup-button-container,
+  .fh-ui-popup-content .popup-button-container {
+    margin-top: var(--fh-md);
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--fh-xs);
+  }
+
+  /* Native <dialog class="fh-ui-dialog"> support (Esc-to-close + top-layer) */
+  dialog.fh-ui-dialog {
+    display: none;
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: var(--fh-lg);
+    min-width: min(320px, 92vw);
+    max-width: min(640px, 92vw);
+    max-height: 85vh;
+    overflow: auto;
+    background: var(--fh-surface);
+    color: var(--fh-text);
+    border: 1px solid var(--fh-glass-border);
+    border-left: 4px solid var(--fh-primary);
+    border-radius: var(--fh-radius);
+    box-shadow: var(--fh-shadow-overlay);
+  }
+  dialog.fh-ui-dialog[open] { display: block; }
+  dialog.fh-ui-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(4px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fh-ui-dialog-checkbox:checked + .fh-ui-dialog .fh-ui-dialog-content,
+    .fh-ui-popup-checkbox:checked + .fh-ui-popup .fh-ui-popup-content {
+      animation: fh-dialog-in 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+  }
+}

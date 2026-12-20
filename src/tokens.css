@@ -1,0 +1,139 @@
+@layer tokens {
+  :root {
+    /* Palette & semantic colors */
+    --fh-primary: #219EFF;
+    --fh-primary-rgb: 33, 158, 255;
+    --fh-secondary: #6A0DAD;
+    --fh-secondary-rgb: 106, 13, 173;
+    --fh-tertiary: var(--fh-secondary);
+    --fh-accent: #FF8A00;
+    --fh-accent-rgb: 255, 138, 0;
+    --fh-success: #2EAD5C;
+    --fh-success-rgb: 46, 173, 92;
+    --fh-warning: #D97706;
+    --fh-warning-rgb: 217, 119, 6;
+    --fh-error: #E5484D;
+    --fh-error-rgb: 229, 72, 77;
+    --fh-info: var(--fh-primary);
+
+    /* Dark theme defaults */
+    --fh-background: #14141E;
+    --fh-surface: #1C1D2B;
+    --fh-text: #F8FAFC;
+    --fh-text-primary: var(--fh-text);
+    --fh-text-secondary: rgba(248, 250, 252, 0.82);
+    --fh-text-tertiary: rgba(248, 250, 252, 0.62);
+    --fh-placeholder: rgba(248, 250, 252, 0.45);
+
+    /* Surfaces, glass & calibrated elevation shadows */
+    --fh-glass-bg: rgba(24, 26, 39, 0.78);
+    --fh-glass-border: rgba(255, 255, 255, 0.14);
+    --fh-glass-hover: rgba(255, 255, 255, 0.06);
+    --fh-glass-highlight: rgba(255, 255, 255, 0.04);
+    --fh-glass-shadow: rgba(0, 0, 0, 0.28);
+    --fh-glass-blur: 14px;
+    --fh-bg-blur: 10px;
+
+    --fh-glow: color-mix(in oklab, var(--fh-primary) 35%, transparent);
+    --fh-primary-soft: color-mix(in oklab, var(--fh-primary) 12%, transparent);
+    --fh-primary-border: color-mix(in oklab, var(--fh-primary) 38%, transparent);
+    --fh-success-soft: color-mix(in oklab, var(--fh-success) 10%, transparent);
+    --fh-warning-soft: color-mix(in oklab, var(--fh-warning) 11%, transparent);
+    --fh-error-soft: color-mix(in oklab, var(--fh-error) 10%, transparent);
+    --fh-shadow: rgba(0, 0, 0, 0.32);
+    --fh-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+    --fh-shadow-card: 0 2px 12px rgba(0, 0, 0, 0.28), 0 1px 3px rgba(0, 0, 0, 0.18);
+    --fh-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.34);
+    --fh-shadow-overlay: 0 16px 40px rgba(0, 0, 0, 0.48);
+
+    /* Golden ratio modular scale (φ = 1.618) */
+    --fh-golden: 1.618;
+    --fh-radius: 12px;
+    --fh-radius-sm: 8px;
+    --fh-transition-fast: 150ms cubic-bezier(0.23, 1, 0.32, 1);
+    --fh-transition: 220ms cubic-bezier(0.23, 1, 0.32, 1);
+    --fh-navbar-height: 72px;
+    --fh-sidebar-width: 260px;
+
+    --fh-base: clamp(0.95rem, 0.9rem + 0.25vw, 1.08rem);
+    --fh-xxs: calc(var(--fh-base) / var(--fh-golden) / var(--fh-golden) / var(--fh-golden));
+    --fh-xs: calc(var(--fh-base) / var(--fh-golden) / var(--fh-golden));
+    --fh-sm: calc(var(--fh-base) / var(--fh-golden));
+    --fh-md: var(--fh-base);
+    --fh-lg: calc(var(--fh-base) * var(--fh-golden));
+    --fh-xl: calc(var(--fh-base) * var(--fh-golden) * var(--fh-golden));
+    --fh-xxl: calc(var(--fh-base) * var(--fh-golden) * var(--fh-golden) * var(--fh-golden));
+
+    /* Typography */
+    --fh-font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    --fh-font-headings: var(--fh-font-body);
+    --fh-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+    color-scheme: dark;
+  }
+
+  /* Corporate light theme — WCAG AA text contrast & soft, realistic shadows */
+  .fh-ui[data-theme="light"] {
+    --fh-background: #F1F4F8;
+    --fh-surface: #FFFFFF;
+    --fh-text: #18202C;
+    --fh-text-primary: var(--fh-text);
+    --fh-text-secondary: #3B4758;
+    --fh-text-tertiary: #566376;
+    --fh-placeholder: #728096;
+
+    --fh-glass-bg: rgba(255, 255, 255, 0.92);
+    --fh-glass-border: rgba(15, 23, 42, 0.11);
+    --fh-glass-hover: rgba(15, 23, 42, 0.04);
+    --fh-glass-highlight: rgba(255, 255, 255, 0.7);
+    --fh-glass-shadow: rgba(15, 23, 42, 0.06);
+
+    --fh-glow: color-mix(in oklab, var(--fh-primary) 24%, transparent);
+    --fh-shadow: rgba(15, 23, 42, 0.09);
+    --fh-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+    --fh-shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --fh-shadow-hover: 0 6px 16px rgba(15, 23, 42, 0.1), 0 2px 4px rgba(15, 23, 42, 0.05);
+    --fh-shadow-overlay: 0 16px 36px rgba(15, 23, 42, 0.18);
+
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: light) {
+    .fh-ui:not([data-theme]) {
+      --fh-background: #F1F4F8;
+      --fh-surface: #FFFFFF;
+      --fh-text: #18202C;
+      --fh-text-primary: var(--fh-text);
+      --fh-text-secondary: #3B4758;
+      --fh-text-tertiary: #566376;
+      --fh-placeholder: #728096;
+      --fh-glass-bg: rgba(255, 255, 255, 0.92);
+      --fh-glass-border: rgba(15, 23, 42, 0.11);
+      --fh-glass-hover: rgba(15, 23, 42, 0.04);
+      --fh-glass-highlight: rgba(255, 255, 255, 0.7);
+      --fh-glass-shadow: rgba(15, 23, 42, 0.06);
+      --fh-glow: color-mix(in oklab, var(--fh-primary) 24%, transparent);
+      --fh-shadow: rgba(15, 23, 42, 0.09);
+      --fh-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --fh-shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --fh-shadow-hover: 0 6px 16px rgba(15, 23, 42, 0.1), 0 2px 4px rgba(15, 23, 42, 0.05);
+      --fh-shadow-overlay: 0 16px 36px rgba(15, 23, 42, 0.18);
+      color-scheme: light;
+    }
+  }
+
+  /* Adaptive scrollbars (progressive enhancement) */
+  @supports (scrollbar-color: auto) {
+    .fh-ui {
+      scrollbar-color: var(--fh-text-tertiary) transparent;
+      scrollbar-width: thin;
+    }
+  }
+
+  /* High-contrast / Windows Forced Colors safeguard */
+  @media (forced-colors: active) {
+    :where(.fh-ui-card, .fh-ui-alert, .fh-ui-button, .fh-ui-badge, .fh-ui-stat, .fh-ui-callout, .fh-ui-dialog-content) {
+      border: 1px solid CanvasText;
+    }
+  }
+}
