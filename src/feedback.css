@@ -6,8 +6,8 @@
     margin: var(--fh-md) 0;
     border-radius: var(--fh-radius);
     border: 1px solid var(--fh-glass-border);
-    border-left: 4px solid var(--fh-primary);
-    background: rgba(var(--fh-primary-rgb), 0.08);
+    border-inline-start: 4px solid var(--fh-primary);
+    background: color-mix(in oklab, var(--fh-primary) 8%, transparent);
     box-shadow: var(--fh-shadow-sm);
     position: relative;
     display: flex;
@@ -43,7 +43,7 @@
   :is(.fh-ui-alert-info, .fh-ui-alert.info) {
     background: color-mix(in oklab, var(--fh-primary) 9%, transparent);
     border-color: color-mix(in oklab, var(--fh-primary) 24%, transparent);
-    border-left-color: var(--fh-primary);
+    border-inline-start-color: var(--fh-primary);
   }
   :is(.fh-ui-alert-info, .fh-ui-alert.info):hover {
     background: color-mix(in oklab, var(--fh-primary) 13%, transparent);
@@ -55,7 +55,7 @@
   :is(.fh-ui-alert-success, .fh-ui-alert.success) {
     background: color-mix(in oklab, var(--fh-success) 9%, transparent);
     border-color: color-mix(in oklab, var(--fh-success) 26%, transparent);
-    border-left-color: var(--fh-success);
+    border-inline-start-color: var(--fh-success);
   }
   :is(.fh-ui-alert-success, .fh-ui-alert.success):hover {
     background: color-mix(in oklab, var(--fh-success) 14%, transparent);
@@ -67,7 +67,7 @@
   :is(.fh-ui-alert-warning, .fh-ui-alert.warning) {
     background: color-mix(in oklab, var(--fh-warning) 10%, transparent);
     border-color: color-mix(in oklab, var(--fh-warning) 28%, transparent);
-    border-left-color: var(--fh-warning);
+    border-inline-start-color: var(--fh-warning);
   }
   :is(.fh-ui-alert-warning, .fh-ui-alert.warning):hover {
     background: color-mix(in oklab, var(--fh-warning) 15%, transparent);
@@ -79,7 +79,7 @@
   :is(.fh-ui-alert-error, .fh-ui-alert.error) {
     background: color-mix(in oklab, var(--fh-error) 9%, transparent);
     border-color: color-mix(in oklab, var(--fh-error) 26%, transparent);
-    border-left-color: var(--fh-error);
+    border-inline-start-color: var(--fh-error);
   }
   :is(.fh-ui-alert-error, .fh-ui-alert.error):hover {
     background: color-mix(in oklab, var(--fh-error) 14%, transparent);
@@ -100,16 +100,16 @@
     font-weight: 700;
     font-size: 0.85rem;
   }
-  .fh-ui-alert.info::before    { content: "i"; color: var(--fh-primary); background: rgba(var(--fh-primary-rgb), 0.14); }
-  .fh-ui-alert.success::before { content: "✓"; color: var(--fh-success); background: rgba(var(--fh-success-rgb), 0.14); }
-  .fh-ui-alert.warning::before { content: "!"; color: var(--fh-warning); background: rgba(var(--fh-warning-rgb), 0.14); }
-  .fh-ui-alert.error::before   { content: "×"; color: var(--fh-error);   background: rgba(var(--fh-error-rgb), 0.14); }
+  .fh-ui-alert.info::before    { content: "i"; color: var(--fh-primary); background: color-mix(in oklab, var(--fh-primary) 14%, transparent); }
+  .fh-ui-alert.success::before { content: "✓"; color: var(--fh-success); background: color-mix(in oklab, var(--fh-success) 14%, transparent); }
+  .fh-ui-alert.warning::before { content: "!"; color: var(--fh-warning); background: color-mix(in oklab, var(--fh-warning) 14%, transparent); }
+  .fh-ui-alert.error::before   { content: "×"; color: var(--fh-error);   background: color-mix(in oklab, var(--fh-error) 14%, transparent); }
 
   /* Inline feedback */
   .fh-ui-feedback {
     background: var(--fh-surface);
     border: 1px solid var(--fh-glass-border);
-    border-left: 3px solid var(--fh-primary);
+    border-inline-start: 3px solid var(--fh-primary);
     border-radius: var(--fh-radius);
     padding: var(--fh-md);
     margin-top: var(--fh-sm);
@@ -162,7 +162,7 @@
     display: flex;
   }
 
-  /* Toast */
+  /* Toast & Corner Toast Stack (supports both stacked DOM items & popover="manual") */
   .fh-ui-toast {
     position: fixed;
     bottom: var(--fh-xl);
@@ -171,7 +171,7 @@
     background: var(--fh-surface);
     color: var(--fh-text);
     border: 1px solid var(--fh-glass-border);
-    border-left: 4px solid var(--fh-primary);
+    border-inline-start: 4px solid var(--fh-primary);
     border-radius: var(--fh-radius);
     box-shadow: var(--fh-shadow-overlay);
     padding: var(--fh-sm) var(--fh-lg);
@@ -186,6 +186,107 @@
     transform: translateX(-50%) translateY(0);
     pointer-events: auto;
   }
+
+  .fh-ui-toast-stack {
+    position: fixed;
+    inset-block-end: var(--fh-md);
+    inset-inline-end: var(--fh-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--fh-xs);
+    max-width: min(360px, calc(100vw - 2 * var(--fh-md)));
+    z-index: 2150;
+    pointer-events: none;
+  }
+  .fh-ui-toast-item {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--fh-sm);
+    padding: var(--fh-sm) var(--fh-md);
+    background: var(--fh-surface);
+    color: var(--fh-text);
+    border: 1px solid var(--fh-glass-border);
+    border-inline-start: 4px solid var(--fh-primary);
+    border-radius: var(--fh-radius-sm);
+    box-shadow: var(--fh-shadow-overlay);
+    font-size: 0.88rem;
+  }
+  .fh-ui-toast-item.success { border-inline-start-color: var(--fh-success); }
+  .fh-ui-toast-item.warning { border-inline-start-color: var(--fh-warning); }
+  .fh-ui-toast-item.error   { border-inline-start-color: var(--fh-error); }
+  .fh-ui-toast-item[popover="manual"] {
+    position: fixed;
+    inset: auto var(--fh-md) var(--fh-md) auto;
+    margin: 0;
+    max-width: min(360px, calc(100vw - 2 * var(--fh-md)));
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 220ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  .fh-ui-toast-item[popover="manual"]:is(:popover-open, .\:popover-open) {
+    opacity: 1;
+  }
+  @starting-style {
+    .fh-ui-toast-item[popover="manual"]:is(:popover-open, .\:popover-open) {
+      opacity: 0;
+    }
+  }
+
+  /* Dismissible Top Announcement Banner (zero-JS via checkbox) */
+  .fh-ui-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--fh-sm);
+    padding: var(--fh-xs) var(--fh-lg);
+    font-size: 0.88rem;
+    background: color-mix(in oklab, var(--fh-primary) 13%, var(--fh-surface));
+    color: var(--fh-text);
+    border-bottom: 1px solid color-mix(in oklab, var(--fh-primary) 30%, transparent);
+  }
+  .fh-ui-banner.success { background: color-mix(in oklab, var(--fh-success) 13%, var(--fh-surface)); border-bottom-color: color-mix(in oklab, var(--fh-success) 30%, transparent); }
+  .fh-ui-banner.warning { background: color-mix(in oklab, var(--fh-warning) 14%, var(--fh-surface)); border-bottom-color: color-mix(in oklab, var(--fh-warning) 32%, transparent); }
+  .fh-ui-banner.error   { background: color-mix(in oklab, var(--fh-error) 13%, var(--fh-surface));   border-bottom-color: color-mix(in oklab, var(--fh-error) 30%, transparent); }
+  .fh-ui-banner-close {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .fh-ui-banner-close:hover { background: var(--fh-glass-hover); }
+  .fh-ui-banner-checkbox:checked + .fh-ui-banner { display: none; }
+
+  /* Styled Native <meter> Score Gauge */
+  .fh-ui-meter {
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--fh-glass-hover);
+    border: 1px solid var(--fh-glass-border);
+    overflow: hidden;
+    vertical-align: middle;
+  }
+  .fh-ui-meter-lg { height: 14px; }
+  .fh-ui-meter::-webkit-meter-bar {
+    background: var(--fh-glass-hover);
+    border: 0;
+    border-radius: 999px;
+  }
+  .fh-ui-meter::-webkit-meter-optimum-value { background: var(--fh-success); border-radius: 999px; }
+  .fh-ui-meter::-webkit-meter-suboptimum-value { background: var(--fh-warning); border-radius: 999px; }
+  .fh-ui-meter::-webkit-meter-even-less-good-value { background: var(--fh-error); border-radius: 999px; }
+  .fh-ui-meter::-moz-meter-bar { border-radius: 999px; }
+  .fh-ui-meter:-moz-meter-optimum::-moz-meter-bar { background: var(--fh-success); }
+  .fh-ui-meter:-moz-meter-sub-optimum::-moz-meter-bar { background: var(--fh-warning); }
+  .fh-ui-meter:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--fh-error); }
 
   /* Progress Bars */
   .fh-ui-progress {

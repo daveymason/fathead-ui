@@ -39,7 +39,7 @@
   }
 
   :where(.fh-ui-input, .fh-ui-form-input, .fh-ui-textarea, .fh-ui-select):hover:not(:disabled) {
-    border-color: rgba(var(--fh-primary-rgb), 0.45);
+    border-color: color-mix(in oklab, var(--fh-primary) 45%, transparent);
   }
 
   :where(.fh-ui-input, .fh-ui-form-input, .fh-ui-textarea, .fh-ui-select):focus {
@@ -89,6 +89,14 @@
   }
 
   .fh-ui-textarea { min-height: 110px; resize: vertical; }
+  .fh-ui-textarea-code {
+    font-family: var(--fh-font-mono);
+    font-size: 0.87rem;
+    line-height: 1.55;
+    tab-size: 2;
+    white-space: pre;
+    overflow-x: auto;
+  }
 
   /* Compact dashboard density modifiers */
   :is(.fh-ui-input-sm, .fh-ui-select-sm) {
@@ -112,7 +120,7 @@
     color: var(--fh-text-secondary);
     background: var(--fh-glass-hover);
     border: 1px solid var(--fh-glass-border);
-    border-right: 0;
+    border-inline-end: 0;
     border-radius: var(--fh-radius) 0 0 var(--fh-radius);
     white-space: nowrap;
   }
@@ -129,10 +137,10 @@
     color: var(--fh-text-tertiary);
     pointer-events: none;
   }
-  .fh-ui-input-icon-left  { left: var(--fh-sm); }
-  .fh-ui-input-icon-right { right: var(--fh-sm); }
-  .fh-ui-input-with-icon-left  { padding-left: calc(var(--fh-lg) + var(--fh-sm)); }
-  .fh-ui-input-with-icon-right { padding-right: calc(var(--fh-lg) + var(--fh-sm)); }
+  .fh-ui-input-icon-left  { inset-inline-start: var(--fh-sm); }
+  .fh-ui-input-icon-right { inset-inline-end: var(--fh-sm); }
+  .fh-ui-input-with-icon-left  { padding-inline-start: calc(var(--fh-lg) + var(--fh-sm)); }
+  .fh-ui-input-with-icon-right { padding-inline-end: calc(var(--fh-lg) + var(--fh-sm)); }
 
   /* Checkboxes, radios & toggle switches */
   .fh-ui-checkbox-group,
@@ -252,10 +260,16 @@
     cursor: pointer;
     transition: border-color var(--fh-transition-fast), background-color var(--fh-transition-fast), transform var(--fh-transition-fast), box-shadow var(--fh-transition-fast);
   }
+  .fh-ui-dropzone-sm {
+    padding: var(--fh-sm) var(--fh-md);
+    font-size: 0.86rem;
+    flex-direction: row;
+    gap: var(--fh-xs);
+  }
   .fh-ui-dropzone:hover,
   .fh-ui-dropzone.is-dragover {
     border-color: var(--fh-primary);
-    background: rgba(var(--fh-primary-rgb), 0.06);
+    background: color-mix(in oklab, var(--fh-primary) 6%, transparent);
     transform: translateY(-1px);
     box-shadow: var(--fh-shadow-hover);
   }

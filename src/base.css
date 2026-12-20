@@ -56,6 +56,7 @@
   :where(
     .fh-ui-loader-checkbox,
     .fh-ui-toast-checkbox,
+    .fh-ui-banner-checkbox,
     .fh-ui-dialog-checkbox,
     .fh-ui-popup-checkbox,
     .theme-toggle-checkbox,
@@ -211,11 +212,15 @@
     .fh-ui-dl { grid-template-columns: 1fr; }
     .fh-ui-dl dt { border-bottom: 0; padding-bottom: 2px; }
   }
+  @container (max-width: 440px) {
+    .fh-ui-dl { grid-template-columns: 1fr; }
+    .fh-ui-dl dt { border-bottom: 0; padding-bottom: 2px; }
+  }
 
   /* Prose wrapper for rendered markdown / rich content */
   .fh-ui-prose :where(p) { margin-bottom: 0.65em; }
   .fh-ui-prose :where(p:last-child) { margin-bottom: 0; }
-  .fh-ui-prose :where(ul, ol) { margin: 0.4em 0 0.75em; padding-left: 1.4em; }
+  .fh-ui-prose :where(ul, ol) { margin: 0.4em 0 0.75em; padding-inline-start: 1.4em; }
   .fh-ui-prose :where(li) { margin-bottom: 0.25em; }
   .fh-ui-prose :where(pre) {
     font-family: var(--fh-font-mono);

@@ -8,10 +8,14 @@
     backdrop-filter: blur(var(--fh-glass-blur));
     border-bottom: 1px solid var(--fh-glass-border);
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    padding: 0 var(--fh-lg);
-    gap: var(--fh-md);
+    padding: var(--fh-xs) var(--fh-lg);
+    gap: var(--fh-sm) var(--fh-md);
+  }
+  @media (max-width: 640px) {
+    .fh-ui-navbar { padding-inline: var(--fh-md); }
   }
 
   .fh-ui-navigation {
@@ -43,7 +47,7 @@
   }
   .fh-ui-navigation-item.active {
     color: var(--fh-primary);
-    background: rgba(var(--fh-primary-rgb), 0.12);
+    background: color-mix(in oklab, var(--fh-primary) 12%, transparent);
     font-weight: 600;
   }
   .fh-ui-navigation-icon { width: 20px; display: inline-flex; align-items: center; justify-content: center; }
@@ -102,7 +106,7 @@
   .fh-ui-pagination :where(a, button, .fh-ui-pagination-item):hover:not(.disabled) {
     border-color: var(--fh-primary);
     color: var(--fh-primary);
-    background: rgba(var(--fh-primary-rgb), 0.08);
+    background: color-mix(in oklab, var(--fh-primary) 8%, transparent);
   }
   .fh-ui-pagination .disabled { opacity: 0.45; pointer-events: none; }
   .fh-ui-pagination .active {

@@ -8,6 +8,19 @@
     margin: var(--fh-lg) auto;
     max-width: 960px;
     position: relative;
+    container-type: inline-size;
+  }
+
+  .fh-ui-container-wide {
+    max-width: 1400px;
+  }
+
+  /* Responsive split workspace (editor / preview, sidebar / detail) */
+  .fh-ui-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--fh-lg);
+    align-items: start;
   }
 
   .fh-ui-header {
@@ -94,7 +107,7 @@
   .fh-ui-wave-divider {
     height: 24px;
     margin: var(--fh-lg) 0;
-    background: radial-gradient(circle at 50% 100%, rgba(var(--fh-primary-rgb), 0.16), transparent 70%);
+    background: radial-gradient(circle at 50% 100%, color-mix(in oklab, var(--fh-primary) 16%, transparent), transparent 70%);
     border-bottom: 1px solid var(--fh-glass-border);
   }
 
@@ -115,8 +128,17 @@
     margin-top: var(--fh-xl);
   }
 
+  @media (max-width: 900px) {
+    .fh-ui-split { grid-template-columns: 1fr; }
+  }
+
   @media (max-width: 768px) {
     .fh-ui-container { padding: var(--fh-md); }
     .fh-ui-two-columns { flex-direction: column; }
+  }
+
+  @container (max-width: 640px) {
+    .fh-ui-two-columns { flex-direction: column; }
+    .fh-ui-split { grid-template-columns: 1fr; }
   }
 }

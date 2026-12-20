@@ -5,12 +5,22 @@
     --fh-bg-blur: 0px;
   }
 
-  /* Compact utility helpers (documented in documentation.html) */
+  /* Compact utility helpers */
   .fh-ui-text-center  { text-align: center; }
   .fh-ui-text-primary { color: var(--fh-primary); }
   .fh-ui-text-accent  { color: var(--fh-accent); }
+  .fh-ui-text-success { color: var(--fh-success); }
+  .fh-ui-text-warning { color: var(--fh-warning); }
+  .fh-ui-text-error   { color: var(--fh-error); }
+  .fh-ui-text-muted   { color: var(--fh-text-tertiary); }
+  .fh-ui-mono         { font-family: var(--fh-font-mono); }
   .fh-ui-flex         { display: flex; }
+  .fh-ui-flex-wrap    { flex-wrap: wrap; }
+  .fh-ui-items-center { align-items: center; }
+  .fh-ui-justify-between { justify-content: space-between; }
+  .fh-ui-gap-xs       { gap: var(--fh-xs); }
   .fh-ui-gap-sm       { gap: var(--fh-sm); }
+  .fh-ui-gap-md       { gap: var(--fh-md); }
   .fh-ui-m-1 { margin: var(--fh-xs); }
   .fh-ui-m-2 { margin: var(--fh-sm); }
   .fh-ui-m-3 { margin: var(--fh-md); }

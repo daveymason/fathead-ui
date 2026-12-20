@@ -1,6 +1,6 @@
 {
   "name": "fathead-ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Minimalist CSS-first design kit with golden-ratio spacing, refined glassmorphism, light/dark themes, and zero JS requirements.",
   "license": "MIT",
   "homepage": "https://daveymason.github.io/fathead-ui/",
@@ -32,11 +32,14 @@
     "./navigation.css": "./src/navigation.css",
     "./tables.css": "./src/tables.css",
     "./interactive.css": "./src/interactive.css",
-    "./utilities.css": "./src/utilities.css"
+    "./utilities.css": "./src/utilities.css",
+    "./marketing.css": "./dist/marketing.min.css",
+    "./marketing": "./dist/marketing.css"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node scripts/build.mjs --check"
+    "check": "node scripts/build.mjs --check",
+    "test": "node scripts/test.mjs"
   },
   "keywords": [
     "css",

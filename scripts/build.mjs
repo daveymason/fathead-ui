@@ -65,15 +65,22 @@ const header = `/*!\n * FatheadUI v${pkg.version}\n * Minimalist CSS-First Desig
 const expanded = header + bundleEntry(path.join(srcDir, "index.css")).trim() + "\n";
 const minified = minifyCss(expanded);
 
+const marketingRaw = `/*! FatheadUI Marketing Add-On v${pkg.version} | MIT License */\n` +
+  fs.readFileSync(path.join(srcDir, "marketing.css"), "utf8").trim() + "\n";
+const marketingMin = minifyCss(marketingRaw);
+
 const expandedPath = path.join(distDir, "fathead-ui.css");
 const minifiedPath = path.join(distDir, "fathead-ui.min.css");
+const marketingPath = path.join(distDir, "marketing.css");
+const marketingMinPath = path.join(distDir, "marketing.min.css");
 const rootCompatPath = path.join(root, "fathead-ui.css");
 const sriPath = path.join(distDir, "sri.json");
 
 if (process.argv.includes("--check")) {
   const current = fs.existsSync(minifiedPath) ? fs.readFileSync(minifiedPath, "utf8") : "";
-  if (current !== minified) {
-    console.error("dist/fathead-ui.min.css is out of date. Run `npm run build`.");
+  const currentMkt = fs.existsSync(marketingMinPath) ? fs.readFileSync(marketingMinPath, "utf8") : "";
+  if (current !== minified || currentMkt !== marketingMin) {
+    console.error("dist CSS artifacts are out of date. Run `npm run build`.");
     process.exit(1);
   }
   console.log("FatheadUI dist artifacts are up to date.");
@@ -82,10 +89,13 @@ if (process.argv.includes("--check")) {
 
 fs.writeFileSync(expandedPath, expanded);
 fs.writeFileSync(minifiedPath, minified);
+fs.writeFileSync(marketingPath, marketingRaw);
+fs.writeFileSync(marketingMinPath, marketingMin);
 fs.writeFileSync(rootCompatPath, expanded);
 
 const expandedStats = statsFor(Buffer.from(expanded, "utf8"));
 const minifiedStats = statsFor(Buffer.from(minified, "utf8"));
+const marketingStats = statsFor(Buffer.from(marketingMin, "utf8"));
 
 const manifest = {
   name: pkg.name,
@@ -93,7 +103,8 @@ const manifest = {
   generatedAt: new Date().toISOString(),
   files: {
     "dist/fathead-ui.css": expandedStats,
-    "dist/fathead-ui.min.css": minifiedStats
+    "dist/fathead-ui.min.css": minifiedStats,
+    "dist/marketing.min.css": marketingStats
   }
 };
 fs.writeFileSync(sriPath, JSON.stringify(manifest, null, 2) + "\n");
@@ -102,4 +113,5 @@ const kb = (n) => `${(n / 1024).toFixed(2)} KB`;
 console.log(`Built FatheadUI v${pkg.version}`);
 console.log(`  dist/fathead-ui.css     : ${kb(expandedStats.bytes)} (${kb(expandedStats.gzipBytes)} gzip)`);
 console.log(`  dist/fathead-ui.min.css : ${kb(minifiedStats.bytes)} (${kb(minifiedStats.gzipBytes)} gzip)`);
-console.log(`  SRI (min)               : ${minifiedStats.sri}`);
+console.log(`  dist/marketing.min.css  : ${kb(marketingStats.bytes)} (${kb(marketingStats.gzipBytes)} gzip)`);
+console.log(`  SRI (core min)          : ${minifiedStats.sri}`);

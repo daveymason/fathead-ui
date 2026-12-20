@@ -147,12 +147,12 @@
     border-bottom: 2px solid currentColor;
     transform: rotate(45deg);
     transition: transform var(--fh-transition-fast);
-    margin-left: var(--fh-sm);
+    margin-inline-start: var(--fh-sm);
     flex-shrink: 0;
   }
 
   .fh-ui-css-accordion-checkbox:checked + .fh-ui-css-accordion-header {
-    background: rgba(var(--fh-primary-rgb), 0.08);
+    background: color-mix(in oklab, var(--fh-primary) 8%, transparent);
     color: var(--fh-primary);
     font-weight: 600;
   }
@@ -270,7 +270,7 @@
     left: auto;
     right: 0;
     border-right: 0;
-    border-left: 1px solid var(--fh-glass-border);
+    border-inline-start: 1px solid var(--fh-glass-border);
     transform: translateX(100%);
   }
   .fh-ui-drawer-checkbox:checked + .fh-ui-drawer {
@@ -283,19 +283,42 @@
     transform: translateX(0);
   }
 
-  /* Native [popover] drawer variant (Esc-to-close + light-dismiss built in) */
+  /* Native [popover] drawer variant (Esc-to-close + @starting-style top-layer transition) */
   .fh-ui-drawer-panel[popover] {
     margin: 0;
     height: 100dvh;
     border: 0;
-    border-right: 1px solid var(--fh-glass-border);
+    border-inline-end: 1px solid var(--fh-glass-border);
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 240ms;
+    transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+    transition-behavior: allow-discrete;
   }
   .fh-ui-drawer-panel[popover]:is(:popover-open, .\:popover-open) {
+    opacity: 1;
     transform: translateX(0);
   }
+  @starting-style {
+    .fh-ui-drawer-panel[popover]:is(:popover-open, .\:popover-open) {
+      opacity: 0;
+      transform: translateX(-100%);
+    }
+  }
   .fh-ui-drawer-panel[popover]::backdrop {
-    background: rgba(15, 23, 42, 0.52);
+    background: rgba(15, 23, 42, 0);
     backdrop-filter: blur(4px);
+    transition-property: background-color, display, overlay;
+    transition-duration: 220ms;
+    transition-behavior: allow-discrete;
+  }
+  .fh-ui-drawer-panel[popover]:is(:popover-open, .\:popover-open)::backdrop {
+    background: rgba(15, 23, 42, 0.52);
+  }
+  @starting-style {
+    .fh-ui-drawer-panel[popover]:is(:popover-open, .\:popover-open)::backdrop {
+      background: rgba(15, 23, 42, 0);
+    }
   }
 
   /* =========================
@@ -391,8 +414,43 @@
   }
   .fh-ui-dropdown-item:hover,
   .fh-ui-css-dropdown-item:hover {
-    background: rgba(var(--fh-primary-rgb), 0.1);
+    background: color-mix(in oklab, var(--fh-primary) 10%, transparent);
     color: var(--fh-primary);
+  }
+
+  /* Native Popover Action Panel + CSS Anchor Positioning (progressive enhancement).
+     Gated inside @supports so unsupported browsers keep centered UA placement. */
+  .fh-ui-dropdown-menu[popover] {
+    position: fixed;
+    min-width: 200px;
+    background: var(--fh-surface);
+    color: var(--fh-text);
+    border: 1px solid var(--fh-glass-border);
+    border-radius: var(--fh-radius);
+    box-shadow: var(--fh-shadow-overlay);
+    padding: var(--fh-xxs) 0;
+    opacity: 0;
+    visibility: visible;
+    transform: none;
+    transition-property: opacity, display, overlay;
+    transition-duration: 160ms;
+    transition-behavior: allow-discrete;
+  }
+  .fh-ui-dropdown-menu[popover]:is(:popover-open, .\:popover-open) {
+    opacity: 1;
+  }
+  @starting-style {
+    .fh-ui-dropdown-menu[popover]:is(:popover-open, .\:popover-open) {
+      opacity: 0;
+    }
+  }
+  @supports (position-area: block-end) {
+    .fh-ui-dropdown-menu[popover] {
+      inset: auto;
+      margin: 4px 0 0;
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    }
   }
 
   .fh-ui-dropdown-divider,
@@ -437,7 +495,7 @@
   .fh-ui-popup-content {
     background: var(--fh-surface);
     border: 1px solid var(--fh-glass-border);
-    border-left: 4px solid var(--fh-primary);
+    border-inline-start: 4px solid var(--fh-primary);
     border-radius: var(--fh-radius);
     box-shadow: var(--fh-shadow-overlay);
     padding: var(--fh-lg);
@@ -462,7 +520,7 @@
     gap: var(--fh-xs);
   }
 
-  /* Native <dialog class="fh-ui-dialog"> support (Esc-to-close + top-layer) */
+  /* Native <dialog class="fh-ui-dialog"> with @starting-style top-layer transitions */
   dialog.fh-ui-dialog {
     display: none;
     position: fixed;
@@ -476,14 +534,52 @@
     background: var(--fh-surface);
     color: var(--fh-text);
     border: 1px solid var(--fh-glass-border);
-    border-left: 4px solid var(--fh-primary);
+    border-inline-start: 4px solid var(--fh-primary);
     border-radius: var(--fh-radius);
     box-shadow: var(--fh-shadow-overlay);
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 220ms;
+    transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+    transition-behavior: allow-discrete;
   }
-  dialog.fh-ui-dialog[open] { display: block; }
+  dialog.fh-ui-dialog[open] {
+    display: block;
+    opacity: 1;
+  }
+  @starting-style {
+    dialog.fh-ui-dialog[open] {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog.fh-ui-dialog { transform: scale(0.96); }
+    dialog.fh-ui-dialog[open] { transform: scale(1); }
+    @starting-style {
+      dialog.fh-ui-dialog[open] { transform: scale(0.96); }
+    }
+  }
   dialog.fh-ui-dialog::backdrop {
-    background: rgba(15, 23, 42, 0.58);
+    background: rgba(15, 23, 42, 0);
     backdrop-filter: blur(4px);
+    transition-property: background-color, display, overlay;
+    transition-duration: 220ms;
+    transition-behavior: allow-discrete;
+  }
+  dialog.fh-ui-dialog[open]::backdrop {
+    background: rgba(15, 23, 42, 0.58);
+  }
+  @starting-style {
+    dialog.fh-ui-dialog[open]::backdrop {
+      background: rgba(15, 23, 42, 0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    dialog.fh-ui-dialog,
+    .fh-ui-drawer-panel[popover],
+    .fh-ui-dropdown-menu[popover] {
+      transition-duration: 80ms;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {

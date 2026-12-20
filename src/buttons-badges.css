@@ -62,15 +62,22 @@
   /* Button Group & Zero-JS Segmented Control */
   .fh-ui-button-group {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: stretch;
+    max-width: 100%;
+    row-gap: 4px;
   }
   .fh-ui-button-group > .fh-ui-button {
     border-radius: 0;
     box-shadow: none;
   }
-  .fh-ui-button-group > .fh-ui-button:first-child { border-radius: var(--fh-radius) 0 0 var(--fh-radius); }
-  .fh-ui-button-group > .fh-ui-button:last-child  { border-radius: 0 var(--fh-radius) var(--fh-radius) 0; }
-  .fh-ui-button-group > .fh-ui-button:not(:last-child) { border-right: 1px solid rgba(255, 255, 255, 0.25); }
+  .fh-ui-button-group > .fh-ui-button:first-child { border-start-start-radius: var(--fh-radius); border-end-start-radius: var(--fh-radius); }
+  .fh-ui-button-group > .fh-ui-button:last-child  { border-start-end-radius: var(--fh-radius); border-end-end-radius: var(--fh-radius); }
+  .fh-ui-button-group > .fh-ui-button:not(:last-child) { border-inline-end: 1px solid rgba(255, 255, 255, 0.25); }
+  @media (max-width: 640px) {
+    .fh-ui-button-group { gap: 4px; }
+    .fh-ui-button-group > .fh-ui-button { border-radius: var(--fh-radius-sm); }
+  }
 
   .fh-ui-segmented {
     display: inline-flex;

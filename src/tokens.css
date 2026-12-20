@@ -1,19 +1,13 @@
 @layer tokens {
   :root {
-    /* Palette & semantic colors */
+    /* Palette & semantic colors (100% color-mix ready — override any token to re-theme) */
     --fh-primary: #219EFF;
-    --fh-primary-rgb: 33, 158, 255;
     --fh-secondary: #6A0DAD;
-    --fh-secondary-rgb: 106, 13, 173;
     --fh-tertiary: var(--fh-secondary);
     --fh-accent: #FF8A00;
-    --fh-accent-rgb: 255, 138, 0;
     --fh-success: #2EAD5C;
-    --fh-success-rgb: 46, 173, 92;
     --fh-warning: #D97706;
-    --fh-warning-rgb: 217, 119, 6;
     --fh-error: #E5484D;
-    --fh-error-rgb: 229, 72, 77;
     --fh-info: var(--fh-primary);
 
     /* Dark theme defaults */
@@ -35,11 +29,6 @@
     --fh-bg-blur: 10px;
 
     --fh-glow: color-mix(in oklab, var(--fh-primary) 35%, transparent);
-    --fh-primary-soft: color-mix(in oklab, var(--fh-primary) 12%, transparent);
-    --fh-primary-border: color-mix(in oklab, var(--fh-primary) 38%, transparent);
-    --fh-success-soft: color-mix(in oklab, var(--fh-success) 10%, transparent);
-    --fh-warning-soft: color-mix(in oklab, var(--fh-warning) 11%, transparent);
-    --fh-error-soft: color-mix(in oklab, var(--fh-error) 10%, transparent);
     --fh-shadow: rgba(0, 0, 0, 0.32);
     --fh-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
     --fh-shadow-card: 0 2px 12px rgba(0, 0, 0, 0.28), 0 1px 3px rgba(0, 0, 0, 0.18);
@@ -70,6 +59,17 @@
     --fh-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
     color-scheme: dark;
+  }
+
+  /* Derived color-mix tokens scoped on both :root and .fh-ui so overriding
+     --fh-primary on either element re-themes every component automatically. */
+  :root,
+  .fh-ui {
+    --fh-primary-soft: color-mix(in oklab, var(--fh-primary) 12%, transparent);
+    --fh-primary-border: color-mix(in oklab, var(--fh-primary) 38%, transparent);
+    --fh-success-soft: color-mix(in oklab, var(--fh-success) 10%, transparent);
+    --fh-warning-soft: color-mix(in oklab, var(--fh-warning) 11%, transparent);
+    --fh-error-soft: color-mix(in oklab, var(--fh-error) 10%, transparent);
   }
 
   /* Corporate light theme — WCAG AA text contrast & soft, realistic shadows */
