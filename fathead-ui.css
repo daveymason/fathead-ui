@@ -1,5 +1,5 @@
 /*!
- * FatheadUI v0.4.0
+ * FatheadUI v0.4.1
  * Minimalist CSS-First Design Kit — Golden Ratio, Refined Surfaces, Zero JS Required
  * https://github.com/daveymason/fathead-ui | MIT License
  */
@@ -401,6 +401,7 @@
 /* --- ./layout.css --- */
 @layer layout {
   .fh-ui-container {
+    width: 100%;
     background: var(--fh-glass-bg);
     border: 1px solid var(--fh-glass-border);
     border-radius: var(--fh-radius);
@@ -550,6 +551,7 @@
      while the user explores internal elements. Use .fh-ui-card-interactive or
      a.fh-ui-card for clickable cards that should lift. */
   .fh-ui-card {
+    width: 100%;
     background: var(--fh-glass-bg);
     border: 1px solid var(--fh-glass-border);
     border-inline-start: 4px solid var(--fh-primary);
@@ -1563,8 +1565,10 @@
     background: rgba(15, 23, 42, 0.72);
     backdrop-filter: blur(6px);
     display: none;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: var(--fh-md);
     z-index: 2000;
   }
   .fh-ui-loader-checkbox:checked + #fh-ui-loader-overlay,
@@ -1578,13 +1582,17 @@
     bottom: var(--fh-xl);
     left: 50%;
     transform: translateX(-50%) translateY(24px);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fh-sm);
+    max-width: min(480px, 92vw);
     background: var(--fh-surface);
     color: var(--fh-text);
     border: 1px solid var(--fh-glass-border);
     border-inline-start: 4px solid var(--fh-primary);
     border-radius: var(--fh-radius);
     box-shadow: var(--fh-shadow-overlay);
-    padding: var(--fh-sm) var(--fh-lg);
+    padding: var(--fh-sm) var(--fh-md);
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--fh-transition), transform var(--fh-transition);

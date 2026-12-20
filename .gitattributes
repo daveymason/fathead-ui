@@ -1,2 +1,9 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Keep GitHub's language statistics focused on the CSS library itself
+scripts/** linguist-documentation
+mcp/** linguist-documentation
+demo/** linguist-documentation
+dist/** linguist-generated=true
+fathead-ui.css linguist-generated=true

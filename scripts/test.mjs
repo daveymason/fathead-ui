@@ -261,9 +261,9 @@ async function runBrowserChecks() {
     await send("Page.enable");
     await send("Runtime.enable");
 
-    // --- Test explorer.html ---
+    // --- Test components.html ---
     await send("Emulation.setDeviceMetricsOverride", { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
-    await send("Page.navigate", { url: `http://127.0.0.1:${port}/explorer.html` });
+    await send("Page.navigate", { url: `http://127.0.0.1:${port}/components.html` });
     await sleep(450);
 
     // SRI snippet loaded
@@ -386,10 +386,42 @@ async function runBrowserChecks() {
         const dims = await evalJS(`({ sw: document.documentElement.scrollWidth, iw: window.innerWidth })`);
         assert.ok(
           dims.sw <= vp.w + 1,
-          `Horizontal overflow on explorer.html (${theme}, ${vp.w}x${vp.h}): scrollWidth=${dims.sw}, innerWidth=${dims.iw}`
+          `Horizontal overflow on components.html (${theme}, ${vp.w}x${vp.h}): scrollWidth=${dims.sw}, innerWidth=${dims.iw}`
         );
       }
     }
+
+    // --- Test index.html (container width + dismissible toast & loader) ---
+    await send("Emulation.setDeviceMetricsOverride", { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+    await send("Page.navigate", { url: `http://127.0.0.1:${port}/index.html` });
+    await sleep(350);
+
+    const containerWidths = await evalJS(`Array.from(document.querySelectorAll(".fh-ui-container")).map(el => Math.round(el.getBoundingClientRect().width))`);
+    assert.ok(containerWidths.length >= 2, `Expected containers on index.html, got ${JSON.stringify(containerWidths)}`);
+    for (const w of containerWidths) {
+      assert.ok(w >= 700, `Container on index.html collapsed to ${w}px! Expected >= 700px.`);
+    }
+
+    // Toast opens & dismisses cleanly via X button
+    await evalJS(`document.querySelector('label[for="demo-toast-checkbox"]').click()`);
+    assert.equal(await evalJS(`document.getElementById("demo-toast-checkbox").checked`), true, "Toast checkbox did not open");
+    await evalJS(`document.querySelector('#demo-toast label[for="demo-toast-checkbox"]').click()`);
+    assert.equal(await evalJS(`document.getElementById("demo-toast-checkbox").checked`), false, "Toast did not dismiss on X click");
+
+    // Loader overlay opens & dismisses cleanly via Dismiss button
+    await evalJS(`document.querySelector('label[for="loader-overlay-checkbox"]').click()`);
+    assert.equal(await evalJS(`getComputedStyle(document.getElementById("fh-ui-loader-overlay")).display`), "flex", "Loader overlay did not open");
+    await evalJS(`document.querySelector('#fh-ui-loader-overlay .fh-ui-button').click()`);
+    assert.equal(await evalJS(`getComputedStyle(document.getElementById("fh-ui-loader-overlay")).display`), "none", "Loader overlay did not dismiss");
+
+    const navRight = await evalJS(`Math.round(document.querySelector(".fh-ui-navbar .nav-links").getBoundingClientRect().right)`);
+    assert.ok(navRight <= 1366, `index.html navbar links clipped off-screen: right=${navRight}`);
+
+    // --- Test documentation.html ---
+    await send("Page.navigate", { url: `http://127.0.0.1:${port}/documentation.html` });
+    await sleep(300);
+    const docCardW = await evalJS(`Math.round(document.querySelector("#getting-started .fh-ui-card").getBoundingClientRect().width)`);
+    assert.ok(docCardW >= 500, `documentation.html card collapsed to ${docCardW}px!`);
 
     // --- Also sanity check demo/v02-showcase.html ---
     await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });

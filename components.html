@@ -1,1142 +1,412 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Fathead UI – Components Library</title>
-    <meta name="description" content="Browse every Fathead UI component with live demos and copy-paste code: buttons, cards, tables, tabs, accordions, dropdowns, forms, alerts, toasts, dialogs, and more." />
-    <meta name="theme-color" content="#219EFF" />
-    <link rel="stylesheet" href="./dist/fathead-ui.min.css" />
-    <link rel="stylesheet" href="./demo/demo.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>FatheadUI v0.4 — Components</title>
+  <link rel="icon" href="./favicon.ico" />
+  <link rel="stylesheet" href="./dist/fathead-ui.min.css" />
+  <link rel="stylesheet" href="./dist/marketing.min.css" />
+  <style>
+    .ex-shell {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: var(--fh-lg);
+      align-items: start;
+      max-width: 1400px;
+      margin: var(--fh-md) auto var(--fh-xl);
+      padding-inline: var(--fh-md);
+    }
+    .ex-sidebar { position: sticky; top: calc(var(--fh-navbar-height) + 16px); width: 100%; }
+    .ex-main { min-width: 0; }
+    .ex-swatch {
+      width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--fh-surface);
+      box-shadow: 0 0 0 1px var(--fh-glass-border); cursor: pointer; padding: 0;
+    }
+    .ex-color-input {
+      width: 30px; height: 28px; padding: 0; border: 1px solid var(--fh-glass-border);
+      border-radius: 6px; background: transparent; cursor: pointer;
+    }
+    .ex-nav-mobile { display: none; }
+    @media (max-width: 900px) {
+      .ex-shell { grid-template-columns: 1fr; }
+      .ex-sidebar { display: none; }
+      .ex-nav-mobile { display: inline-flex; }
+    }
+  </style>
 </head>
 <body class="fh-ui" data-theme="light">
-  <input type="checkbox" id="theme-toggle" class="theme-toggle-checkbox" aria-label="Toggle light and dark mode">
-  <label for="theme-toggle" class="theme-toggle-label" title="Toggle light/dark mode"></label>
-  <div class="fh-ui-navbar">
-    <a href="index.html" class="logo">Fathead UI</a>
-    <div class="nav-links">
-      <a href="index.html" class="nav-link">Home</a>
-      <a href="./explorer.html" class="nav-link">Interactive Explorer</a>
-      <a href="components.html" class="nav-link active">Components</a>
-      <a href="documentation.html" class="nav-link">Docs</a>
-    </div>
+  <!-- Zero-JS Dismissible Announcement Banner -->
+  <input type="checkbox" id="top-banner-dismiss" class="fh-ui-banner-checkbox" />
+  <div class="fh-ui-banner" role="region" aria-label="Release announcement">
+    <span><strong>FatheadUI v0.4.1</strong> — 100% <span class="fh-ui-code">color-mix(in oklab)</span>, WCAG AA contrast verified, <span class="fh-ui-code">@container</span> queries, <span class="fh-ui-code">@starting-style</span> &amp; <span class="fh-ui-code">fathead-ui-mcp</span> — ~10 KB gzipped, zero JS.</span>
+    <label for="top-banner-dismiss" class="fh-ui-banner-close" aria-label="Dismiss announcement">✕</label>
   </div>
-  <div class="fh-ui-components-layout">
-    <aside class="fh-ui-components-sidebar">
+
+  <!-- Sticky Navbar + Site Nav + Live Theme / Brand Customizer -->
+  <header class="fh-ui-navbar">
+    <div class="fh-ui-flex fh-ui-items-center fh-ui-gap-sm fh-ui-flex-wrap">
+      <button type="button" class="fh-ui-button fh-ui-button-sm ghost ex-nav-mobile" popovertarget="mobile-nav">☰ Menu</button>
+      <a href="index.html" style="font-weight:700;text-decoration:none;color:var(--fh-text);">FatheadUI</a>
+      <span class="fh-ui-code">v0.4.1</span>
+      <nav class="fh-ui-flex fh-ui-items-center fh-ui-gap-xs" aria-label="Site navigation">
+        <a href="index.html" class="fh-ui-button fh-ui-button-sm ghost">Home</a>
+        <a href="components.html" class="fh-ui-button fh-ui-button-sm" aria-current="page">Components</a>
+        <a href="documentation.html" class="fh-ui-button fh-ui-button-sm ghost">Docs</a>
+      </nav>
+    </div>
+
+    <div class="fh-ui-flex fh-ui-items-center fh-ui-gap-sm fh-ui-flex-wrap" aria-label="Live theme customizer">
+      <label class="fh-ui-flex fh-ui-items-center fh-ui-gap-xs" title="Live --fh-primary color">
+        <span class="fh-ui-text-muted" style="font-size:0.8rem;">Primary</span>
+        <input type="color" id="primary-picker" class="ex-color-input" value="#0066CC" aria-label="Pick primary brand color" />
+      </label>
+      <div class="fh-ui-flex fh-ui-gap-xs" role="group" aria-label="Preset brand colors">
+        <button type="button" class="ex-swatch" data-color="#0066CC" style="background:#0066CC" title="Ocean Blue"></button>
+        <button type="button" class="ex-swatch" data-color="#7C3AED" style="background:#7C3AED" title="Electric Violet"></button>
+        <button type="button" class="ex-swatch" data-color="#147D42" style="background:#147D42" title="Emerald"></button>
+        <button type="button" class="ex-swatch" data-color="#C92A2A" style="background:#C92A2A" title="Crimson"></button>
+      </div>
+      <label class="fh-ui-chip" title="Toggle zero-blur flat mode"><input type="checkbox" id="flat-toggle" /> Flat</label>
+      <button type="button" id="theme-toggle" class="fh-ui-button fh-ui-button-sm ghost">🌙 Dark</button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer (Native Popover) -->
+  <aside id="mobile-nav" popover class="fh-ui-drawer-panel" aria-label="Component sections">
+    <div class="fh-ui-flex fh-ui-items-center fh-ui-justify-between fh-ui-m-1">
       <h3>Components</h3>
-      <p style="margin:0 0 0.75rem;"><a href="./explorer.html" class="fh-ui-button fh-ui-button-sm" style="width:100%;">Interactive Explorer →</a></p>
-      <ul>
-        <li><a href="#buttons">Buttons</a></li>
-        <li><a href="#cards">Cards</a></li>
-        <li><a href="#grid">Grid</a></li>
-        <li><a href="#table">Table</a></li>
-        <li><a href="#tabs">Tabs</a></li>
-        <li><a href="#accordion">Accordion</a></li>
-        <li><a href="#dropdown">Dropdown</a></li>
-        <li><a href="#pagination">Pagination</a></li>
-        <li><a href="#progress">Progress</a></li>
-        <li><a href="#breadcrumbs">Breadcrumbs</a></li>
-        <li><a href="#info">Info Card</a></li>
-        <li><a href="#forms">Forms</a></li>
-        <li><a href="#alerts">Alerts</a></li>
-        <li><a href="#navigation">Navigation</a></li>
-        <li><a href="#loader">Loader</a></li>
-        <li><a href="#divider">Divider</a></li>
-        <li><a href="#popup">Popup</a></li>
-        <li><a href="#toast">Toast</a></li>
-        <li><a href="#dialog">Dialog</a></li>
-      </ul>
+      <button type="button" class="fh-ui-button fh-ui-button-sm ghost" popovertarget="mobile-nav" popovertargetaction="hide">✕</button>
+    </div>
+    <nav class="fh-ui-list-group">
+      <a href="index.html" class="fh-ui-list-item">← Home</a>
+      <a href="documentation.html" class="fh-ui-list-item">Documentation</a>
+      <a href="#foundations" class="fh-ui-list-item">Foundations &amp; CDN/SRI</a>
+      <a href="#surfaces" class="fh-ui-list-item">Surfaces, Timeline &amp; Stepper</a>
+      <a href="#controls" class="fh-ui-list-item">Buttons, Chips &amp; Badges</a>
+      <a href="#forms" class="fh-ui-list-item">Forms &amp; :user-invalid</a>
+      <a href="#feedback" class="fh-ui-list-item">Feedback, Meter &amp; Toasts</a>
+      <a href="#interactive" class="fh-ui-list-item">Zero-JS Interactive</a>
+      <a href="#marketing" class="fh-ui-list-item">Marketing Add-On</a>
+    </nav>
+  </aside>
+
+  <div class="ex-shell">
+    <!-- Categorized Desktop Sidebar -->
+    <aside class="fh-ui-sidebar ex-sidebar" aria-label="Component catalog">
+      <p class="fh-ui-text-muted fh-ui-m-1" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.06em;">Catalog</p>
+      <nav class="fh-ui-list-group">
+        <a href="#foundations" class="fh-ui-list-item active">Foundations &amp; SRI</a>
+        <a href="#surfaces" class="fh-ui-list-item">Surfaces &amp; Timeline</a>
+        <a href="#controls" class="fh-ui-list-item">Buttons &amp; Chips</a>
+        <a href="#forms" class="fh-ui-list-item">Forms &amp; Editors</a>
+        <a href="#feedback" class="fh-ui-list-item">Feedback &amp; Meter</a>
+        <a href="#interactive" class="fh-ui-list-item">Zero-JS Interactive</a>
+        <a href="#marketing" class="fh-ui-list-item">Marketing Add-On</a>
+      </nav>
     </aside>
-    <main>
-      <section id="buttons" class="fh-ui-component-section">
-        <h2>Buttons</h2>
-        <p class="description">Versatile button styles with hover effects, gradient background, and accessibility built-in. Use for primary and secondary actions.</p>
-        
-        <div class="fh-ui-component-row">
-          <div class="fh-ui-component-demo">
-            <button class="fh-ui-button">Primary</button>
-            <button class="fh-ui-button" style="background: var(--fh-accent)">Accent</button>
-            <button class="fh-ui-button" style="background: var(--fh-secondary)">Secondary</button>
-          </div>
-          <div class="fh-ui-component-code">
-            <pre>&lt;button class="fh-ui-button"&gt;Primary&lt;/button&gt;
-&lt;button class="fh-ui-button" style="background: var(--fh-accent)"&gt;Accent&lt;/button&gt;
-&lt;button class="fh-ui-button" style="background: var(--fh-secondary)"&gt;Secondary&lt;/button&gt;</pre>
-            <button class="copy-btn" data-code-ref="buttons-1">Copy</button>
-          </div>
-        </div>
-        
-        <div class="fh-ui-component-row">
-          <div class="fh-ui-component-demo">
-            <button class="fh-ui-button" style="background:transparent;color:var(--fh-text-secondary);border:1px solid var(--fh-text-secondary)">Ghost</button>
-          </div>
-          <div class="fh-ui-component-code">
-            <pre>&lt;button class="fh-ui-button" style="background:transparent;color:var(--fh-text-secondary);border:1px solid var(--fh-text-secondary)"&gt;Ghost&lt;/button&gt;</pre>
-            <button class="copy-btn" data-code-ref="buttons-2">Copy</button>
-          </div>
-        </div>
-      </section>
-      
-      <section id="cards" class="fh-ui-component-section">
-        <h2>Cards</h2>
-        <p class="description">Glassmorphic cards with hover effects for content grouping. Perfect for articles, product displays, or information grouping.</p>
-        
-        <div class="fh-ui-component-row">
-          <div class="fh-ui-component-demo">
-            <div class="fh-ui-card" style="width:100%">
-              <h3>Card Title</h3>
-              <p>Content with glassmorphism, microfeedbacks and a hover lift effect.</p>
-            </div>
-          </div>
-          <div class="fh-ui-component-code">
-            <pre>&lt;div class="fh-ui-card"&gt;
-  &lt;h3&gt;Card Title&lt;/h3&gt;
-  &lt;p&gt;Content with glassmorphism, microfeedbacks and a hover lift effect.&lt;/p&gt;
-&lt;/div&gt;</pre>
-            <button class="copy-btn" data-code-ref="cards">Copy</button>
-          </div>
-        </div>
-      </section>
-      
-      <section id="grid" class="fh-ui-component-section">
-        <h2>Layout Grid</h2>
-        <p class="description">Responsive grid layout using CSS Grid. Automatically adjusts columns based on available width using the golden ratio.</p>
-        
-        <div class="fh-ui-component-row">
-          <div class="fh-ui-component-demo" style="width:100%">
-            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--fh-lg);width:100%">
-              <div class="fh-ui-card">Item 1</div>
-              <div class="fh-ui-card">Item 2</div>
-              <div class="fh-ui-card">Item 3</div>
-            </div>
-          </div>
-          <div class="fh-ui-component-code">
-            <pre>&lt;div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--fh-lg)"&gt;
-  &lt;div class="fh-ui-card"&gt;Item 1&lt;/div&gt;
-  &lt;div class="fh-ui-card"&gt;Item 2&lt;/div&gt;
-  &lt;div class="fh-ui-card"&gt;Item 3&lt;/div&gt;
-&lt;/div&gt;</pre>
-            <button class="copy-btn" data-code-ref="grid">Copy</button>
-          </div>
-        </div>
-      </section>
-      
-      <section id="table" class="fh-ui-component-section">
-        <h2>Table</h2>
-        <p class="description">Clean and readable tables with subtle borders and consistent spacing. Great for data presentation.</p>
-        
-        <div class="fh-ui-component-row">
-          <div class="fh-ui-component-demo" style="width:100%">
-            <table style="width:100%;border-collapse:collapse">
-              <thead>
-                <tr>
-                  <th style="border-bottom:1px solid var(--fh-glass-border);padding:var(--fh-sm)">Name</th>
-                  <th style="border-bottom:1px solid var(--fh-glass-border);padding:var(--fh-sm)">Email</th>
-                  <th style="border-bottom:1px solid var(--fh-glass-border);padding:var(--fh-sm)">Role</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td style="padding:var(--fh-sm)">Alice</td>
-                  <td style="padding:var(--fh-sm)">alice@example.com</td>
-                  <td style="padding:var(--fh-sm)">Admin</td>
-                </tr>
-                <tr>
-                  <td style="padding:var(--fh-sm)">Bob</td>
-                  <td style="padding:var(--fh-sm)">bob@example.com</td>
-                  <td style="padding:var(--fh-sm)">User</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="fh-ui-component-code">
-            <pre>&lt;table style="width:100%;border-collapse:collapse"&gt;
-  &lt;thead&gt;
-    &lt;tr&gt;
-      &lt;th style="border-bottom:1px solid var(--fh-glass-border);padding:var(--fh-sm)"&gt;Name&lt;/th&gt;
-      &lt;th style="border-bottom:1px solid var(--fh-glass-border);padding:var(--fh-sm)"&gt;Email&lt;/th&gt;
-      &lt;th style="border-bottom:1px solid var(--fh-glass-border);padding:var(--fh-sm)"&gt;Role&lt;/th&gt;
-    &lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-    &lt;tr&gt;
-      &lt;td style="padding:var(--fh-sm)"&gt;Alice&lt;/td&gt;
-      &lt;td style="padding:var(--fh-sm)"&gt;alice@example.com&lt;/td&gt;
-      &lt;td style="padding:var(--fh-sm)"&gt;Admin&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style="padding:var(--fh-sm)"&gt;Bob&lt;/td&gt;
-      &lt;td style="padding:var(--fh-sm)"&gt;bob@example.com&lt;/td&gt;
-      &lt;td style="padding:var(--fh-sm)"&gt;User&lt;/td&gt;
-    &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;</pre>
-            <button class="copy-btn" data-code-ref="table">Copy</button>
-          </div>
-        </div>
-      </section>
-      
-      <section id="tabs" class="fh-ui-component-section">
-        <h2>Tabs</h2>
-        <p class="description">Interactive tabbed interfaces for organizing content with smooth transitions and animations.</p>
-        
-        <div class="fh-ui-component-row">
-          <div class="fh-ui-component-demo">
-            <div class="fh-ui-css-tabs">
-              <input type="radio" id="component-tab1" class="fh-ui-css-tab-input" name="component-tabs" checked>
-              <label for="component-tab1" class="fh-ui-css-tab-label">First Tab</label>
-              <div class="fh-ui-css-tab-content">
-                <h4>First Tab Content</h4>
-                <p>This is the content of the first tab.</p>
-              </div>
-              
-              <input type="radio" id="component-tab2" class="fh-ui-css-tab-input" name="component-tabs">
-              <label for="component-tab2" class="fh-ui-css-tab-label">Second Tab</label>
-              <div class="fh-ui-css-tab-content">
-                <h4>Second Tab Content</h4>
-                <p>This is the content of the second tab.</p>
-              </div>
-              
-              <input type="radio" id="component-tab3" class="fh-ui-css-tab-input" name="component-tabs">
-              <label for="component-tab3" class="fh-ui-css-tab-label">Third Tab</label>
-              <div class="fh-ui-css-tab-content">
-                <h4>Third Tab Content</h4>
-                <p>This is the content of the third tab.</p>
-              </div>
-            </div>
-          </div>
-          <div class="fh-ui-component-code">
-            <pre>&lt;div class="fh-ui-css-tabs"&gt;
-  &lt;input type="radio" id="tab1" class="fh-ui-css-tab-input" name="tabs" checked&gt;
-  &lt;label for="tab1" class="fh-ui-css-tab-label"&gt;First Tab&lt;/label&gt;
-  &lt;div class="fh-ui-css-tab-content"&gt;
-    &lt;h4&gt;First Tab Content&lt;/h4&gt;
-    &lt;p&gt;This is the content of the first tab.&lt;/p&gt;
-  &lt;/div&gt;
-  
-  &lt;input type="radio" id="tab2" class="fh-ui-css-tab-input" name="tabs"&gt;
-  &lt;label for="tab2" class="fh-ui-css-tab-label"&gt;Second Tab&lt;/label&gt;
-  &lt;div class="fh-ui-css-tab-content"&gt;
-    &lt;h4&gt;Second Tab Content&lt;/h4&gt;
-    &lt;p&gt;This is the content of the second tab.&lt;/p&gt;
-  &lt;/div&gt;
-  
-  &lt;input type="radio" id="tab3" class="fh-ui-css-tab-input" name="tabs"&gt;
-  &lt;label for="tab3" class="fh-ui-css-tab-label"&gt;Third Tab&lt;/label&gt;
-  &lt;div class="fh-ui-css-tab-content"&gt;
-    &lt;h4&gt;Third Tab Content&lt;/h4&gt;
-    &lt;p&gt;This is the content of the third tab.&lt;/p&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</pre>
-            <button class="copy-btn" data-code-ref="tabs">Copy</button>
-          </div>
-        </div>
-      </section>
-      
-      <section id="accordion" class="fh-ui-component-section">
-        <h2>Accordion</h2>
-        <p class="description">Collapsible content panels for presenting information in a limited space with smooth animations.</p>
-        
-        <div class="fh-ui-component-row">
-          <div class="fh-ui-component-demo">
-            <div class="fh-ui-css-accordion">
-              <div class="fh-ui-css-accordion-item">
-                <input type="checkbox" id="component-accordion-1" class="fh-ui-css-accordion-checkbox" checked>
-                <label for="component-accordion-1" class="fh-ui-css-accordion-header">
-                  First Item
-                </label>
-                <div class="fh-ui-css-accordion-content">
-                  <p>This is the content of the first accordion item.</p>
-                </div>
-              </div>
-              <div class="fh-ui-css-accordion-item">
-                <input type="checkbox" id="component-accordion-2" class="fh-ui-css-accordion-checkbox">
-                <label for="component-accordion-2" class="fh-ui-css-accordion-header">
-                  Second Item
-                </label>
-                <div class="fh-ui-css-accordion-content">
-                  <p>This is the content of the second accordion item.</p>
-                </div>
-              </div>
-              <div class="fh-ui-css-accordion-item">
-                <input type="checkbox" id="component-accordion-3" class="fh-ui-css-accordion-checkbox">
-                <label for="component-accordion-3" class="fh-ui-css-accordion-header">
-                  Third Item
-                </label>
-                <div class="fh-ui-css-accordion-content">
-                  <p>This is the content of the third accordion item.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="fh-ui-component-code">
-            <pre>&lt;div class="fh-ui-css-accordion"&gt;
-  &lt;div class="fh-ui-css-accordion-item"&gt;
-    &lt;input type="checkbox" id="accordion-1" class="fh-ui-css-accordion-checkbox" checked&gt;
-    &lt;label for="accordion-1" class="fh-ui-css-accordion-header"&gt;
-      First Item
-    &lt;/label&gt;
-    &lt;div class="fh-ui-css-accordion-content"&gt;
-      &lt;p&gt;This is the content of the first accordion item.&lt;/p&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class="fh-ui-css-accordion-item"&gt;
-    &lt;input type="checkbox" id="accordion-2" class="fh-ui-css-accordion-checkbox"&gt;
-    &lt;label for="accordion-2" class="fh-ui-css-accordion-header"&gt;
-      Second Item
-    &lt;/label&gt;
-    &lt;div class="fh-ui-css-accordion-content"&gt;
-      &lt;p&gt;This is the content of the second accordion item.&lt;/p&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class="fh-ui-css-accordion-item"&gt;
-    &lt;input type="checkbox" id="accordion-3" class="fh-ui-css-accordion-checkbox"&gt;
-    &lt;label for="accordion-3" class="fh-ui-css-accordion-header"&gt;
-      Third Item
-    &lt;/label&gt;
-    &lt;div class="fh-ui-css-accordion-content"&gt;
-      &lt;p&gt;This is the content of the third accordion item.&lt;/p&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</pre>
-            <button class="copy-btn" data-code-ref="accordion">Copy</button>
-          </div>
-        </div>
-      </section>
-      
-      <section id="dropdown" class="fh-ui-component-section">
-        <h2>Dropdown</h2>
-        <p class="description">Expandable menu components for navigation, selections, and contextual actions with smooth animations.</p>
-        
-        <div class="fh-ui-component-row">
-          <div class="fh-ui-component-demo">
-            <div style="display: flex; gap: var(--fh-md); flex-wrap: wrap;">
-              <div class="fh-ui-css-dropdown">
-                <input type="checkbox" id="component-dropdown-1" class="fh-ui-css-dropdown-checkbox">
-                <label for="component-dropdown-1" class="fh-ui-css-dropdown-toggle">
-                  <i class="fas fa-user"></i> Account
-                </label>
-                <div class="fh-ui-css-dropdown-menu">
-                  <a href="#" class="fh-ui-css-dropdown-item">Profile</a>
-                  <a href="#" class="fh-ui-css-dropdown-item">Settings</a>
-                  <div class="fh-ui-css-dropdown-divider"></div>
-                  <a href="#" class="fh-ui-css-dropdown-item">Sign Out</a>
-                </div>
-              </div>
-              
-              <div class="fh-ui-css-dropdown" style="margin-left: var(--fh-md);">
-                <input type="checkbox" id="component-dropdown-2" class="fh-ui-css-dropdown-checkbox">
-                <label for="component-dropdown-2" class="fh-ui-css-dropdown-toggle">
-                  <i class="fas fa-ellipsis-v"></i> Options
-                </label>
-                <div class="fh-ui-css-dropdown-menu">
-                  <a href="#" class="fh-ui-css-dropdown-item">Edit</a>
-                  <a href="#" class="fh-ui-css-dropdown-item">Duplicate</a>
-                  <a href="#" class="fh-ui-css-dropdown-item">Archive</a>
-                </div>
-              </div>
-            </div>
-            <p style="margin-top: var(--fh-md); font-size: 0.9em; color: var(--fh-text-secondary);">Click on the dropdowns to see them in action.</p>
-          </div>
-          <div class="fh-ui-component-code">
-            <pre>&lt;div class="fh-ui-css-dropdown"&gt;
-  &lt;input type="checkbox" id="dropdown-1" class="fh-ui-css-dropdown-checkbox"&gt;
-  &lt;label for="dropdown-1" class="fh-ui-css-dropdown-toggle"&gt;
-    &lt;i class="fas fa-user"&gt;&lt;/i&gt; Account
-  &lt;/label&gt;
-  &lt;div class="fh-ui-css-dropdown-menu"&gt;
-    &lt;a href="#" class="fh-ui-css-dropdown-item"&gt;Profile&lt;/a&gt;
-    &lt;a href="#" class="fh-ui-css-dropdown-item"&gt;Settings&lt;/a&gt;
-    &lt;div class="fh-ui-css-dropdown-divider"&gt;&lt;/div&gt;
-    &lt;a href="#" class="fh-ui-css-dropdown-item"&gt;Sign Out&lt;/a&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</pre>
-            <button class="copy-btn" data-code-ref="dropdown">Copy</button>
-          </div>
-        </div>
-      </section>
-      
-      <section id="pagination" class="fh-ui-component-section">
-        <h2>Pagination</h2>
-        <p class="description">Navigation components for multi-page content with interactive states and responsive design.</p>
-        
-        <div class="fh-ui-component-row">
-          <div class="fh-ui-component-demo">
-            <div class="fh-ui-pagination">
-              <a href="#" class="fh-ui-pagination-item disabled">
-                <i class="fas fa-chevron-left"></i>
-              </a>
-              <a href="#" class="fh-ui-pagination-item active">1</a>
-              <a href="#" class="fh-ui-pagination-item">2</a>
-              <a href="#" class="fh-ui-pagination-item">3</a>
-              <span class="fh-ui-pagination-item">...</span>
-              <a href="#" class="fh-ui-pagination-item">10</a>
-              <a href="#" class="fh-ui-pagination-item">
-                <i class="fas fa-chevron-right"></i>
-              </a>
-            </div>
-            
-            <h4 style="margin-top: var(--fh-md);">Small Pagination</h4>
-            <div class="fh-ui-pagination fh-ui-pagination-sm">
-              <a href="#" class="fh-ui-pagination-item">
-                <i class="fas fa-chevron-left"></i>
-              </a>
-              <a href="#" class="fh-ui-pagination-item">1</a>
-              <a href="#" class="fh-ui-pagination-item active">2</a>
-              <a href="#" class="fh-ui-pagination-item">3</a>
-              <a href="#" class="fh-ui-pagination-item">
-                <i class="fas fa-chevron-right"></i>
-              </a>
-            </div>
-          </div>
-          <div class="fh-ui-component-code">
-            <pre>&lt;div class="fh-ui-pagination"&gt;
-  &lt;a href="#" class="fh-ui-pagination-item disabled"&gt;
-    &lt;i class="fas fa-chevron-left"&gt;&lt;/i&gt;
-  &lt;/a&gt;
-  &lt;a href="#" class="fh-ui-pagination-item active"&gt;1&lt;/a&gt;
-  &lt;a href="#" class="fh-ui-pagination-item"&gt;2&lt;/a&gt;
-  &lt;a href="#" class="fh-ui-pagination-item"&gt;3&lt;/a&gt;
-  &lt;span class="fh-ui-pagination-item"&gt;...&lt;/span&gt;
-  &lt;a href="#" class="fh-ui-pagination-item"&gt;10&lt;/a&gt;
-  &lt;a href="#" class="fh-ui-pagination-item"&gt;
-    &lt;i class="fas fa-chevron-right"&gt;&lt;/i&gt;
-  &lt;/a&gt;
-&lt;/div&gt;</pre>
-            <button class="copy-btn" data-code-ref="pagination">Copy</button>
-          </div>
-        </div>
-      </section>
-      
-      <section id="progress" class="fh-ui-component-section">
-        <h2>Progress Bars</h2>
-        <p class="description">Visual indicators showing completion status or loading progress with smooth animations and variants.</p>
-        
-        <div class="fh-ui-component-row">
-          <div class="fh-ui-component-demo">
-            <div class="fh-ui-progress-labeled">
-              <div class="fh-ui-progress-label">
-                <span>Default Progress</span>
-                <span class="fh-ui-progress-value">60%</span>
-              </div>
-              <div class="fh-ui-progress">
-                <div class="fh-ui-progress-bar" style="width: 60%"></div>
-              </div>
-            </div>
-            
-            <div class="fh-ui-progress-labeled" style="margin-top: var(--fh-md);">
-              <div class="fh-ui-progress-label">
-                <span>Success Progress</span>
-                <span class="fh-ui-progress-value">85%</span>
-              </div>
-              <div class="fh-ui-progress">
-                <div class="fh-ui-progress-bar fh-ui-progress-bar-success" style="width: 85%"></div>
-              </div>
-            </div>
-            
-            <div class="fh-ui-progress-labeled" style="margin-top: var(--fh-md);">
-              <div class="fh-ui-progress-label">
-                <span>Warning Progress</span>
-                <span class="fh-ui-progress-value">40%</span>
-              </div>
-              <div class="fh-ui-progress">
-                <div class="fh-ui-progress-bar fh-ui-progress-bar-warning" style="width: 40%"></div>
-              </div>
-            </div>
-            
-            <div style="margin-top: var(--fh-md);">
-              <h4>Animated Progress</h4>
-              <div class="fh-ui-progress">
-                <div class="fh-ui-progress-bar fh-ui-progress-striped fh-ui-progress-animated" style="width: 75%"></div>
-              </div>
-            </div>
-          </div>
-          <div class="fh-ui-component-code">
-            <pre>&lt;div class="fh-ui-progress-labeled"&gt;
-  &lt;div class="fh-ui-progress-label"&gt;
-    &lt;span&gt;Default Progress&lt;/span&gt;
-    &lt;span class="fh-ui-progress-value"&gt;60%&lt;/span&gt;
-  &lt;/div&gt;
-  &lt;div class="fh-ui-progress"&gt;
-    &lt;div class="fh-ui-progress-bar" style="width: 60%"&gt;&lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
 
-&lt;!-- Animated Progress --&gt;
-&lt;div class="fh-ui-progress"&gt;
-  &lt;div class="fh-ui-progress-bar fh-ui-progress-striped fh-ui-progress-animated" style="width: 75%"&gt;&lt;/div&gt;
-&lt;/div&gt;</pre>
-            <button class="copy-btn" data-code-ref="progress">Copy</button>
+    <!-- Main Explorer Canvas -->
+    <main class="ex-main">
+      <!-- 1. Foundations & Live CDN + SRI Generator -->
+      <section class="fh-ui-card" id="foundations">
+        <div class="fh-ui-flex fh-ui-items-center fh-ui-justify-between fh-ui-flex-wrap fh-ui-gap-sm">
+          <div>
+            <h2>1. Foundations, Live Theming &amp; CDN/SRI</h2>
+            <p class="fh-ui-text-muted">Pick any color in the top bar — every tint, hover border, focus ring, and table header updates live via <span class="fh-ui-code">color-mix(in oklab, ...)</span>.</p>
           </div>
+          <span id="bundle-badge" class="fh-ui-badge success">Loading SRI…</span>
         </div>
-      </section>
-      
-      <section id="breadcrumbs" class="fh-ui-component-section">
-        <h2>Breadcrumbs</h2>
-        <p class="description">Navigation indicators showing the current page location within a navigational hierarchy.</p>
-        
-        <div class="fh-ui-component-row">
-          <div class="fh-ui-component-demo">
-            <div class="fh-ui-breadcrumbs">
-              <div class="fh-ui-breadcrumb-item">
-                <a href="#"><i class="fas fa-home"></i> Home</a>
-              </div>
-              <div class="fh-ui-breadcrumb-item">
-                <a href="#">Products</a>
-              </div>
-              <div class="fh-ui-breadcrumb-item active">
-                Smartphones
-              </div>
-            </div>
-            
-            <h4 style="margin-top: var(--fh-md);">Compact Breadcrumbs</h4>
-            <div class="fh-ui-breadcrumbs fh-ui-breadcrumbs-compact">
-              <div class="fh-ui-breadcrumb-item">
-                <a href="#"><i class="fas fa-home"></i></a>
-              </div>
-              <div class="fh-ui-breadcrumb-item">
-                <a href="#">Library</a>
-              </div>
-              <div class="fh-ui-breadcrumb-item active">
-                Data
-              </div>
-            </div>
-          </div>
-          <div class="fh-ui-component-code">
-            <pre>&lt;div class="fh-ui-breadcrumbs"&gt;
-  &lt;div class="fh-ui-breadcrumb-item"&gt;
-    &lt;a href="#"&gt;&lt;i class="fas fa-home"&gt;&lt;/i&gt; Home&lt;/a&gt;
-  &lt;/div&gt;
-  &lt;div class="fh-ui-breadcrumb-item"&gt;
-    &lt;a href="#"&gt;Products&lt;/a&gt;
-  &lt;/div&gt;
-  &lt;div class="fh-ui-breadcrumb-item active"&gt;
-    Smartphones
-  &lt;/div&gt;
-&lt;/div&gt;</pre>
-            <button class="copy-btn" data-code-ref="breadcrumbs">Copy</button>
-          </div>
+
+        <div class="fh-ui-stat-grid fh-ui-m-3">
+          <div class="fh-ui-stat"><div id="stat-core-gz" class="fh-ui-stat-value fh-ui-text-primary">—</div><div class="fh-ui-stat-label">Core Gzipped</div></div>
+          <div class="fh-ui-stat"><div id="stat-mkt-gz" class="fh-ui-stat-value fh-ui-text-success">—</div><div class="fh-ui-stat-label">Marketing Add-On</div></div>
+          <div class="fh-ui-stat"><div class="fh-ui-stat-value">0 KB</div><div class="fh-ui-stat-label">JS Required</div></div>
+          <div class="fh-ui-stat"><div class="fh-ui-stat-value">100%</div><div class="fh-ui-stat-label">color-mix()</div></div>
         </div>
-      </section>
-      
-      <section id="info" class="fh-ui-component-section">
-        <h2>Info Cards</h2>
-        <p class="description">Information cards with hover effects, glow animation, and various styles. Perfect for feature highlights or important notifications.</p>
-        
-        <div class="fh-ui-component-row">
-          <div class="fh-ui-component-demo">
-            <div class="fh-ui-info-card primary">
-              <i class="fa-solid fa-lightbulb"></i>
-              <h3>Primary Info</h3>
-              <p>Important information with primary color accent.</p>
-            </div>
-            <div class="fh-ui-info-card accent" style="margin-top: var(--fh-lg);">
-              <i class="fa-solid fa-bell"></i>
-              <h3>Accent Info</h3>
-              <p>Alternative information with accent color highlight.</p>
-            </div>
-          </div>
-          <div class="fh-ui-component-code">
-            <pre>&lt;div class="fh-ui-info-card primary"&gt;
-  &lt;i class="fa-solid fa-lightbulb"&gt;&lt;/i&gt;
-  &lt;h3&gt;Primary Info&lt;/h3&gt;
-  &lt;p&gt;Important information with primary color accent.&lt;/p&gt;
-&lt;/div&gt;
 
-&lt;div class="fh-ui-info-card accent"&gt;
-  &lt;i class="fa-solid fa-bell"&gt;&lt;/i&gt;
-  &lt;h3&gt;Accent Info&lt;/h3&gt;
-  &lt;p&gt;Alternative information with accent color highlight.&lt;/p&gt;
-&lt;/div&gt;</pre>
-            <button class="copy-btn" data-code-ref="info-card">Copy</button>
+        <div class="fh-ui-code-block">
+          <div class="fh-ui-code-block-header">
+            <span>Drop-in CDN + SHA-384 SRI (from dist/sri.json)</span>
+            <button type="button" class="fh-ui-button fh-ui-button-sm ghost" data-copy="sri-snippet">Copy</button>
           </div>
+          <pre><code id="sri-snippet">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fathead-ui@0.4.0/dist/fathead-ui.min.css" /&gt;</code></pre>
         </div>
-      </section>
-      
-      <section id="forms" class="fh-ui-component-section">
-        <h2>Forms</h2>
-        <p class="description">Modern, interactive form components with focus states, validation indicators and advanced input types. Fully responsive and accessible.</p>
-        
-        <div class="fh-ui-component-row">
-          <div class="fh-ui-component-demo" style="width:100%">
-            <form>
-              <h4>Basic Inputs</h4>
-              <div class="fh-ui-form-group">
-                <label class="fh-ui-form-label">Your Name</label>
-                <div class="fh-ui-input-group">
-                  <input class="fh-ui-input fh-ui-input-with-icon-left" type="text" placeholder="Enter your full name" />
-                  <i class="fa-solid fa-user fh-ui-input-icon fh-ui-input-icon-left"></i>
-                </div>
-                <div class="fh-ui-form-help">Please enter your first and last name</div>
-              </div>
-              
-              <div class="fh-ui-form-group">
-                <label class="fh-ui-form-label">Email</label>
-                <div class="fh-ui-input-group">
-                  <input class="fh-ui-input fh-ui-input-with-icon-left" type="email" placeholder="your@email.com" />
-                  <i class="fa-solid fa-envelope fh-ui-input-icon fh-ui-input-icon-left"></i>
-                </div>
-              </div>
-              
-              <div class="fh-ui-form-group">
-                <label class="fh-ui-form-label">Password</label>
-                <div class="fh-ui-input-group">
-                  <input class="fh-ui-input fh-ui-input-with-icon-left" type="password" placeholder="••••••••" />
-                  <i class="fa-solid fa-lock fh-ui-input-icon fh-ui-input-icon-left"></i>
-                </div>
-                <div class="fh-ui-form-help">Must be at least 8 characters</div>
-              </div>
-
-              <div class="fh-ui-form-group">
-                <label class="fh-ui-form-label">Category</label>
-                <select class="fh-ui-select">
-                  <option value="" disabled selected>Choose a category</option>
-                  <option value="1">Design</option>
-                  <option value="2">Development</option>
-                  <option value="3">Marketing</option>
-                </select>
-              </div>
-              
-              <div class="fh-ui-form-group">
-                <label class="fh-ui-form-label">Your Message</label>
-                <textarea class="fh-ui-textarea" rows="3" placeholder="Type your message here..."></textarea>
-              </div>
-              
-              <h4>Validation States</h4>
-              <div class="fh-ui-form-group">
-                <label class="fh-ui-form-label">Valid Input</label>
-                <input class="fh-ui-input valid" type="text" value="Correct information" />
-                <div class="fh-ui-form-help valid">This information is valid</div>
-              </div>
-              
-              <div class="fh-ui-form-group">
-                <label class="fh-ui-form-label">Invalid Input</label>
-                <input class="fh-ui-input invalid" type="text" value="Wrong format" />
-                <div class="fh-ui-form-help error">Please enter a valid format</div>
-              </div>
-              
-              <h4>Input Combinations</h4>
-              <div class="fh-ui-form-group">
-                <label class="fh-ui-form-label">Website URL</label>
-                <div class="fh-ui-input-combo">
-                  <div class="fh-ui-input-combo-text">https://</div>
-                  <input class="fh-ui-input" type="text" placeholder="example.com" />
-                </div>
-              </div>
-              
-              <div class="fh-ui-form-group">
-                <label class="fh-ui-form-label">Price</label>
-                <div class="fh-ui-input-combo">
-                  <div class="fh-ui-input-combo-text">$</div>
-                  <input class="fh-ui-input" type="number" placeholder="0.00" step="0.01" />
-                </div>
-              </div>
-              
-              <h4>Floating Labels</h4>
-              <div class="fh-ui-form-group fh-ui-form-floating">
-                <input class="fh-ui-input" type="text" id="floating-name" placeholder=" " />
-                <label class="fh-ui-form-label" for="floating-name">Full Name</label>
-              </div>
-              
-              <div class="fh-ui-form-group fh-ui-form-floating">
-                <input class="fh-ui-input" type="email" id="floating-email" placeholder=" " />
-                <label class="fh-ui-form-label" for="floating-email">Email Address</label>
-              </div>
-
-              <h4>Range Slider</h4>
-              <div class="fh-ui-form-group">
-                <label class="fh-ui-form-label">Volume Level</label>
-                <div class="fh-ui-range-container">
-                  <input type="range" class="fh-ui-range" min="0" max="100" value="75" id="volume-range" />
-                  <span class="fh-ui-range-value">75%</span>
-                </div>
-              </div>
-              
-              <h4>Checkboxes & Switches</h4>
-              <div class="fh-ui-checkbox-group">
-                <div class="fh-ui-checkbox">
-                  <input type="checkbox" id="terms-checkbox" />
-                  <span class="fh-ui-checkbox-mark"></span>
-                  <label for="terms-checkbox">I agree to the terms and conditions</label>
-                </div>
-                
-                <div class="fh-ui-checkbox">
-                  <input type="checkbox" id="newsletter-checkbox" checked />
-                  <span class="fh-ui-checkbox-mark"></span>
-                  <label for="newsletter-checkbox">Subscribe to newsletter</label>
-                </div>
-              </div>
-              
-              <div style="margin-top: var(--fh-md);">
-                <div class="fh-ui-switch">
-                  <input type="checkbox" id="dark-mode-switch" class="fh-ui-switch-input" />
-                  <span class="fh-ui-switch-slider"></span>
-                  <label for="dark-mode-switch">Dark Mode</label>
-                </div>
-                
-                <div class="fh-ui-switch">
-                  <input type="checkbox" id="notifications-switch" class="fh-ui-switch-input" checked />
-                  <span class="fh-ui-switch-slider"></span>
-                  <label for="notifications-switch">Enable Notifications</label>
-                </div>
-              </div>
-              
-              <h4>Radio Buttons</h4>
-              <div class="fh-ui-radio-group">
-                <label class="fh-ui-form-label">Preferred Contact Method</label>
-                <div class="fh-ui-radio">
-                  <input type="radio" name="contact" id="email-radio" checked />
-                  <span class="fh-ui-radio-mark"></span>
-                  <label for="email-radio">Email</label>
-                </div>
-                <div class="fh-ui-radio">
-                  <input type="radio" name="contact" id="phone-radio" />
-                  <span class="fh-ui-radio-mark"></span>
-                  <label for="phone-radio">Phone</label>
-                </div>
-                <div class="fh-ui-radio">
-                  <input type="radio" name="contact" id="mail-radio" />
-                  <span class="fh-ui-radio-mark"></span>
-                  <label for="mail-radio">Mail</label>
-                </div>
-              </div>
-              
-              <div style="margin-top: var(--fh-lg);">
-                <button class="fh-ui-button" style="min-width: 120px;">Submit</button>
-              </div>
-            </form>
-          </div>
-          <div class="fh-ui-component-code">
-            <pre>&lt;!-- Basic Input with Icon --&gt;
-&lt;div class="fh-ui-form-group"&gt;
-  &lt;label class="fh-ui-form-label"&gt;Your Name&lt;/label&gt;
-  &lt;div class="fh-ui-input-group"&gt;
-    &lt;input class="fh-ui-input fh-ui-input-with-icon-left" type="text" placeholder="Enter your name" /&gt;
-    &lt;i class="fa-solid fa-user fh-ui-input-icon fh-ui-input-icon-left"&gt;&lt;/i&gt;
-  &lt;/div&gt;
-  &lt;div class="fh-ui-form-help"&gt;Helper text goes here&lt;/div&gt;
-&lt;/div&gt;
-
-&lt;!-- Validation States --&gt;
-&lt;div class="fh-ui-form-group"&gt;
-  &lt;label class="fh-ui-form-label"&gt;Valid Input&lt;/label&gt;
-  &lt;input class="fh-ui-input valid" type="text" /&gt;
-  &lt;div class="fh-ui-form-help valid"&gt;This information is valid&lt;/div&gt;
-&lt;/div&gt;
-
-&lt;!-- Input Combinations --&gt;
-&lt;div class="fh-ui-input-combo"&gt;
-  &lt;div class="fh-ui-input-combo-text"&gt;https://&lt;/div&gt;
-  &lt;input class="fh-ui-input" type="text" placeholder="example.com" /&gt;
-&lt;/div&gt;
-
-&lt;!-- Floating Labels --&gt;
-&lt;div class="fh-ui-form-group fh-ui-form-floating"&gt;
-  &lt;input class="fh-ui-input" type="text" id="floating-name" placeholder=" " /&gt;
-  &lt;label class="fh-ui-form-label" for="floating-name"&gt;Full Name&lt;/label&gt;
-&lt;/div&gt;
-
-&lt;!-- Range Slider --&gt;
-&lt;div class="fh-ui-range-container"&gt;
-  &lt;input type="range" class="fh-ui-range" min="0" max="100" value="75" /&gt;
-  &lt;span class="fh-ui-range-value"&gt;75%&lt;/span&gt;
-&lt;/div&gt;
-
-&lt;!-- Switch Toggle --&gt;
-&lt;div class="fh-ui-switch"&gt;
-  &lt;input type="checkbox" id="dark-mode-switch" class="fh-ui-switch-input" /&gt;
-  &lt;span class="fh-ui-switch-slider"&gt;&lt;/span&gt;
-  &lt;label for="dark-mode-switch"&gt;Dark Mode&lt;/label&gt;
-&lt;/div&gt;</pre>
-            <button class="copy-btn" data-code-ref="forms">Copy</button>
-          </div>
-        </div>
-      </section>
-      
-      <section id="alerts" class="fh-ui-component-section">
-        <h2>Alerts</h2>
-        <p class="description">Informational alerts with color-coded importance levels. Use for system feedback and notifications.</p>
-        
-        <div class="fh-ui-component-row">
-          <div class="fh-ui-component-demo">
-            <div class="fh-ui-alert fh-ui-alert-info">
-              <div class="fh-ui-alert-icon">
-                <i class="fa-solid fa-circle-info"></i>
-              </div>
-              <div class="fh-ui-alert-content">
-                <h4 class="fh-ui-alert-title">Information</h4>
-                <p class="fh-ui-alert-text">This is an informational alert for the user.</p>
-              </div>
-            </div>
-            
-            <div class="fh-ui-alert fh-ui-alert-success">
-              <div class="fh-ui-alert-icon">
-                <i class="fa-solid fa-check-circle"></i>
-              </div>
-              <div class="fh-ui-alert-content">
-                <h4 class="fh-ui-alert-title">Success</h4>
-                <p class="fh-ui-alert-text">The operation was completed successfully.</p>
-              </div>
-            </div>
-            
-            <div class="fh-ui-alert fh-ui-alert-warning">
-              <div class="fh-ui-alert-icon">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-              </div>
-              <div class="fh-ui-alert-content">
-                <h4 class="fh-ui-alert-title">Warning</h4>
-                <p class="fh-ui-alert-text">Please be cautious with this action.</p>
-              </div>
-            </div>
-            
-            <div class="fh-ui-alert fh-ui-alert-error">
-              <div class="fh-ui-alert-icon">
-                <i class="fa-solid fa-circle-xmark"></i>
-              </div>
-              <div class="fh-ui-alert-content">
-                <h4 class="fh-ui-alert-title">Error</h4>
-                <p class="fh-ui-alert-text">An error occurred during the operation.</p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="fh-ui-component-code">
-            <pre>&lt;div class="fh-ui-alert fh-ui-alert-info"&gt;
-  &lt;div class="fh-ui-alert-icon"&gt;
-    &lt;i class="fa-solid fa-circle-info"&gt;&lt;/i&gt;
-  &lt;/div&gt;
-  &lt;div class="fh-ui-alert-content"&gt;
-    &lt;h4 class="fh-ui-alert-title"&gt;Information&lt;/h4&gt;
-    &lt;p class="fh-ui-alert-text"&gt;This is an informational alert for the user.&lt;/p&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
-
-&lt;!-- Other alert types: fh-ui-alert-success, fh-ui-alert-warning, fh-ui-alert-error --&gt;</pre>
-            <button class="copy-btn" data-code-ref="alerts">Copy</button>
-          </div>
-        </div>      </section>
-      
-      <section id="navigation" class="fh-ui-component-section">
-        <h2>Navigation</h2>
-        <p class="description">Vertical navigation menu with hover and active states. Perfect for sidebars and application menus.</p>
-        
-        <div class="fh-ui-component-row">
-          <div class="fh-ui-component-demo">
-            <div class="fh-ui-navigation" style="width: 250px;">
-              <a href="#" class="fh-ui-navigation-item">
-                <span class="fh-ui-navigation-icon"><i class="fa-solid fa-house"></i></span>
-                Dashboard
-              </a>
-              <a href="#" class="fh-ui-navigation-item active">
-                <span class="fh-ui-navigation-icon"><i class="fa-solid fa-chart-line"></i></span>
-                Analytics
-              </a>
-              <a href="#" class="fh-ui-navigation-item">
-                <span class="fh-ui-navigation-icon"><i class="fa-solid fa-user"></i></span>
-                Profile
-              </a>
-              <a href="#" class="fh-ui-navigation-item">
-                <span class="fh-ui-navigation-icon"><i class="fa-solid fa-gear"></i></span>
-                Settings
-              </a>
-            </div>
-          </div>
-          
-          <div class="fh-ui-component-code">
-            <pre>&lt;div class="fh-ui-navigation"&gt;
-  &lt;a href="#" class="fh-ui-navigation-item"&gt;
-    &lt;span class="fh-ui-navigation-icon"&gt;&lt;i class="fa-solid fa-house"&gt;&lt;/i&gt;&lt;/span&gt;
-    Dashboard
-  &lt;/a&gt;
-  &lt;a href="#" class="fh-ui-navigation-item active"&gt;
-    &lt;span class="fh-ui-navigation-icon"&gt;&lt;i class="fa-solid fa-chart-line"&gt;&lt;/i&gt;&lt;/span&gt;
-    Analytics
-  &lt;/a&gt;
-  &lt;!-- Additional navigation items --&gt;
-&lt;/div&gt;</pre>
-            <button class="copy-btn" data-code-ref="navigation">Copy</button>
-          </div>
-        </div>
-      </section>
-      
-      <section id="loader" class="fh-ui-component-section">
-        <h2>Loader</h2>
-        <p class="description">CSS-first loading indicators for async operations. Includes spinners in various sizes and a full-screen overlay option.</p>
-        
-        <div class="fh-ui-component-row">
-          <div class="fh-ui-component-demo">
-            <div style="display: flex; align-items: center; gap: var(--fh-lg);">
-              <div class="fh-ui-spinner sm"></div>
-              <div class="fh-ui-spinner"></div>
-              <div class="fh-ui-spinner lg"></div>
-            </div>
-            <label for="loader-overlay-checkbox" class="fh-ui-button" style="margin-top:var(--fh-lg)">Show Loader Overlay</label>
-          </div>
-          <div class="fh-ui-component-code">
-            <pre>&lt;!-- CSS-first Spinner sizes --&gt;
-&lt;div class="fh-ui-spinner sm"&gt;&lt;/div&gt;
-&lt;div class="fh-ui-spinner"&gt;&lt;/div&gt;
-&lt;div class="fh-ui-spinner lg"&gt;&lt;/div&gt;
-&lt;div class="fh-ui-spinner xl"&gt;&lt;/div&gt;
-
-&lt;!-- Loader Overlay with auto-hiding --&gt;
-&lt;input type="checkbox" id="loader-overlay-checkbox" class="fh-ui-loader-checkbox"&gt;
-&lt;div id="fh-ui-loader-overlay"&gt;
-  &lt;div class="fh-ui-spinner xl"&gt;&lt;/div&gt;
-&lt;/div&gt;</pre>
-            <button class="copy-btn" data-code-ref="loader">Copy</button>
-          </div>
-        </div>
-          <input type="checkbox" id="loader-overlay-checkbox" class="fh-ui-loader-checkbox">        <div id="fh-ui-loader-overlay">
-          <div class="fh-ui-spinner xl"></div>
-        </div>
-      </section>
-      
-      <section id="divider" class="fh-ui-component-section">
-        <h2>Divider</h2>
-        <p class="description">Elegant dividers to separate content sections. Available in multiple styles and orientations.</p>
-        
-        <div class="fh-ui-component-row">
-          <div class="fh-ui-component-demo">
-            <h4>Standard Divider</h4>
-            <div class="fh-ui-divider"></div>
-            
-            <h4>Text Divider</h4>
-            <div class="fh-ui-divider with-text">
-              <span class="fh-ui-divider-text">Section Divider</span>
-            </div>
-            
-            <h4>Colored Dividers</h4>
-            <div style="display: flex; flex-direction: column; gap: var(--fh-md);">
-              <div class="fh-ui-divider primary"></div>
-              <div class="fh-ui-divider accent"></div>
-              <div class="fh-ui-divider glowing"></div>
-            </div>
-            
-            <h4>Vertical Divider</h4>
-            <div style="height: 100px; display: flex; align-items: center;">
-              <div>Left Content</div>
-              <div class="fh-ui-divider vertical"></div>
-              <div>Right Content</div>
-            </div>
-          </div>
-          
-          <div class="fh-ui-component-code">
-            <pre>&lt;!-- Standard Divider --&gt;
-&lt;div class="fh-ui-divider"&gt;&lt;/div&gt;
-
-&lt;!-- Text Divider --&gt;
-&lt;div class="fh-ui-divider with-text"&gt;
-  &lt;span class="fh-ui-divider-text"&gt;Section Divider&lt;/span&gt;
-&lt;/div&gt;
-
-&lt;!-- Colored Dividers --&gt;
-&lt;div class="fh-ui-divider primary"&gt;&lt;/div&gt;
-&lt;div class="fh-ui-divider accent"&gt;&lt;/div&gt;
-&lt;div class="fh-ui-divider glowing"&gt;&lt;/div&gt;
-
-&lt;!-- Vertical Divider --&gt;
-&lt;div style="height: 100px; display: flex; align-items: center;"&gt;
-  &lt;div&gt;Left Content&lt;/div&gt;
-  &lt;div class="fh-ui-divider vertical"&gt;&lt;/div&gt;
-  &lt;div&gt;Right Content&lt;/div&gt;
-&lt;/div&gt;</pre>
-            <button class="copy-btn" data-code-ref="divider">Copy</button>
-          </div>
-        </div>
-      </section>
-      
-      <section id="popup" class="fh-ui-component-section">
-        <h2>Popup</h2>
-        <p class="description">Modal popup overlay with glassmorphism effect. Use for confirmations or focused user interactions.</p>
-        
-        <div class="fh-ui-component-row">        <div class="fh-ui-component-demo">
-            <label for="demo-popup-checkbox" class="fh-ui-button">Open Popup</label>
-          </div>
-          <div class="fh-ui-component-code">
-            <pre>&lt;input type="checkbox" id="demo-popup-checkbox" class="fh-ui-popup-checkbox"&gt;
-&lt;div class="fh-ui-popup" id="demo-popup"&gt;
-  &lt;div class="fh-ui-popup-content"&gt;
-    &lt;p&gt;Your premium modal pop-up.&lt;/p&gt;
-    &lt;label for="demo-popup-checkbox" class="fh-ui-button"&gt;Close&lt;/label&gt;
-  &lt;/div&gt;
-  &lt;label for="demo-popup-checkbox" class="fh-ui-close-overlay"&gt;&lt;/label&gt;
-&lt;/div&gt;</pre>
-            <button class="copy-btn" data-code-ref="popup">Copy</button>
-          </div>
-        </div>          <input type="checkbox" id="demo-popup-checkbox" class="fh-ui-popup-checkbox">          <div class="fh-ui-popup" id="demo-popup">
-            <div class="fh-ui-popup-content">
-              <h3><i class="fa-solid fa-circle-info fa-beat-fade" style="color: #219EFF"></i> Popup</h3>
-              <p>Your premium modal pop-up with glassmorphism effect.</p>
-              <label for="demo-popup-checkbox" class="fh-ui-button">Return to Demo <i class="fa-solid fa-reply"></i></label>
-            </div>
-            <label for="demo-popup-checkbox" class="fh-ui-close-overlay"></label>
-          </div>
-      </section>
-      
-      <section id="toast" class="fh-ui-component-section">
-        <h2>Toast</h2>
-        <p class="description">Temporary notifications that appear and disappear automatically. Use for confirmations or alerts.</p>
-        
-        <div class="fh-ui-component-row">        <div class="fh-ui-component-demo">
-            <label for="demo-toast-checkbox" class="fh-ui-button">Show Toast</label>
-          </div>
-          <div class="fh-ui-component-code">
-            <pre>&lt;input type="checkbox" id="demo-toast-checkbox" class="fh-ui-toast-checkbox"&gt;
-&lt;div class="fh-ui-toast" id="demo-toast"&gt;This is a toast notification!&lt;/div&gt;</pre>
-            <button class="copy-btn" data-code-ref="toast">Copy</button>
-          </div>
-        </div>
-        
-        <input type="checkbox" id="demo-toast-checkbox" class="fh-ui-toast-checkbox">
-        <div class="fh-ui-toast" id="demo-toast"><i class="fa-solid fa-bell fa-shake"></i> This is a CSS-first toast notification with auto-hide animation!</div>
-      </section>
-      
-      <section id="dialog" class="fh-ui-component-section">
-        <h2>Dialog</h2>
-        <p class="description">Full-screen modal dialog for important interactions. Includes a centered content area with title.</p>
-        
-        <div class="fh-ui-component-row">        <div class="fh-ui-component-demo">
-            <label for="demo-dialog-checkbox" class="fh-ui-button">Open Dialog</label>
-          </div>
-          <div class="fh-ui-component-code">
-            <pre>&lt;input type="checkbox" id="demo-dialog-checkbox" class="fh-ui-dialog-checkbox"&gt;
-&lt;div class="fh-ui-dialog" id="demo-dialog"&gt;
-  &lt;div class="fh-ui-dialog-content"&gt;
-    &lt;h3&gt;Dialog Title&lt;/h3&gt;
-    &lt;p&gt;This is a dialog box with HTML and CSS.&lt;/p&gt;
-    &lt;label for="demo-dialog-checkbox" class="fh-ui-button"&gt;Close&lt;/label&gt;
-  &lt;/div&gt;
-  &lt;label for="demo-dialog-checkbox" class="fh-ui-close-overlay"&gt;&lt;/label&gt;
-&lt;/div&gt;</pre>
-            <button class="copy-btn" data-code-ref="dialog">Copy</button>
-          </div>
-        </div>          <input type="checkbox" id="demo-dialog-checkbox" class="fh-ui-dialog-checkbox">          <div class="fh-ui-dialog" id="demo-dialog">
-            <div class="fh-ui-dialog-content">
-              <h3><i class="fa-solid fa-circle-exclamation fa-beat-fade" style="color: #219EFF"></i> Dialog Box</h3>
-              <p>This is a full-screen modal dialog that uses only pure CSS techniques. No JavaScript is needed for this interaction.</p>
-              <label for="demo-dialog-checkbox" class="fh-ui-button">Return to Demo <i class="fa-solid fa-reply"></i></label>
-            </div>
-            <label for="demo-dialog-checkbox" class="fh-ui-close-overlay"></label>
-          </div>
       </section>
 
-      <footer class="fh-ui-footer" id="footer">
-        <div class="footer-content">
-          <div class="footer-logo">
-            <h3>Fathead UI</h3>
-            <p>Pure CSS Framework</p>
+      <!-- 2. Surfaces, Timeline, Stepper & Data Display -->
+      <section class="fh-ui-card" id="surfaces">
+        <h2>2. Surfaces, Timeline, Stepper &amp; Tables</h2>
+        <p class="fh-ui-text-muted fh-ui-m-2">New in v0.3: <span class="fh-ui-code">.fh-ui-stepper</span>, <span class="fh-ui-code">.fh-ui-timeline</span>, and <span class="fh-ui-code">@container</span> responsive adaptation on cards and description lists.</p>
+
+        <ol class="fh-ui-stepper" aria-label="Compliance workflow steps">
+          <li class="fh-ui-step done">Upload Lockfile</li>
+          <li class="fh-ui-step done">OSV + KEV Audit</li>
+          <li class="fh-ui-step current">VEX Triage</li>
+          <li class="fh-ui-step">Export CRA Bundle</li>
+        </ol>
+
+        <div class="fh-ui-split">
+          <div>
+            <h3>Audit Timeline</h3>
+            <ol class="fh-ui-timeline fh-ui-m-2">
+              <li class="fh-ui-timeline-item">
+                <span class="fh-ui-timeline-dot success"></span>
+                <time class="fh-ui-timeline-time">Today · 13:05 UTC</time>
+                <strong>Ruby 4.0.10 verified clean</strong>
+                <p class="fh-ui-text-muted">108 unit tests passed; 0 Brakeman warnings.</p>
+              </li>
+              <li class="fh-ui-timeline-item">
+                <span class="fh-ui-timeline-dot warning"></span>
+                <time class="fh-ui-timeline-time">Yesterday · 18:40 UTC</time>
+                <strong>Patroller flagged PT102 on mcp.json</strong>
+                <p class="fh-ui-text-muted">Scoped filesystem mount from <code>/</code> to <code>./workspace</code>.</p>
+              </li>
+              <li class="fh-ui-timeline-item">
+                <span class="fh-ui-timeline-dot"></span>
+                <time class="fh-ui-timeline-time">Dec 19 · 09:15 UTC</time>
+                <strong>FatheadUI v0.3 branch opened</strong>
+              </li>
+            </ol>
           </div>
-          <div class="footer-links">
-            <h4>Explore</h4>
-            <a href="/">Home</a>
-            <a href="components.html">Components</a>
-            <a href="documentation.html">Documentation</a>
-          </div>
-          <div class="footer-links">
-            <h4>Follow</h4>
-            <a href="https://github.com/daveymason/fathead-ui" target="_blank"><i class="fab fa-github fa-bounce"></i> GitHub</a>
-            <a href="https://fatheadsolutions.com" target="_blank"><i class="fas fa-globe fa-spin-pulse"></i> Website</a>
-            <a href="documentation.html"><i class="fas fa-book fa-flip"></i> Docs</a>
+
+          <div>
+            <h3>Callout &amp; Data Table</h3>
+            <div class="fh-ui-callout fh-ui-m-2">
+              <strong>Live Primary Tint</strong> — Notice how this callout and the table header below adopt your chosen <span class="fh-ui-code">--fh-primary</span> color automatically.
+            </div>
+            <div class="fh-ui-table-responsive">
+              <table class="fh-ui-table fh-ui-table-hover fh-ui-table-compact">
+                <thead><tr><th>Rule</th><th>Severity</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="fh-ui-code">PT001</span></td><td><span class="fh-ui-badge fh-ui-badge-critical">Critical</span></td><td>Enforced</td></tr>
+                  <tr><td><span class="fh-ui-code">PT102</span></td><td><span class="fh-ui-badge fh-ui-badge-high">High</span></td><td>Enforced</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
-        <div class="footer-bottom">
-          <p>&copy; 2026 Fathead UI. Built with pure CSS. Minimal JavaScript for copy functionality.</p>
+      </section>
+
+      <!-- 3. Buttons, Chips, Segmented & States Row -->
+      <section class="fh-ui-card" id="controls">
+        <h2>3. Buttons, Chips &amp; Badges</h2>
+        <div class="fh-ui-flex fh-ui-flex-wrap fh-ui-items-center fh-ui-gap-sm fh-ui-m-2">
+          <button type="button" class="fh-ui-button fh-ui-button-sm">Primary</button>
+          <button type="button" class="fh-ui-button fh-ui-button-sm secondary">Secondary</button>
+          <button type="button" class="fh-ui-button fh-ui-button-sm success">Success</button>
+          <button type="button" class="fh-ui-button fh-ui-button-sm error">Error</button>
+          <button type="button" class="fh-ui-button fh-ui-button-sm ghost">Ghost</button>
+          <button type="button" class="fh-ui-button fh-ui-button-sm" disabled>Disabled</button>
         </div>
-      </footer>
+
+        <div class="fh-ui-flex fh-ui-flex-wrap fh-ui-items-center fh-ui-gap-md fh-ui-m-2">
+          <div class="fh-ui-button-group" role="group" aria-label="Export actions">
+            <button type="button" class="fh-ui-button fh-ui-button-sm">SARIF</button>
+            <button type="button" class="fh-ui-button fh-ui-button-sm ghost">GitLab</button>
+            <button type="button" class="fh-ui-button fh-ui-button-sm ghost">CycloneDX</button>
+          </div>
+          <div class="fh-ui-segmented" role="radiogroup" aria-label="View mode">
+            <label><input type="radio" name="ex-view" checked /> Findings</label>
+            <label><input type="radio" name="ex-view" /> Raw JSON</label>
+          </div>
+          <div class="fh-ui-flex fh-ui-gap-xs fh-ui-flex-wrap">
+            <label class="fh-ui-chip"><input type="checkbox" checked /> KEV</label>
+            <label class="fh-ui-chip"><input type="checkbox" /> Fix Ready</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Forms, :user-invalid, Code Editor & Compact Dropzone -->
+      <section class="fh-ui-card" id="forms">
+        <h2>4. Forms, :user-invalid &amp; Code Editor</h2>
+        <form novalidate class="fh-ui-split fh-ui-m-2">
+          <div>
+            <div class="fh-ui-form-group">
+              <label for="ex-email" class="fh-ui-form-label">Security Contact Email</label>
+              <input id="ex-email" type="email" required class="fh-ui-input" placeholder="security@company.eu" />
+              <div class="fh-ui-form-error">Enter a valid email address (e.g. security@company.eu).</div>
+            </div>
+            <label class="fh-ui-dropzone fh-ui-dropzone-sm">
+              <span>📄 Compact dropzone (<span class="fh-ui-code">.fh-ui-dropzone-sm</span>) — drop a lockfile or config</span>
+            </label>
+          </div>
+          <div class="fh-ui-form-group">
+            <label for="ex-code" class="fh-ui-form-label">Code Textarea (<span class="fh-ui-code">.fh-ui-textarea-code</span>)</label>
+            <textarea id="ex-code" class="fh-ui-textarea fh-ui-textarea-code" rows="4">{ "mcpServers": { "fs": { "args": ["./workspace"] } } }</textarea>
+          </div>
+        </form>
+      </section>
+
+      <!-- 5. Feedback, Native <meter> & Popover Toast Stack -->
+      <section class="fh-ui-card" id="feedback">
+        <h2>5. Alerts, Native &lt;meter&gt; &amp; Toast Stack</h2>
+        <div class="fh-ui-alert fh-ui-alert-info">
+          <span class="fh-ui-alert-icon">ℹ️</span>
+          <div class="fh-ui-alert-content">
+            <p class="fh-ui-alert-title">Dynamic Color-Mix Alert</p>
+            <p class="fh-ui-alert-text">Adjust the Primary color picker above and watch this alert's border, background tint, and hover shadow adapt automatically.</p>
+          </div>
+        </div>
+
+        <div class="fh-ui-split fh-ui-m-2">
+          <div>
+            <p class="fh-ui-form-label">CRA Readiness Score (Optimum — 92%)</p>
+            <meter class="fh-ui-meter fh-ui-meter-lg" min="0" max="100" low="40" high="80" optimum="95" value="92">92%</meter>
+            <p class="fh-ui-form-label fh-ui-m-2">Remediation Coverage (Warning — 58%)</p>
+            <meter class="fh-ui-meter" min="0" max="100" low="40" high="80" optimum="95" value="58">58%</meter>
+            <p class="fh-ui-form-label fh-ui-m-2">Critical Exposure (Low — 22%)</p>
+            <meter class="fh-ui-meter" min="0" max="100" low="40" high="80" optimum="95" value="22">22%</meter>
+          </div>
+          <div class="fh-ui-flex fh-ui-flex-wrap fh-ui-items-center fh-ui-gap-sm">
+            <button type="button" class="fh-ui-button fh-ui-button-sm" popovertarget="ex-toast" popovertargetaction="show">Show Manual Popover Toast</button>
+            <button type="button" class="fh-ui-button fh-ui-button-sm ghost" popovertarget="ex-toast" popovertargetaction="hide">Dismiss Toast</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Zero-JS Interactive (Tabs, Accordion, Anchored Popover, Native Dialog) -->
+      <section class="fh-ui-card" id="interactive">
+        <h2>6. Zero-JS Interactive Components</h2>
+
+        <div class="fh-ui-tabs fh-ui-m-2">
+          <input type="radio" name="ex-tabs" id="ex-t1" class="fh-ui-css-tab-input" checked />
+          <input type="radio" name="ex-tabs" id="ex-t2" class="fh-ui-css-tab-input" />
+          <div class="fh-ui-tabs-nav" role="tablist">
+            <label for="ex-t1" class="fh-ui-tab-item">Exclusive Accordion</label>
+            <label for="ex-t2" class="fh-ui-tab-item">Dialogs &amp; Anchored Popover</label>
+          </div>
+          <div class="fh-ui-tabs-content">
+            <div class="fh-ui-tab-pane">
+              <div class="fh-ui-accordion">
+                <details name="ex-acc" open>
+                  <summary>Zero-JS Single-Open Accordion</summary>
+                  <p>Uses native <code>&lt;details name="ex-acc"&gt;</code> and <code>::details-content</code> smooth transitions.</p>
+                </details>
+                <details name="ex-acc">
+                  <summary>How does Anchor Positioning fall back in Firefox?</summary>
+                  <p><code>inset: auto</code> and <code>position-area</code> are strictly gated inside <code>@supports (position-area: block-end)</code> so browsers without anchor positioning keep centered user-agent popover placement.</p>
+                </details>
+              </div>
+            </div>
+            <div class="fh-ui-tab-pane">
+              <div class="fh-ui-flex fh-ui-flex-wrap fh-ui-gap-sm">
+                <button type="button" class="fh-ui-button fh-ui-button-sm" id="open-dialog-btn">Open Native &lt;dialog&gt;</button>
+                <button type="button" class="fh-ui-button fh-ui-button-sm ghost" popovertarget="anchored-actions">Anchored Action Panel ▾</button>
+                <div id="anchored-actions" popover="auto" class="fh-ui-dropdown-menu">
+                  <button type="button" class="fh-ui-dropdown-item" style="width:100%;text-align:start;border:0;background:none;cursor:pointer;" popovertarget="anchored-actions" popovertargetaction="hide">Export SARIF v2.1.0</button>
+                  <button type="button" class="fh-ui-dropdown-item" style="width:100%;text-align:start;border:0;background:none;cursor:pointer;" popovertarget="anchored-actions" popovertargetaction="hide">Export GitLab JSON</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Optional Marketing Add-On -->
+      <section class="fh-ui-card" id="marketing">
+        <h2>7. Optional Marketing Add-On (<span class="fh-ui-code">fathead-ui/marketing.css</span>)</h2>
+        <p class="fh-ui-text-muted fh-ui-m-2">Kept strictly outside the core bundle (~0.9 KB gzipped separately) for landing pages, docs homepages, and pricing tables.</p>
+        <div class="fh-ui-pricing-grid">
+          <div class="fh-ui-pricing-card">
+            <h3>Community</h3>
+            <div class="fh-ui-price">$0 <small>/ forever</small></div>
+            <ul class="fh-ui-pricing-features">
+              <li>MIT Licensed Core CSS</li>
+              <li>Zero JS / Strict CSP Ready</li>
+              <li>SHA-384 SRI Manifest</li>
+            </ul>
+            <a href="#foundations" class="fh-ui-button fh-ui-button-sm ghost">Get Started</a>
+          </div>
+          <div class="fh-ui-pricing-card fh-ui-pricing-featured">
+            <span class="fh-ui-badge primary" style="align-self:flex-start;">Recommended</span>
+            <h3>Enterprise Stack</h3>
+            <div class="fh-ui-price">10 KB <small>/ gzipped</small></div>
+            <ul class="fh-ui-pricing-features">
+              <li>100% color-mix() White-Labeling</li>
+              <li>Container Queries + RTL Logical CSS</li>
+              <li>Rails 8, HTMX, Go &amp; WASM Ready</li>
+            </ul>
+            <a href="#foundations" class="fh-ui-button fh-ui-button-sm">Copy SRI Link</a>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
-  <a href="/" class="floating-link">Back to Home</a>
-  <!-- All component functionality implemented with pure CSS solutions -->
-  <!-- Only minimal JS used for copy buttons -->
-  
-  <!-- Required minimal JS for copy functionality, form enhancements, and theme switching -->
-  <script src="./demo/form-controls.js"></script>
+  <!-- Native <dialog> with @starting-style -->
+  <dialog id="ex-dialog" class="fh-ui-dialog" aria-labelledby="ex-dialog-title">
+    <h3 id="ex-dialog-title">Native &lt;dialog&gt; with @starting-style</h3>
+    <p class="fh-ui-text-muted">Smooth top-layer entry/exit via <code>@starting-style</code>, <code>overlay</code>, and <code>transition-behavior: allow-discrete</code>. Press <kbd>Esc</kbd> to dismiss.</p>
+    <div class="popup-button-container">
+      <button type="button" class="fh-ui-button fh-ui-button-sm" id="close-dialog-btn">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Native popover="manual" Toast -->
+  <div role="region" aria-label="Notifications">
+    <div id="ex-toast" popover="manual" class="fh-ui-toast-item success">
+      <span>✅ Saved! (Native <code>popover="manual"</code> toast)</span>
+      <button type="button" class="fh-ui-button fh-ui-button-sm ghost" popovertarget="ex-toast" popovertargetaction="hide" aria-label="Close notification">✕</button>
+    </div>
+  </div>
+
   <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      // Theme switcher persistence
-      const themeToggle = document.getElementById('theme-toggle');
-      const body = document.querySelector('body');
-      
-      // Load saved theme preference
-      const savedTheme = localStorage.getItem('fathead-theme');
-      if (savedTheme) {
-        body.setAttribute('data-theme', savedTheme);
-        themeToggle.checked = (savedTheme === 'dark');
-      }
-      
-      // Toggle theme and save preference
-      themeToggle.addEventListener('change', () => {
-        const newTheme = themeToggle.checked ? 'dark' : 'light';
-        body.setAttribute('data-theme', newTheme);
-        localStorage.setItem('fathead-theme', newTheme);
-      });
-      
-      // Copy button functionality
-      const copyButtons = document.querySelectorAll('.copy-btn');
-      
-      copyButtons.forEach(button => {
-        button.addEventListener('click', async function() {
-          // Handle different container types for copy buttons
-          let textToCopy;
-          
-          // Find the parent component code container
-          const container = this.closest('.fh-ui-component-code') || this.closest('.code-snippet');
-          
-          if (container) {
-            const preElement = container.querySelector('pre');
-            if (preElement) {
-              textToCopy = preElement.textContent;
-            }
-          }
-          
-          if (!textToCopy) {
-            console.error('No content found to copy');
-            return;
-          }
-          
-          try {
-            // Use modern Clipboard API if available
-            if (navigator.clipboard) {
-              await navigator.clipboard.writeText(textToCopy);
-            } else {
-              // Fallback to older method
-              const textarea = document.createElement('textarea');
-              textarea.value = textToCopy;
-              textarea.setAttribute('readonly', '');
-              textarea.style.position = 'absolute';
-              textarea.style.left = '-9999px';
-              document.body.appendChild(textarea);
-              textarea.select();
-              document.execCommand('copy');
-              document.body.removeChild(textarea);
-            }
-            
-            // Visual feedback through CSS
-            button.classList.add('copied');
-            
-            // Show a tooltip
-            const tooltip = document.createElement('div');
-            tooltip.className = 'fh-ui-tooltip';
-            tooltip.textContent = 'Copied!';
-            button.appendChild(tooltip);
-            
-            // Remove the tooltip after animation
-            setTimeout(() => {
-              button.classList.remove('copied');
-              if (tooltip.parentNode) {
-                tooltip.parentNode.removeChild(tooltip);
-              }
-            }, 2000);
-          } catch (err) {
-            console.error('Failed to copy: ', err);
-          }
-        });
-      });
+    const body = document.body;
+    const themeBtn = document.getElementById("theme-toggle");
+    themeBtn.addEventListener("click", () => {
+      const next = body.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      body.setAttribute("data-theme", next);
+      themeBtn.textContent = next === "dark" ? "☀️ Light" : "🌙 Dark";
     });
+
+    const picker = document.getElementById("primary-picker");
+    function applyPrimary(hex) {
+      document.documentElement.style.setProperty("--fh-primary", hex);
+      picker.value = hex;
+    }
+    picker.addEventListener("input", (e) => applyPrimary(e.target.value));
+    for (const sw of document.querySelectorAll(".ex-swatch")) {
+      sw.addEventListener("click", () => applyPrimary(sw.dataset.color));
+    }
+
+    document.getElementById("flat-toggle").addEventListener("change", (e) => {
+      body.classList.toggle("fh-ui-flat", e.target.checked);
+    });
+
+    const dlg = document.getElementById("ex-dialog");
+    document.getElementById("open-dialog-btn").addEventListener("click", () => dlg.showModal());
+    document.getElementById("close-dialog-btn").addEventListener("click", () => dlg.close());
+
+    for (const btn of document.querySelectorAll("[data-copy]")) {
+      btn.addEventListener("click", async () => {
+        const target = document.getElementById(btn.dataset.copy);
+        if (!target) return;
+        try {
+          await navigator.clipboard.writeText(target.textContent);
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = "Copy"; }, 1600);
+        } catch {}
+      });
+    }
+
+    fetch("./dist/sri.json")
+      .then((r) => r.json())
+      .then((data) => {
+        const core = data.files["dist/fathead-ui.min.css"];
+        const mkt = data.files["dist/marketing.min.css"];
+        const kb = (n) => `${(n / 1024).toFixed(2)} KB`;
+        document.getElementById("stat-core-gz").textContent = kb(core.gzipBytes);
+        if (mkt) document.getElementById("stat-mkt-gz").textContent = kb(mkt.gzipBytes);
+        document.getElementById("bundle-badge").textContent = `v${data.version} · ${kb(core.gzipBytes)} gzip`;
+        const ver = data.version;
+        document.getElementById("sri-snippet").textContent =
+          `<link rel="stylesheet"\n  href="https://cdn.jsdelivr.net/npm/fathead-ui@${ver}/dist/fathead-ui.min.css"\n  integrity="${core.sri}"\n  crossorigin="anonymous" />`;
+      })
+      .catch(() => {
+        document.getElementById("bundle-badge").textContent = "Serve via HTTP for live SRI";
+      });
   </script>
 </body>
 </html>

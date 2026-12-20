@@ -3,6 +3,7 @@
      while the user explores internal elements. Use .fh-ui-card-interactive or
      a.fh-ui-card for clickable cards that should lift. */
   .fh-ui-card {
+    width: 100%;
     background: var(--fh-glass-bg);
     border: 1px solid var(--fh-glass-border);
     border-inline-start: 4px solid var(--fh-primary);
