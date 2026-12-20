@@ -91,6 +91,22 @@
     margin: var(--fh-xl) 0;
   }
 
+  .fh-ui-wave-divider {
+    height: 24px;
+    margin: var(--fh-lg) 0;
+    background: radial-gradient(circle at 50% 100%, rgba(var(--fh-primary-rgb), 0.16), transparent 70%);
+    border-bottom: 1px solid var(--fh-glass-border);
+  }
+
+  .fh-ui-sidebar {
+    width: var(--fh-sidebar-width);
+    flex-shrink: 0;
+    background: var(--fh-surface);
+    border: 1px solid var(--fh-glass-border);
+    border-radius: var(--fh-radius);
+    padding: var(--fh-md);
+  }
+
   .fh-ui-footer {
     text-align: center;
     padding: var(--fh-lg) var(--fh-md);

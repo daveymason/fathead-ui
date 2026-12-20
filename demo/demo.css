@@ -655,7 +655,7 @@
   border-left: 4px solid var(--fh-accent);
   border-radius: var(--fh-radius);
   backdrop-filter: blur(var(--fh-glass-blur));
-  box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 15px var(--fh-glow);
+  box-shadow: var(--fh-shadow-card);
   padding: var(--fh-xl);
   margin: var(--fh-md);
   min-width: 320px;

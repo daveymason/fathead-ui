@@ -21,7 +21,7 @@
   .fh-ui-form-help.valid { color: var(--fh-success); }
   .fh-ui-form-help.error { color: var(--fh-error); }
 
-  :where(.fh-ui-input, .fh-ui-textarea, .fh-ui-select) {
+  :where(.fh-ui-input, .fh-ui-form-input, .fh-ui-textarea, .fh-ui-select) {
     width: 100%;
     padding: var(--fh-sm) var(--fh-md);
     font-family: inherit;
@@ -34,22 +34,39 @@
     transition: border-color var(--fh-transition-fast), box-shadow var(--fh-transition-fast), background-color var(--fh-transition-fast);
   }
 
-  :where(.fh-ui-input, .fh-ui-textarea, .fh-ui-select)::placeholder {
+  :where(.fh-ui-input, .fh-ui-form-input, .fh-ui-textarea, .fh-ui-select)::placeholder {
     color: var(--fh-placeholder);
   }
 
-  :where(.fh-ui-input, .fh-ui-textarea, .fh-ui-select):hover:not(:disabled) {
+  :where(.fh-ui-input, .fh-ui-form-input, .fh-ui-textarea, .fh-ui-select):hover:not(:disabled) {
     border-color: rgba(var(--fh-primary-rgb), 0.45);
   }
 
-  :where(.fh-ui-input, .fh-ui-textarea, .fh-ui-select):focus {
+  :where(.fh-ui-input, .fh-ui-form-input, .fh-ui-textarea, .fh-ui-select):focus {
     outline: none;
     border-color: var(--fh-primary);
     box-shadow: 0 0 0 3px var(--fh-glow);
   }
 
-  :where(.fh-ui-input, .fh-ui-textarea, .fh-ui-select).valid   { border-color: var(--fh-success); }
-  :where(.fh-ui-input, .fh-ui-textarea, .fh-ui-select).invalid { border-color: var(--fh-error); }
+  :where(.fh-ui-input, .fh-ui-form-input, .fh-ui-textarea, .fh-ui-select).valid   { border-color: var(--fh-success); }
+  :where(.fh-ui-input, .fh-ui-form-input, .fh-ui-textarea, .fh-ui-select).invalid { border-color: var(--fh-error); }
+
+  /* Floating label group */
+  .fh-ui-form-floating {
+    position: relative;
+  }
+  .fh-ui-form-floating > .fh-ui-input {
+    padding-top: 1.35rem;
+    padding-bottom: 0.45rem;
+  }
+  .fh-ui-form-floating > label {
+    position: absolute;
+    top: 0.45rem;
+    left: var(--fh-md);
+    font-size: 0.75rem;
+    color: var(--fh-text-tertiary);
+    pointer-events: none;
+  }
 
   .fh-ui-textarea { min-height: 110px; resize: vertical; }
 
@@ -65,7 +82,22 @@
   .fh-ui-input-combo {
     display: flex;
     align-items: stretch;
-    gap: var(--fh-xs);
+    gap: 0;
+  }
+  .fh-ui-input-combo-text {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 var(--fh-sm);
+    font-size: 0.88rem;
+    color: var(--fh-text-secondary);
+    background: var(--fh-glass-hover);
+    border: 1px solid var(--fh-glass-border);
+    border-right: 0;
+    border-radius: var(--fh-radius) 0 0 var(--fh-radius);
+    white-space: nowrap;
+  }
+  .fh-ui-input-combo .fh-ui-input {
+    border-radius: 0 var(--fh-radius) var(--fh-radius) 0;
   }
 
   .fh-ui-input-icon { position: relative; }
@@ -98,6 +130,52 @@
     gap: var(--fh-xs);
     cursor: pointer;
     user-select: none;
+  }
+
+  /* Optional custom checkbox & radio marks */
+  .fh-ui-checkbox:has(> .fh-ui-checkbox-mark) input[type="checkbox"],
+  .fh-ui-radio:has(> .fh-ui-radio-mark) input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .fh-ui-checkbox-mark,
+  .fh-ui-radio-mark {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--fh-glass-border);
+    background: var(--fh-surface);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: border-color var(--fh-transition-fast), background-color var(--fh-transition-fast);
+  }
+  .fh-ui-checkbox-mark { border-radius: 5px; }
+  .fh-ui-radio-mark    { border-radius: 50%; }
+  .fh-ui-checkbox input:checked + .fh-ui-checkbox-mark {
+    background: var(--fh-primary);
+    border-color: var(--fh-primary);
+  }
+  .fh-ui-checkbox input:checked + .fh-ui-checkbox-mark::after {
+    content: "";
+    width: 5px;
+    height: 9px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    margin-bottom: 2px;
+  }
+  .fh-ui-radio input:checked + .fh-ui-radio-mark {
+    border-color: var(--fh-primary);
+  }
+  .fh-ui-radio input:checked + .fh-ui-radio-mark::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--fh-primary);
   }
 
   .fh-ui-switch-input { position: absolute; opacity: 0; width: 1px; height: 1px; }

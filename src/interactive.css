@@ -68,6 +68,39 @@
     display: block;
   }
 
+  /* Zero-JS horizontal tabs (1–6 tabs) via :has() — drop .fh-ui-css-tab-input
+     radios before .fh-ui-tabs-nav + .fh-ui-tabs-content with zero custom IDs. */
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(1):checked) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(1),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(2):checked) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(2),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(3):checked) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(3),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(4):checked) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(4),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(5):checked) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(5),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(6):checked) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(6) {
+    background: var(--fh-surface);
+    color: var(--fh-primary);
+    border-color: var(--fh-glass-border);
+    font-weight: 600;
+  }
+
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(1):checked) > .fh-ui-tabs-content > .fh-ui-tab-pane:nth-of-type(1),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(2):checked) > .fh-ui-tabs-content > .fh-ui-tab-pane:nth-of-type(2),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(3):checked) > .fh-ui-tabs-content > .fh-ui-tab-pane:nth-of-type(3),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(4):checked) > .fh-ui-tabs-content > .fh-ui-tab-pane:nth-of-type(4),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(5):checked) > .fh-ui-tabs-content > .fh-ui-tab-pane:nth-of-type(5),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(6):checked) > .fh-ui-tabs-content > .fh-ui-tab-pane:nth-of-type(6) {
+    display: block;
+  }
+
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(1):focus-visible) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(1),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(2):focus-visible) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(2),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(3):focus-visible) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(3),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(4):focus-visible) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(4),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(5):focus-visible) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(5),
+  .fh-ui-tabs:has(> .fh-ui-css-tab-input:nth-of-type(6):focus-visible) > .fh-ui-tabs-nav > .fh-ui-tab-item:nth-of-type(6) {
+    outline: 2px solid var(--fh-primary);
+    outline-offset: 2px;
+  }
+
   .fh-ui-tabs-vertical { display: flex; gap: var(--fh-md); }
   .fh-ui-tabs-vertical .fh-ui-tabs-nav { flex-direction: column; border-bottom: 0; border-right: 1px solid var(--fh-glass-border); padding-right: var(--fh-xs); }
   .fh-ui-tabs-vertical .fh-ui-tabs-content { flex: 1; }
@@ -145,12 +178,57 @@
   }
 
   /* =========================
-     Dropdowns (JS + CSS-Only unified)
+     Dropdowns & Native Disclosures (JS + CSS-Only + <details>)
      ========================= */
   .fh-ui-dropdown,
-  .fh-ui-css-dropdown {
+  .fh-ui-css-dropdown,
+  .fh-ui-disclosure {
     position: relative;
     display: inline-block;
+  }
+
+  .fh-ui-dropdown-toggle,
+  .fh-ui-css-dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fh-xs);
+    padding: var(--fh-xs) var(--fh-md);
+    border-radius: var(--fh-radius);
+    background: var(--fh-primary);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    box-shadow: var(--fh-shadow-sm);
+    transition: transform var(--fh-transition-fast), box-shadow var(--fh-transition-fast), filter var(--fh-transition-fast);
+  }
+  .fh-ui-dropdown-toggle:hover,
+  .fh-ui-css-dropdown-toggle:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px var(--fh-glow);
+  }
+  .fh-ui-css-dropdown-checkbox:focus-visible + .fh-ui-css-dropdown-toggle {
+    outline: 2px solid var(--fh-primary);
+    outline-offset: 2px;
+  }
+
+  .fh-ui-disclosure > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  .fh-ui-disclosure > summary::-webkit-details-marker { display: none; }
+  .fh-ui-disclosure-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: min(360px, 90vw);
+    z-index: 120;
+    margin-bottom: 0;
+  }
+  .fh-ui-disclosure-right .fh-ui-disclosure-panel {
+    left: auto;
+    right: 0;
   }
 
   .fh-ui-dropdown-menu,
@@ -261,6 +339,30 @@
     display: flex;
     justify-content: flex-end;
     gap: var(--fh-xs);
+  }
+
+  /* Native <dialog class="fh-ui-dialog"> support (Esc-to-close + top-layer) */
+  dialog.fh-ui-dialog {
+    display: none;
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: var(--fh-lg);
+    min-width: min(320px, 92vw);
+    max-width: min(640px, 92vw);
+    max-height: 85vh;
+    overflow: auto;
+    background: var(--fh-surface);
+    color: var(--fh-text);
+    border: 1px solid var(--fh-glass-border);
+    border-left: 4px solid var(--fh-primary);
+    border-radius: var(--fh-radius);
+    box-shadow: var(--fh-shadow-overlay);
+  }
+  dialog.fh-ui-dialog[open] { display: block; }
+  dialog.fh-ui-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(4px);
   }
 
   @media (prefers-reduced-motion: no-preference) {

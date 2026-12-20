@@ -126,6 +126,16 @@
     opacity: 0.75;
   }
 
+  /* Inline code pill */
+  .fh-ui-code {
+    font-family: var(--fh-font-mono);
+    font-size: 0.9em;
+    background: rgba(var(--fh-primary-rgb), 0.12);
+    color: var(--fh-text);
+    padding: 0.08em 0.42em;
+    border-radius: 6px;
+  }
+
   /* Prose wrapper for rendered markdown / rich content */
   .fh-ui-prose :where(p) { margin-bottom: 0.65em; }
   .fh-ui-prose :where(p:last-child) { margin-bottom: 0; }

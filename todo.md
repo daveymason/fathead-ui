@@ -33,14 +33,16 @@
 
 ## 4. Dashboard Components & Demo Cleanup — Completed ✅
 
-- [x] **Shipped dashboard essentials natively:** `.fh-ui-button-sm`, `.fh-ui-input-sm`, `.fh-ui-select-sm`, semantic severity badges (`.fh-ui-badge-critical/-high/-medium/-low`), `.fh-ui-stat` KPI tiles, `.fh-ui-dropzone`, `.fh-ui-empty`.
+- [x] **Shipped dashboard essentials natively:** `.fh-ui-button-sm`, `.fh-ui-input-sm`, `.fh-ui-select-sm`, semantic severity badges (`.fh-ui-badge-critical/-high/-medium/-low`), `.fh-ui-stat` KPI tiles, `.fh-ui-dropzone`, `.fh-ui-empty`, `.fh-ui-callout`, `.fh-ui-code`, `.fh-ui-disclosure`, native `dialog.fh-ui-dialog`, and zero-JS horizontal tabs (1–6 tabs via `:has()`).
+- [x] **Restored 100% of demo & documented classes:** Zero missing `.fh-ui-*` classes across `index.html`, `components.html`, `documentation.html`, and `ruby-dog`.
+- [x] **Compressed oversized assets:** `logo.png` (1.25 MB → 34 KB) and `favicon.ico` (1.25 MB → 15 KB, proper 16/32/48px multi-size ICO).
+- [x] **A11y & Theme Polish:** Added `<meta name="color-scheme" content="light dark">`, adaptive `scrollbar-color`, and `@media (forced-colors: active)` border safeguards; updated `available-html-elements.md`.
 - [x] **Cleaned demo pages:** Removed broken `<script src="./components.js">` 404 from `documentation.html`, deleted dead ~170-line inline AI chat prompt from `index.html`, updated HTML `<link>` tags to `./fathead-ui.css` + `./demo/demo.css`.
 
 ---
 
 ## 5. Remaining Follow-Ups for v0.3
 
-- [ ] **Compress 1.25 MB `favicon.ico` & `logo.png`** (currently ~2.5 MB combined; shrink to ≤ 40 KB PNG + ≤ 15 KB ICO/SVG).
 - [ ] **Adopt Popover API + Anchor Positioning** for dropdowns & tooltips (with progressive fallback per Modern Web Guidance).
 - [ ] **Add visual regression & axe-core contrast CI checks** across `index.html`, `components.html`, and `documentation.html` in both light and dark themes.
 - [ ] **Publish tag `v0.2.0` & npm package** once visual review of demo pages looks good.

@@ -116,4 +116,19 @@
       color-scheme: light;
     }
   }
+
+  /* Adaptive scrollbars (progressive enhancement) */
+  @supports (scrollbar-color: auto) {
+    .fh-ui {
+      scrollbar-color: var(--fh-text-tertiary) transparent;
+      scrollbar-width: thin;
+    }
+  }
+
+  /* High-contrast / Windows Forced Colors safeguard */
+  @media (forced-colors: active) {
+    :where(.fh-ui-card, .fh-ui-alert, .fh-ui-button, .fh-ui-badge, .fh-ui-stat, .fh-ui-callout, .fh-ui-dialog-content) {
+      border: 1px solid CanvasText;
+    }
+  }
 }

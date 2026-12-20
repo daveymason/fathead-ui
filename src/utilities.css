@@ -5,6 +5,26 @@
     --fh-bg-blur: 0px;
   }
 
+  /* Compact utility helpers (documented in documentation.html) */
+  .fh-ui-text-center  { text-align: center; }
+  .fh-ui-text-primary { color: var(--fh-primary); }
+  .fh-ui-text-accent  { color: var(--fh-accent); }
+  .fh-ui-flex         { display: flex; }
+  .fh-ui-gap-sm       { gap: var(--fh-sm); }
+  .fh-ui-m-1 { margin: var(--fh-xs); }
+  .fh-ui-m-2 { margin: var(--fh-sm); }
+  .fh-ui-m-3 { margin: var(--fh-md); }
+  .fh-ui-m-4 { margin: var(--fh-lg); }
+  .fh-ui-m-5 { margin: var(--fh-xl); }
+  .fh-ui-p-1 { padding: var(--fh-xs); }
+  .fh-ui-p-2 { padding: var(--fh-sm); }
+  .fh-ui-p-3 { padding: var(--fh-md); }
+  .fh-ui-p-4 { padding: var(--fh-lg); }
+  .fh-ui-p-5 { padding: var(--fh-xl); }
+  .fh-ui-shadow { box-shadow: var(--fh-shadow-card); }
+  .fh-ui-glow   { box-shadow: 0 0 16px var(--fh-glow); }
+  .fh-ui-blur   { backdrop-filter: blur(var(--fh-glass-blur)); }
+
   /* Opt-in entrance animation (never fires unconditionally on live dashboards) */
   @media (prefers-reduced-motion: no-preference) {
     [data-animate="fade"]  { animation: fh-fade-in 320ms ease-out; }

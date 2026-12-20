@@ -99,6 +99,47 @@
     margin-top: 2px;
   }
 
+  /* Callout block — left-accented container with localized subtle hover */
+  .fh-ui-callout {
+    border: 1px solid rgba(var(--fh-primary-rgb), 0.18);
+    border-left: 3px solid var(--fh-primary);
+    border-radius: 0 var(--fh-radius) var(--fh-radius) 0;
+    padding: var(--fh-sm) var(--fh-md);
+    margin-bottom: var(--fh-sm);
+    background: rgba(var(--fh-primary-rgb), 0.05);
+    transition: transform var(--fh-transition-fast), box-shadow var(--fh-transition-fast), border-color var(--fh-transition-fast), background-color var(--fh-transition-fast);
+  }
+  .fh-ui-callout:hover {
+    transform: translateY(-1px);
+    border-color: rgba(var(--fh-primary-rgb), 0.38);
+    background: rgba(var(--fh-primary-rgb), 0.08);
+    box-shadow: var(--fh-shadow-hover);
+  }
+  .fh-ui-callout.secondary {
+    border-color: rgba(var(--fh-secondary-rgb), 0.18);
+    border-left-color: var(--fh-secondary);
+    background: rgba(var(--fh-secondary-rgb), 0.05);
+  }
+  .fh-ui-callout.secondary:hover {
+    border-color: rgba(var(--fh-secondary-rgb), 0.4);
+    background: rgba(var(--fh-secondary-rgb), 0.09);
+  }
+  .fh-ui-callout.success {
+    border-color: rgba(var(--fh-success-rgb), 0.22);
+    border-left-color: var(--fh-success);
+    background: rgba(var(--fh-success-rgb), 0.06);
+  }
+  .fh-ui-callout.warning {
+    border-color: rgba(var(--fh-warning-rgb), 0.24);
+    border-left-color: var(--fh-warning);
+    background: rgba(var(--fh-warning-rgb), 0.07);
+  }
+  .fh-ui-callout.error {
+    border-color: rgba(var(--fh-error-rgb), 0.22);
+    border-left-color: var(--fh-error);
+    background: rgba(var(--fh-error-rgb), 0.06);
+  }
+
   /* Empty state */
   .fh-ui-empty {
     text-align: center;
