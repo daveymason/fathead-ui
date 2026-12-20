@@ -1,12 +1,12 @@
-# FatheadUI (v<!-- fh:version -->0.5.0<!-- /fh:version -->)
+# FatheadUI (v<!-- fh:version -->0.5.1<!-- /fh:version -->)
 
 A minimalist, **CSS-first** design kit with golden-ratio spacing (`φ = 1.618`), 100% `color-mix(in oklab, ...)` live theming, verified WCAG AA light/dark contrast, `@container` queries, `@starting-style` top-layer transitions, an AI-agent-native MCP server (`fathead-ui-mcp`), and **zero JavaScript or icon-font requirements**.
 
-- **Tiny footprint:** **<!-- fh:core-gzip -->10.38 KB<!-- /fh:core-gzip --> gzipped** (`dist/fathead-ui.min.css`) + optional **<!-- fh:marketing-gzip -->0.92 KB<!-- /fh:marketing-gzip --> gzipped** marketing add-on (`fathead-ui/marketing.css`)
+- **Tiny footprint:** **<!-- fh:core-gzip -->10.50 KB<!-- /fh:core-gzip --> gzipped** (`dist/fathead-ui.min.css`) + optional **<!-- fh:marketing-gzip -->0.95 KB<!-- /fh:marketing-gzip --> gzipped** marketing add-on (`fathead-ui/marketing.css`)
 - **Zero build dependencies:** Modular `@layer`-ordered partials in `src/` bundled with Node (`npm run build`) and verified via headless Chrome WCAG AA & A11y tests (`npm test`)
 - **Interactive Components Showcase:** Open `components.html` for the live catalog with `--fh-primary` color picker and SRI generator
 - **AI-Agent-Native MCP Server:** Zero-dependency `fathead-ui-mcp` stdio server exposing exact component contracts, live `--fh-*` tokens, and HTML validation
-- **Pinned versioning & SRI:** SemVer `package.json` with subpath exports + generated `dist/sri.json` SHA-384 hashes (<!-- fh:core-sri -->`sha384-Q+Z04yJ7hh+Qr5zIJpTXzmhOkBUf253/uGu7wzyB+9FY9ZloL8jKNpPju+Bfm6lU`<!-- /fh:core-sri -->)
+- **Pinned versioning & SRI:** SemVer `package.json` with subpath exports + generated `dist/sri.json` SHA-384 hashes (<!-- fh:core-sri -->`sha384-tEIOh0XJ+ZCaHfanI2bds/ZVDR9HCMcWKO4f/yX6JhQvejc0JzJ25Tu4kRn9MixN`<!-- /fh:core-sri -->)
 
 ---
 
@@ -17,8 +17,8 @@ A minimalist, **CSS-first** design kit with golden-ratio spacing (`φ = 1.618`),
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v0.5.0/dist/fathead-ui.min.css"
-  integrity="sha384-Q+Z04yJ7hh+Qr5zIJpTXzmhOkBUf253/uGu7wzyB+9FY9ZloL8jKNpPju+Bfm6lU"
+  href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v0.5.1/dist/fathead-ui.min.css"
+  integrity="sha384-tEIOh0XJ+ZCaHfanI2bds/ZVDR9HCMcWKO4f/yX6JhQvejc0JzJ25Tu4kRn9MixN"
   crossorigin="anonymous"
 />
 ```

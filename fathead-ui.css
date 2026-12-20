@@ -1,5 +1,5 @@
 /*!
- * FatheadUI v0.5.0
+ * FatheadUI v0.5.1
  * Minimalist CSS-First Design Kit — Golden Ratio, Refined Surfaces, Zero JS Required
  * https://github.com/daveymason/fathead-ui | MIT License
  */
@@ -9,49 +9,51 @@
 /* --- ./tokens.css --- */
 @layer tokens {
   :root {
-    /* Palette & semantic colors (WCAG AA >= 4.5:1 with #fff; 100% color-mix ready) */
-    --fh-primary: #0066CC;
-    --fh-secondary: #6A0DAD;
+    /* Apple / macOS glassmorphic semantic palette (WCAG AA verified; 100% color-mix ready) */
+    --fh-primary: #0070F3;
+    --fh-secondary: #7C3AED;
     --fh-tertiary: var(--fh-secondary);
-    --fh-accent: #B84A00;
-    --fh-success: #147D42;
-    --fh-warning: #B45309;
-    --fh-error: #C92A2A;
+    --fh-accent: #FF8A00;
+    --fh-success: #16803C;
+    --fh-warning: #FFB020;
+    --fh-error: #DC2626;
     --fh-info: var(--fh-primary);
 
-    /* Dark theme defaults — Swiss obsidian canvas */
-    --fh-background: #0B0D12;
-    --fh-surface: #12151E;
-    --fh-text: #F1F5F9;
+    /* Dark theme defaults — macOS midnight glass */
+    --fh-background: #0D111C;
+    --fh-surface: #151B2B;
+    --fh-text: #F5F7FB;
     --fh-text-primary: var(--fh-text);
     --fh-text-secondary: #CBD5E1;
     --fh-text-tertiary: #94A3B8;
     --fh-placeholder: #64748B;
 
-    /* Surfaces, glass & hairline architectural elevation */
-    --fh-glass-bg: rgba(18, 21, 30, 0.86);
-    --fh-glass-border: rgba(255, 255, 255, 0.1);
-    --fh-glass-hover: rgba(255, 255, 255, 0.05);
-    --fh-glass-highlight: rgba(255, 255, 255, 0.04);
-    --fh-glass-shadow: rgba(0, 0, 0, 0.32);
-    --fh-glass-blur: 12px;
-    --fh-bg-blur: 10px;
+    /* Frosted glass surfaces & luminous elevation */
+    --fh-glass-bg: rgba(22, 28, 44, 0.78);
+    --fh-glass-border: rgba(255, 255, 255, 0.13);
+    --fh-glass-hover: rgba(255, 255, 255, 0.06);
+    --fh-glass-highlight: rgba(255, 255, 255, 0.09);
+    --fh-specular: inset 0 1px 0 var(--fh-glass-highlight);
+    --fh-sheen: linear-gradient(180deg, #fff3, transparent);
+    --fh-glass-shadow: rgba(0, 0, 0, 0.3);
+    --fh-glass-blur: 14px;
+    --fh-bg-blur: 12px;
 
-    --fh-glow: color-mix(in oklab, var(--fh-primary) 28%, transparent);
-    --fh-shadow: rgba(0, 0, 0, 0.36);
-    --fh-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
-    --fh-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.16);
-    --fh-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.34);
-    --fh-shadow-overlay: 0 16px 40px rgba(0, 0, 0, 0.52);
+    --fh-glow: color-mix(in oklab, var(--fh-primary) 38%, transparent);
+    --fh-shadow: rgba(0, 0, 0, 0.34);
+    --fh-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.24);
+    --fh-shadow-card: 0 4px 20px rgba(0, 0, 0, 0.28), 0 1px 3px rgba(0, 0, 0, 0.18);
+    --fh-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.36), 0 2px 6px rgba(0, 0, 0, 0.2);
+    --fh-shadow-overlay: 0 20px 48px rgba(0, 0, 0, 0.54);
 
-    /* Golden ratio modular scale (φ = 1.618) */
+    /* Golden ratio modular scale (φ = 1.618) & smooth Apple 12px geometry */
     --fh-golden: 1.618;
-    --fh-radius: 8px;
-    --fh-radius-sm: 6px;
-    --fh-transition-fast: 140ms cubic-bezier(0.23, 1, 0.32, 1);
-    --fh-transition: 200ms cubic-bezier(0.23, 1, 0.32, 1);
-    --fh-navbar-height: 60px;
-    --fh-sidebar-width: 248px;
+    --fh-radius: 12px;
+    --fh-radius-sm: 10px;
+    --fh-transition-fast: 150ms cubic-bezier(0.23, 1, 0.32, 1);
+    --fh-transition: 220ms cubic-bezier(0.23, 1, 0.32, 1);
+    --fh-navbar-height: 64px;
+    --fh-sidebar-width: 252px;
 
     --fh-base: clamp(0.95rem, 0.9rem + 0.25vw, 1.08rem);
     --fh-xxs: calc(var(--fh-base) / var(--fh-golden) / var(--fh-golden) / var(--fh-golden));
@@ -63,9 +65,9 @@
     --fh-xxl: calc(var(--fh-base) * var(--fh-golden) * var(--fh-golden) * var(--fh-golden));
 
     /* Typography */
-    --fh-font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    --fh-font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --fh-font-headings: var(--fh-font-body);
-    --fh-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --fh-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
     color-scheme: dark;
   }
@@ -74,26 +76,26 @@
      --fh-primary on either element re-themes every component automatically. */
   :root,
   .fh-ui {
-    --fh-primary-soft: color-mix(in oklab, var(--fh-primary) 12%, transparent);
-    --fh-primary-border: color-mix(in oklab, var(--fh-primary) 38%, transparent);
-    --fh-success-soft: color-mix(in oklab, var(--fh-success) 10%, transparent);
-    --fh-warning-soft: color-mix(in oklab, var(--fh-warning) 11%, transparent);
-    --fh-error-soft: color-mix(in oklab, var(--fh-error) 10%, transparent);
-    --fh-primary-text: color-mix(in oklab, var(--fh-primary) 55%, #fff);
-    --fh-accent-text: color-mix(in oklab, var(--fh-accent) 55%, #fff);
-    --fh-success-text: color-mix(in oklab, var(--fh-success) 55%, #fff);
-    --fh-warning-text: color-mix(in oklab, var(--fh-warning) 52%, #fff);
-    --fh-error-text: color-mix(in oklab, var(--fh-error) 55%, #fff);
+    --fh-primary-soft: color-mix(in oklab, var(--fh-primary) 13%, transparent);
+    --fh-primary-border: color-mix(in oklab, var(--fh-primary) 40%, transparent);
+    --fh-success-soft: color-mix(in oklab, var(--fh-success) 11%, transparent);
+    --fh-warning-soft: color-mix(in oklab, var(--fh-warning) 14%, transparent);
+    --fh-error-soft: color-mix(in oklab, var(--fh-error) 11%, transparent);
+    --fh-primary-text: color-mix(in oklab, var(--fh-primary) 52%, #fff);
+    --fh-accent-text: color-mix(in oklab, var(--fh-accent) 72%, #fff);
+    --fh-success-text: color-mix(in oklab, var(--fh-success) 48%, #fff);
+    --fh-warning-text: color-mix(in oklab, var(--fh-warning) 78%, #fff);
+    --fh-error-text: color-mix(in oklab, var(--fh-error) 52%, #fff);
   }
 
-  /* Architectural light theme — crisp hairlines & WCAG AA contrast */
+  /* macOS frosted light theme — soft cool canvas, luminous white glass, WCAG AA text */
   .fh-ui[data-theme="light"] {
-    --fh-primary-text: var(--fh-primary);
-    --fh-accent-text: var(--fh-accent);
+    --fh-primary-text: color-mix(in oklab, var(--fh-primary) 80%, #000);
+    --fh-accent-text: #C2410C;
     --fh-success-text: var(--fh-success);
-    --fh-warning-text: var(--fh-warning);
+    --fh-warning-text: #A16207;
     --fh-error-text: var(--fh-error);
-    --fh-background: #F8FAFC;
+    --fh-background: #EEF3FA;
     --fh-surface: #FFFFFF;
     --fh-text: #0F172A;
     --fh-text-primary: var(--fh-text);
@@ -101,47 +103,47 @@
     --fh-text-tertiary: #475569;
     --fh-placeholder: #64748B;
 
-    --fh-glass-bg: rgba(255, 255, 255, 0.92);
-    --fh-glass-border: rgba(15, 23, 42, 0.09);
-    --fh-glass-hover: rgba(15, 23, 42, 0.035);
-    --fh-glass-highlight: rgba(255, 255, 255, 0.8);
-    --fh-glass-shadow: rgba(15, 23, 42, 0.05);
+    --fh-glass-bg: rgba(255, 255, 255, 0.84);
+    --fh-glass-border: rgba(15, 23, 42, 0.1);
+    --fh-glass-hover: rgba(15, 23, 42, 0.045);
+    --fh-glass-highlight: rgba(255, 255, 255, 0.92);
+    --fh-glass-shadow: rgba(15, 23, 42, 0.06);
 
-    --fh-glow: color-mix(in oklab, var(--fh-primary) 22%, transparent);
-    --fh-shadow: rgba(15, 23, 42, 0.07);
-    --fh-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-    --fh-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
-    --fh-shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
-    --fh-shadow-overlay: 0 16px 36px rgba(15, 23, 42, 0.14);
+    --fh-glow: color-mix(in oklab, var(--fh-primary) 32%, transparent);
+    --fh-shadow: rgba(15, 23, 42, 0.1);
+    --fh-shadow-sm: 0 1px 3px var(--fh-glass-shadow);
+    --fh-shadow-card: 0 4px 18px var(--fh-glass-shadow), 0 1px 3px rgba(15, 23, 42, 0.04);
+    --fh-shadow-hover: 0 8px 22px var(--fh-shadow);
+    --fh-shadow-overlay: 0 20px 44px rgba(15, 23, 42, 0.18);
 
     color-scheme: light;
   }
 
   @media (prefers-color-scheme: light) {
     .fh-ui:not([data-theme]) {
-      --fh-primary-text: var(--fh-primary);
-      --fh-accent-text: var(--fh-accent);
+      --fh-primary-text: color-mix(in oklab, var(--fh-primary) 80%, #000);
+      --fh-accent-text: #C2410C;
       --fh-success-text: var(--fh-success);
-      --fh-warning-text: var(--fh-warning);
+      --fh-warning-text: #A16207;
       --fh-error-text: var(--fh-error);
-      --fh-background: #F8FAFC;
+      --fh-background: #EEF3FA;
       --fh-surface: #FFFFFF;
       --fh-text: #0F172A;
       --fh-text-primary: var(--fh-text);
       --fh-text-secondary: #334155;
       --fh-text-tertiary: #475569;
       --fh-placeholder: #64748B;
-      --fh-glass-bg: rgba(255, 255, 255, 0.92);
-      --fh-glass-border: rgba(15, 23, 42, 0.09);
-      --fh-glass-hover: rgba(15, 23, 42, 0.035);
-      --fh-glass-highlight: rgba(255, 255, 255, 0.8);
-      --fh-glass-shadow: rgba(15, 23, 42, 0.05);
-      --fh-glow: color-mix(in oklab, var(--fh-primary) 22%, transparent);
-      --fh-shadow: rgba(15, 23, 42, 0.07);
-      --fh-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --fh-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
-      --fh-shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
-      --fh-shadow-overlay: 0 16px 36px rgba(15, 23, 42, 0.14);
+      --fh-glass-bg: rgba(255, 255, 255, 0.84);
+      --fh-glass-border: rgba(15, 23, 42, 0.1);
+      --fh-glass-hover: rgba(15, 23, 42, 0.045);
+      --fh-glass-highlight: rgba(255, 255, 255, 0.92);
+      --fh-glass-shadow: rgba(15, 23, 42, 0.06);
+      --fh-glow: color-mix(in oklab, var(--fh-primary) 32%, transparent);
+      --fh-shadow: rgba(15, 23, 42, 0.1);
+      --fh-shadow-sm: 0 1px 3px var(--fh-glass-shadow);
+      --fh-shadow-card: 0 4px 18px var(--fh-glass-shadow), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --fh-shadow-hover: 0 8px 22px var(--fh-shadow);
+      --fh-shadow-overlay: 0 20px 44px rgba(15, 23, 42, 0.18);
       color-scheme: light;
     }
   }
@@ -544,10 +546,10 @@
      a.fh-ui-card for clickable cards that should lift. */
   .fh-ui-card {
     width: 100%;
-    background: var(--fh-surface);
+    background: var(--fh-glass-bg);
     border: 1px solid var(--fh-glass-border);
     border-radius: var(--fh-radius);
-    box-shadow: var(--fh-shadow-card);
+    box-shadow: var(--fh-specular), var(--fh-shadow-card);
     padding: var(--fh-lg);
     margin-bottom: var(--fh-lg);
     position: relative;
@@ -768,7 +770,7 @@
   .fh-ui-timeline {
     list-style: none;
     margin: 0;
-    padding: 0 0 0 1.4rem;
+    padding: 0;
     padding-inline-start: 1.4rem;
     position: relative;
   }
@@ -910,68 +912,73 @@
 
 /* --- ./buttons-badges.css --- */
 @layer components {
-  /* Buttons — crisp localized hover + tactile active press */
+  /* Buttons — Apple / macOS luminous glass sheen, smooth 12px curves & tactile press */
   .fh-ui-button {
-    background: var(--fh-primary);
+    --_btn-bg: var(--fh-primary);
+    background: var(--fh-sheen) var(--_btn-bg);
     color: #fff;
-    border: 1px solid color-mix(in oklab, var(--fh-primary) 85%, #000);
-    border-radius: var(--fh-radius-sm);
-    padding: 0.48rem 1rem;
-    font-size: 0.92rem;
-    font-weight: 500;
+    border: 1px solid #fff3;
+    border-radius: var(--fh-radius);
+    padding: 0.56rem 1.18rem;
+    font-size: 0.94rem;
+    font-weight: 600;
     letter-spacing: -0.01em;
     font-family: inherit;
-    line-height: 1.35;
-    min-height: 38px;
+    line-height: 1.3;
+    min-height: 40px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--fh-xs);
+    gap: 6px;
     text-decoration: none;
     cursor: pointer;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), var(--fh-shadow-sm);
+    box-shadow: inset 0 1px 0 #fff5, 0 3px 12px color-mix(in oklab, var(--_btn-bg) 34%, transparent);
     transition: transform var(--fh-transition-fast), box-shadow var(--fh-transition-fast), filter var(--fh-transition-fast), background-color var(--fh-transition-fast);
   }
 
   .fh-ui-button:hover:not(:disabled) {
     filter: brightness(1.06);
-    transform: translateY(-1px);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 3px 10px var(--fh-glow);
+    transform: translateY(-1.5px);
+    box-shadow: inset 0 1px 0 #fff6, 0 6px 18px color-mix(in oklab, var(--_btn-bg) 44%, transparent);
   }
 
   .fh-ui-button:active:not(:disabled) {
-    transform: translateY(0) scale(0.98);
+    transform: translateY(0) scale(0.975);
+    filter: brightness(0.97);
     box-shadow: var(--fh-shadow-sm);
   }
 
   .fh-ui-button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+    box-shadow: none;
   }
 
   .fh-ui-button-sm {
-    min-height: 30px;
-    padding: 0.28rem 0.72rem;
-    font-size: 0.82rem;
+    min-height: 32px;
+    padding: 0.34rem 0.85rem;
+    font-size: 0.83rem;
     border-radius: var(--fh-radius-sm);
   }
 
-  .fh-ui-button.secondary { background: var(--fh-secondary); border-color: transparent; }
-  .fh-ui-button.accent    { background: var(--fh-accent); border-color: transparent; }
-  .fh-ui-button.success   { background: var(--fh-success); border-color: transparent; }
-  .fh-ui-button.error     { background: var(--fh-error); border-color: transparent; }
+  .fh-ui-button.secondary { --_btn-bg: var(--fh-secondary); }
+  .fh-ui-button.accent    { --_btn-bg: var(--fh-accent); color: #1A1002; }
+  .fh-ui-button.success   { --_btn-bg: var(--fh-success); }
+  .fh-ui-button.error     { --_btn-bg: var(--fh-error); }
   .fh-ui-button.ghost {
-    background: transparent;
+    background: var(--fh-glass-bg);
     color: var(--fh-text);
     border-color: var(--fh-glass-border);
-    box-shadow: none;
+    box-shadow: var(--fh-specular), var(--fh-shadow-sm);
   }
   .fh-ui-button.ghost:hover:not(:disabled) {
-    background: var(--fh-glass-hover);
-    box-shadow: var(--fh-shadow-sm);
+    background: var(--fh-surface);
+    border-color: var(--fh-primary-border);
+    filter: none;
+    box-shadow: var(--fh-specular), var(--fh-shadow-hover);
   }
 
-  /* Button Group & Zero-JS Segmented Control */
+  /* Button Group & Zero-JS Segmented Control (macOS glass pill bar) */
   .fh-ui-button-group {
     display: inline-flex;
     flex-wrap: wrap;
@@ -993,16 +1000,17 @@
 
   .fh-ui-segmented {
     display: inline-flex;
-    padding: 3px;
-    gap: 2px;
+    padding: 4px;
+    gap: 3px;
     background: var(--fh-glass-hover);
     border: 1px solid var(--fh-glass-border);
-    border-radius: var(--fh-radius);
+    border-radius: 999px;
+    box-shadow: inset 0 1px 2px var(--fh-glass-shadow);
   }
   .fh-ui-segmented > label {
-    padding: var(--fh-xs) var(--fh-md);
-    border-radius: calc(var(--fh-radius) - 3px);
-    font-size: 0.86rem;
+    padding: 0.34rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
     font-weight: 500;
     color: var(--fh-text-secondary);
     cursor: pointer;
@@ -1020,33 +1028,36 @@
     background: var(--fh-surface);
     color: var(--fh-primary-text);
     font-weight: 600;
-    box-shadow: var(--fh-shadow-sm);
+    box-shadow: var(--fh-specular), var(--fh-shadow-sm);
   }
   .fh-ui-segmented > label:has(> input:focus-visible) {
     outline: 2px solid var(--fh-primary);
     outline-offset: 2px;
   }
 
-  /* Interactive Filter Chips (zero-JS selectable via :has(:checked)) */
+  /* Interactive Filter Chips — frosted glass capsules with luminous active state */
   .fh-ui-chip {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 0.28em 0.8em;
+    padding: 0.36em 0.96em;
     border-radius: 999px;
     font-size: 0.84rem;
     font-weight: 500;
     color: var(--fh-text-secondary);
-    background: var(--fh-surface);
+    background: var(--fh-glass-bg);
     border: 1px solid var(--fh-glass-border);
+    box-shadow: var(--fh-specular), var(--fh-shadow-sm);
     cursor: pointer;
     user-select: none;
-    transition: background-color var(--fh-transition-fast), border-color var(--fh-transition-fast), color var(--fh-transition-fast), transform var(--fh-transition-fast);
+    transition: background-color var(--fh-transition-fast), border-color var(--fh-transition-fast), color var(--fh-transition-fast), box-shadow var(--fh-transition-fast), transform var(--fh-transition-fast);
   }
   .fh-ui-chip:hover {
     border-color: var(--fh-primary-border);
+    background: var(--fh-surface);
     color: var(--fh-text);
     transform: translateY(-1px);
+    box-shadow: var(--fh-specular), var(--fh-shadow-hover);
   }
   .fh-ui-chip > input {
     position: absolute;
@@ -1057,48 +1068,57 @@
   .fh-ui-chip:has(> input:checked),
   .fh-ui-chip.active {
     background: var(--fh-primary-soft);
-    border-color: var(--fh-primary);
+    border-color: var(--fh-primary-border);
     color: var(--fh-primary-text);
     font-weight: 600;
+    box-shadow: inset 0 1px 0 #fff5, 0 2px 10px color-mix(in oklab, var(--fh-primary) 20%, transparent);
   }
   .fh-ui-chip:has(> input:focus-visible) {
     outline: 2px solid var(--fh-primary);
     outline-offset: 2px;
   }
 
-  /* Badges — crisp hairline pills */
+  /* Badges — luminous glassmorphic pills with crisp elevation */
   .fh-ui-badge {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    padding: 0.16em 0.62em;
-    font-size: 0.75rem;
+    gap: 5px;
+    padding: 0.24em 0.8em;
+    font-size: 0.79rem;
     font-weight: 600;
-    letter-spacing: 0.01em;
-    line-height: 1.4;
+    letter-spacing: 0.005em;
+    line-height: 1.38;
     white-space: nowrap;
     border-radius: 999px;
-    background: var(--fh-surface);
+    background: var(--fh-glass-bg);
     color: var(--fh-text);
     border: 1px solid var(--fh-glass-border);
-    transition: border-color var(--fh-transition-fast), filter var(--fh-transition-fast);
+    box-shadow: var(--fh-specular), var(--fh-shadow-sm);
+    transition: transform var(--fh-transition-fast), box-shadow var(--fh-transition-fast);
   }
 
   .fh-ui-badge:hover {
     transform: translateY(-1px);
-    box-shadow: 0 3px 8px var(--fh-shadow);
+    box-shadow: 0 4px 10px var(--fh-shadow);
   }
 
-  .fh-ui-badge.primary   { background: var(--fh-primary); color: #fff; border-color: transparent; }
-  .fh-ui-badge.secondary { background: var(--fh-secondary); color: #fff; border-color: transparent; }
+  .fh-ui-badge:is(.primary, .secondary, .accent, .fh-ui-badge-high, .success, .fh-ui-badge-low, .warning, .fh-ui-badge-medium, .error, .fh-ui-badge-critical) {
+    background: var(--fh-sheen) var(--_bg);
+    border-color: #fff3;
+    box-shadow: inset 0 1px 0 #fff5, 0 2px 8px color-mix(in oklab, var(--_bg) 34%, transparent);
+    color: var(--_fg, #fff);
+  }
+
+  .fh-ui-badge.primary   { --_bg: var(--fh-primary); }
+  .fh-ui-badge.secondary { --_bg: var(--fh-secondary); }
   .fh-ui-badge.accent,
-  .fh-ui-badge-high      { background: var(--fh-accent); color: #fff; border-color: transparent; }
+  .fh-ui-badge-high      { --_bg: var(--fh-accent); --_fg: #1A1002; }
   .fh-ui-badge.success,
-  .fh-ui-badge-low       { background: var(--fh-success); color: #fff; border-color: transparent; }
+  .fh-ui-badge-low       { --_bg: var(--fh-success); }
   .fh-ui-badge.warning,
-  .fh-ui-badge-medium    { background: #F59E0B; color: #181205; border-color: transparent; }
+  .fh-ui-badge-medium    { --_bg: var(--fh-warning); --_fg: #1A1204; }
   .fh-ui-badge.error,
-  .fh-ui-badge-critical  { background: var(--fh-error); color: #fff; border-color: transparent; }
+  .fh-ui-badge-critical  { --_bg: var(--fh-error); }
 
   /* Tooltip */
   .fh-ui-tooltip {
@@ -1114,8 +1134,8 @@
     background: var(--fh-text);
     color: var(--fh-background);
     font-size: 0.78rem;
-    padding: 4px 8px;
-    border-radius: 6px;
+    padding: 4px 10px;
+    border-radius: 8px;
     white-space: nowrap;
     opacity: 0;
     pointer-events: none;

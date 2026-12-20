@@ -1,66 +1,71 @@
 @layer components {
-  /* Buttons — crisp localized hover + tactile active press */
+  /* Buttons — Apple / macOS luminous glass sheen, smooth 12px curves & tactile press */
   .fh-ui-button {
-    background: var(--fh-primary);
+    --_btn-bg: var(--fh-primary);
+    background: var(--fh-sheen) var(--_btn-bg);
     color: #fff;
-    border: 1px solid color-mix(in oklab, var(--fh-primary) 85%, #000);
-    border-radius: var(--fh-radius-sm);
-    padding: 0.48rem 1rem;
-    font-size: 0.92rem;
-    font-weight: 500;
+    border: 1px solid #fff3;
+    border-radius: var(--fh-radius);
+    padding: 0.56rem 1.18rem;
+    font-size: 0.94rem;
+    font-weight: 600;
     letter-spacing: -0.01em;
     font-family: inherit;
-    line-height: 1.35;
-    min-height: 38px;
+    line-height: 1.3;
+    min-height: 40px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--fh-xs);
+    gap: 6px;
     text-decoration: none;
     cursor: pointer;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), var(--fh-shadow-sm);
+    box-shadow: inset 0 1px 0 #fff5, 0 3px 12px color-mix(in oklab, var(--_btn-bg) 34%, transparent);
     transition: transform var(--fh-transition-fast), box-shadow var(--fh-transition-fast), filter var(--fh-transition-fast), background-color var(--fh-transition-fast);
   }
 
   .fh-ui-button:hover:not(:disabled) {
     filter: brightness(1.06);
-    transform: translateY(-1px);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 3px 10px var(--fh-glow);
+    transform: translateY(-1.5px);
+    box-shadow: inset 0 1px 0 #fff6, 0 6px 18px color-mix(in oklab, var(--_btn-bg) 44%, transparent);
   }
 
   .fh-ui-button:active:not(:disabled) {
-    transform: translateY(0) scale(0.98);
+    transform: translateY(0) scale(0.975);
+    filter: brightness(0.97);
     box-shadow: var(--fh-shadow-sm);
   }
 
   .fh-ui-button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+    box-shadow: none;
   }
 
   .fh-ui-button-sm {
-    min-height: 30px;
-    padding: 0.28rem 0.72rem;
-    font-size: 0.82rem;
+    min-height: 32px;
+    padding: 0.34rem 0.85rem;
+    font-size: 0.83rem;
     border-radius: var(--fh-radius-sm);
   }
 
-  .fh-ui-button.secondary { background: var(--fh-secondary); border-color: transparent; }
-  .fh-ui-button.accent    { background: var(--fh-accent); border-color: transparent; }
-  .fh-ui-button.success   { background: var(--fh-success); border-color: transparent; }
-  .fh-ui-button.error     { background: var(--fh-error); border-color: transparent; }
+  .fh-ui-button.secondary { --_btn-bg: var(--fh-secondary); }
+  .fh-ui-button.accent    { --_btn-bg: var(--fh-accent); color: #1A1002; }
+  .fh-ui-button.success   { --_btn-bg: var(--fh-success); }
+  .fh-ui-button.error     { --_btn-bg: var(--fh-error); }
   .fh-ui-button.ghost {
-    background: transparent;
+    background: var(--fh-glass-bg);
     color: var(--fh-text);
     border-color: var(--fh-glass-border);
-    box-shadow: none;
+    box-shadow: var(--fh-specular), var(--fh-shadow-sm);
   }
   .fh-ui-button.ghost:hover:not(:disabled) {
-    background: var(--fh-glass-hover);
-    box-shadow: var(--fh-shadow-sm);
+    background: var(--fh-surface);
+    border-color: var(--fh-primary-border);
+    filter: none;
+    box-shadow: var(--fh-specular), var(--fh-shadow-hover);
   }
 
-  /* Button Group & Zero-JS Segmented Control */
+  /* Button Group & Zero-JS Segmented Control (macOS glass pill bar) */
   .fh-ui-button-group {
     display: inline-flex;
     flex-wrap: wrap;
@@ -82,16 +87,17 @@
 
   .fh-ui-segmented {
     display: inline-flex;
-    padding: 3px;
-    gap: 2px;
+    padding: 4px;
+    gap: 3px;
     background: var(--fh-glass-hover);
     border: 1px solid var(--fh-glass-border);
-    border-radius: var(--fh-radius);
+    border-radius: 999px;
+    box-shadow: inset 0 1px 2px var(--fh-glass-shadow);
   }
   .fh-ui-segmented > label {
-    padding: var(--fh-xs) var(--fh-md);
-    border-radius: calc(var(--fh-radius) - 3px);
-    font-size: 0.86rem;
+    padding: 0.34rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
     font-weight: 500;
     color: var(--fh-text-secondary);
     cursor: pointer;
@@ -109,33 +115,36 @@
     background: var(--fh-surface);
     color: var(--fh-primary-text);
     font-weight: 600;
-    box-shadow: var(--fh-shadow-sm);
+    box-shadow: var(--fh-specular), var(--fh-shadow-sm);
   }
   .fh-ui-segmented > label:has(> input:focus-visible) {
     outline: 2px solid var(--fh-primary);
     outline-offset: 2px;
   }
 
-  /* Interactive Filter Chips (zero-JS selectable via :has(:checked)) */
+  /* Interactive Filter Chips — frosted glass capsules with luminous active state */
   .fh-ui-chip {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 0.28em 0.8em;
+    padding: 0.36em 0.96em;
     border-radius: 999px;
     font-size: 0.84rem;
     font-weight: 500;
     color: var(--fh-text-secondary);
-    background: var(--fh-surface);
+    background: var(--fh-glass-bg);
     border: 1px solid var(--fh-glass-border);
+    box-shadow: var(--fh-specular), var(--fh-shadow-sm);
     cursor: pointer;
     user-select: none;
-    transition: background-color var(--fh-transition-fast), border-color var(--fh-transition-fast), color var(--fh-transition-fast), transform var(--fh-transition-fast);
+    transition: background-color var(--fh-transition-fast), border-color var(--fh-transition-fast), color var(--fh-transition-fast), box-shadow var(--fh-transition-fast), transform var(--fh-transition-fast);
   }
   .fh-ui-chip:hover {
     border-color: var(--fh-primary-border);
+    background: var(--fh-surface);
     color: var(--fh-text);
     transform: translateY(-1px);
+    box-shadow: var(--fh-specular), var(--fh-shadow-hover);
   }
   .fh-ui-chip > input {
     position: absolute;
@@ -146,48 +155,57 @@
   .fh-ui-chip:has(> input:checked),
   .fh-ui-chip.active {
     background: var(--fh-primary-soft);
-    border-color: var(--fh-primary);
+    border-color: var(--fh-primary-border);
     color: var(--fh-primary-text);
     font-weight: 600;
+    box-shadow: inset 0 1px 0 #fff5, 0 2px 10px color-mix(in oklab, var(--fh-primary) 20%, transparent);
   }
   .fh-ui-chip:has(> input:focus-visible) {
     outline: 2px solid var(--fh-primary);
     outline-offset: 2px;
   }
 
-  /* Badges — crisp hairline pills */
+  /* Badges — luminous glassmorphic pills with crisp elevation */
   .fh-ui-badge {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    padding: 0.16em 0.62em;
-    font-size: 0.75rem;
+    gap: 5px;
+    padding: 0.24em 0.8em;
+    font-size: 0.79rem;
     font-weight: 600;
-    letter-spacing: 0.01em;
-    line-height: 1.4;
+    letter-spacing: 0.005em;
+    line-height: 1.38;
     white-space: nowrap;
     border-radius: 999px;
-    background: var(--fh-surface);
+    background: var(--fh-glass-bg);
     color: var(--fh-text);
     border: 1px solid var(--fh-glass-border);
-    transition: border-color var(--fh-transition-fast), filter var(--fh-transition-fast);
+    box-shadow: var(--fh-specular), var(--fh-shadow-sm);
+    transition: transform var(--fh-transition-fast), box-shadow var(--fh-transition-fast);
   }
 
   .fh-ui-badge:hover {
     transform: translateY(-1px);
-    box-shadow: 0 3px 8px var(--fh-shadow);
+    box-shadow: 0 4px 10px var(--fh-shadow);
   }
 
-  .fh-ui-badge.primary   { background: var(--fh-primary); color: #fff; border-color: transparent; }
-  .fh-ui-badge.secondary { background: var(--fh-secondary); color: #fff; border-color: transparent; }
+  .fh-ui-badge:is(.primary, .secondary, .accent, .fh-ui-badge-high, .success, .fh-ui-badge-low, .warning, .fh-ui-badge-medium, .error, .fh-ui-badge-critical) {
+    background: var(--fh-sheen) var(--_bg);
+    border-color: #fff3;
+    box-shadow: inset 0 1px 0 #fff5, 0 2px 8px color-mix(in oklab, var(--_bg) 34%, transparent);
+    color: var(--_fg, #fff);
+  }
+
+  .fh-ui-badge.primary   { --_bg: var(--fh-primary); }
+  .fh-ui-badge.secondary { --_bg: var(--fh-secondary); }
   .fh-ui-badge.accent,
-  .fh-ui-badge-high      { background: var(--fh-accent); color: #fff; border-color: transparent; }
+  .fh-ui-badge-high      { --_bg: var(--fh-accent); --_fg: #1A1002; }
   .fh-ui-badge.success,
-  .fh-ui-badge-low       { background: var(--fh-success); color: #fff; border-color: transparent; }
+  .fh-ui-badge-low       { --_bg: var(--fh-success); }
   .fh-ui-badge.warning,
-  .fh-ui-badge-medium    { background: #F59E0B; color: #181205; border-color: transparent; }
+  .fh-ui-badge-medium    { --_bg: var(--fh-warning); --_fg: #1A1204; }
   .fh-ui-badge.error,
-  .fh-ui-badge-critical  { background: var(--fh-error); color: #fff; border-color: transparent; }
+  .fh-ui-badge-critical  { --_bg: var(--fh-error); }
 
   /* Tooltip */
   .fh-ui-tooltip {
@@ -203,8 +221,8 @@
     background: var(--fh-text);
     color: var(--fh-background);
     font-size: 0.78rem;
-    padding: 4px 8px;
-    border-radius: 6px;
+    padding: 4px 10px;
+    border-radius: 8px;
     white-space: nowrap;
     opacity: 0;
     pointer-events: none;

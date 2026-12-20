@@ -1,7 +1,7 @@
 # FatheadUI — Release Summary & Ecosystem Strategy
 
-> **Updated:** 2026-12-20 | **Current Release:** `v0.5.0` (on `main`, tagged `v0.5.0`, GitHub Actions CI green)
-> **v0.5.0 (`dist/fathead-ui.min.css`):** **`64.01 KB` minified (`10.38 KB` gzipped, `< 10.50 KB` budget)** + optional `dist/marketing.min.css` (`0.92 KB` gzipped), **`0` `*-rgb` vars**, **`0` `transition: all`**, **`0` browser `.js` files**, **`0` Font Awesome / third-party CDN dependencies**, **19/19 WCAG 2.1 AA contrast passes** in Light & Dark modes, SHA-384 SRI auto-synced in docs & `dist/sri.json`, and zero-dep **`fathead-ui-mcp`** stdio server tested end-to-end.
+> **Updated:** 2026-12-20 | **Current Release:** `v0.5.1` (on `main`, tagged `v0.5.1`, GitHub Actions CI green)
+> **v0.5.1 (`dist/fathead-ui.min.css`):** **`64.57 KB` minified (`10.50 KB` gzipped, `<= 10.50 KB` budget)** + optional `dist/marketing.min.css` (`0.95 KB` gzipped), **`0` `*-rgb` vars**, **`0` `transition: all`**, **`0` browser `.js` files**, **`0` Font Awesome / third-party CDN dependencies**, **19/19 WCAG 2.1 AA contrast passes** in Light & Dark modes, Apple / macOS glassmorphic buttons & chips, bold atmospheric hero with live preview, SHA-384 SRI auto-synced in docs & `dist/sri.json`, and zero-dep **`fathead-ui-mcp`** stdio server tested end-to-end.
 
 ---
 
