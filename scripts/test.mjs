@@ -266,8 +266,13 @@ async function runBrowserChecks() {
     await send("Page.navigate", { url: `http://127.0.0.1:${port}/components.html` });
     await sleep(450);
 
-    // SRI snippet loaded
-    const sriText = await evalJS(`document.getElementById("sri-snippet").textContent`);
+    // Wait for live fetch("./dist/sri.json") to populate #sri-snippet (up to 3s)
+    let sriText = "";
+    for (let i = 0; i < 30; i++) {
+      sriText = await evalJS(`document.getElementById("sri-snippet")?.textContent || ""`);
+      if (sriText.includes('integrity="sha384-')) break;
+      await sleep(100);
+    }
     assert.ok(sriText.includes('integrity="sha384-'), `Expected SRI integrity in snippet, got: ${sriText}`);
 
     // Automated WCAG 2.1 AA Contrast Audit across BOTH Light & Dark modes
