@@ -203,17 +203,23 @@ async function runBrowserChecks() {
   const port = server.address().port;
   const cdpPort = 9300 + Math.floor(Math.random() * 400);
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "fathead-ui-test-"));
-  const chrome = spawn(chromeBin, [
-    "--headless=new", "--no-sandbox", "--disable-gpu",
+  const chromeArgs = [
+    "--headless=new", "--no-sandbox", "--disable-setuid-sandbox",
+    "--disable-gpu", "--disable-dev-shm-usage",
+    "--no-first-run", "--no-default-browser-check",
+    "--remote-debugging-address=127.0.0.1",
     `--remote-debugging-port=${cdpPort}`,
     `--user-data-dir=${tmpDir}`,
     "about:blank"
-  ], { stdio: "ignore" });
+  ];
+  const chromeErr = [];
+  const chrome = spawn(chromeBin, chromeArgs, { stdio: [ "ignore", "ignore", "pipe" ] });
+  chrome.stderr.on("data", (chunk) => chromeErr.push(chunk.toString("utf8")));
 
   let ws;
   try {
     let target;
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 80; i++) {
       try {
         const list = await (await fetch(`http://127.0.0.1:${cdpPort}/json/list`)).json();
         target = list.find((t) => t.type === "page");
@@ -221,7 +227,7 @@ async function runBrowserChecks() {
       } catch {}
       await sleep(150);
     }
-    assert.ok(target, "Headless Chrome CDP did not start");
+    assert.ok(target, `Headless Chrome CDP did not start. stderr: ${chromeErr.join("").slice(0, 600)}`);
 
     ws = new WebSocket(target.webSocketDebuggerUrl);
     await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
