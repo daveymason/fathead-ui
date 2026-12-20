@@ -73,7 +73,8 @@
 
 ## 6. Next Steps — FatheadUI `v0.6.0`
 - [ ] **Publish `fathead-ui` to npmjs.com** (unlocking `npx fathead-ui-mcp` and `npm install fathead-ui`).
-- [ ] **Add Firefox smoke check to CI** + dogfood `daveymason/the-patroller@v0.2.1` on the repo.
+- [x] **Dogfood `daveymason/the-patroller@v0.2.1`** in `.github/workflows/ci.yml` and `.pre-commit-config.yaml`.
+- [ ] **Add Firefox smoke check to CI.**
 
 ---
 
