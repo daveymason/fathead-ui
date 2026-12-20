@@ -131,7 +131,7 @@
             <span>Drop-in CDN + SHA-384 SRI (from dist/sri.json)</span>
             <button type="button" class="fh-ui-button fh-ui-button-sm ghost" data-copy="sri-snippet">Copy</button>
           </div>
-          <pre><code id="sri-snippet">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fathead-ui@0.4.1/dist/fathead-ui.min.css" /&gt;</code></pre>
+          <pre><code id="sri-snippet">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v0.4.1/dist/fathead-ui.min.css" /&gt;</code></pre>
         </div>
       </section>
 
@@ -402,7 +402,7 @@
         document.getElementById("bundle-badge").textContent = `v${data.version} · ${kb(core.gzipBytes)} gzip`;
         const ver = data.version;
         document.getElementById("sri-snippet").textContent =
-          `<link rel="stylesheet"\n  href="https://cdn.jsdelivr.net/npm/fathead-ui@${ver}/dist/fathead-ui.min.css"\n  integrity="${core.sri}"\n  crossorigin="anonymous" />`;
+          `<link rel="stylesheet"\n  href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v${ver}/dist/fathead-ui.min.css"\n  integrity="${core.sri}"\n  crossorigin="anonymous" />`;
       })
       .catch(() => {
         document.getElementById("bundle-badge").textContent = "Serve via HTTP for live SRI";

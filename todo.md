@@ -1,7 +1,7 @@
 # FatheadUI — v0.2/v0.3/v0.4 Completion Summary & Ecosystem Strategy
 
-> **Updated:** 2026-12-20 | **Current Release:** `v0.4.0` (on `main`)
-> **v0.4 (`dist/fathead-ui.min.css`):** **`63.95 KB` minified (`10.27 KB` gzipped)** + optional `dist/marketing.min.css` (`0.92 KB` gzipped), **`0` `*-rgb` vars** (100% `color-mix(in oklab, ...)`), **`0` `transition: all`**, **WCAG 2.1 AA contrast verified across Light (19/19) & Dark (19/19)**, SHA-384 SRI auto-synced in docs & `dist/sri.json`, **zero-dep `fathead-ui-mcp` stdio server**, and **CI + automated `npm test` suite passing live in headless Chrome**.
+> **Updated:** 2026-12-20 | **Current Release:** `v0.4.1` (on `main`, tagged `v0.4.1`, GitHub Actions CI green)
+> **v0.4.1 (`dist/fathead-ui.min.css`):** **`64.09 KB` minified (`10.31 KB` gzipped, `< 10.50 KB` budget)** + optional `dist/marketing.min.css` (`0.92 KB` gzipped), **`0` `*-rgb` vars**, **`0` `transition: all`**, **`0` browser `.js` files**, **19/19 WCAG 2.1 AA contrast passes** in Light & Dark modes, SHA-384 SRI auto-synced in docs & `dist/sri.json`, and zero-dep **`fathead-ui-mcp`** stdio server tested end-to-end.
 
 ---
 
@@ -38,26 +38,60 @@
 
 ---
 
-## 3. Completed in `v0.4.0` ✅ (Branch `main`)
+## 3. Completed in `v0.4.0` / `v0.4.1` ✅ (Branch `main`)
 
-### A. Release, CI & Site Housekeeping
-- [x] **Merge & Tag `v0.3.0`:** Merged into `main`, pushed, and tagged `v0.3.0` for jsDelivr `@v0.3.0` CDN pinning.
-- [x] **GitHub Actions CI (`.github/workflows/ci.yml`):** Runs `npm run check && npm test` (Ubuntu latest, Node 22, including headless Chrome WCAG AA/A11y verification, `< 10.5 KB` gzip budget guard, and `fathead-ui-mcp` stdio integration tests) on every PR and push to `main`.
-- [x] **Retire Obsolete `ROADMAP.md`:** Deleted obsolete June 2026 `ROADMAP.md` referencing deleted `FIXES.md`.
-- [x] **Modernize Legacy Site Links (`index.html`, `components.html`, `documentation.html`):** Linked prominently to `./explorer.html` ("Interactive Explorer") and switched stylesheet links to `./dist/fathead-ui.min.css`.
-- [x] **Auto-Sync Version/Size/SRI in Docs:** Enhanced `scripts/build.mjs` (and `--check`) so `npm run build` automatically keeps version, core gzip size, marketing gzip size, and SHA-384 SRI synced in `readme.md` and `available-html-elements.md`.
+### A. Release, CI, Site Consolidation & Zero-JS Cleanup
+- [x] **Tagged & Published `v0.3.0`, `v0.4.0`, `v0.4.1`** on `main` (activating jsDelivr `@v0.4.1` CDN pinning).
+- [x] **GitHub Actions CI (`.github/workflows/ci.yml`):** Least-privilege (`permissions: contents: read`), runs `npm run check && npm test` (Ubuntu latest, Node 22, headless Chrome across `index.html`, `components.html`, `documentation.html`, and `demo/v02-showcase.html`, `< 10.5 KB` gzip budget guard, and `fathead-ui-mcp` stdio tests).
+- [x] **Retire Obsolete `ROADMAP.md` & Consolidate `explorer.html` into `components.html`:** Deleted `ROADMAP.md` and redundant `explorer.html`; unified site navigation (`Home | Components | Docs`) across `index.html`, `components.html`, and `documentation.html`.
+- [x] **Drop Client-Side JS & Fix GitHub Language Attribution:** Deleted `demo/form-controls.js` (zero browser `.js` files in the repo) and added `linguist-documentation` rules for `scripts/**`, `mcp/**`, and `demo/**` in `.gitattributes`.
+- [x] **Critical CSS & UX Bug Fixes (`v0.4.1`):** Fixed `container-type: inline-size` flex-column width collapse (`width: 100%` on `.fh-ui-container` & `.fh-ui-card`), added zero-JS dismiss controls to `#demo-toast` and `#fh-ui-loader-overlay`, styled `.fh-ui-navbar .nav-links`, and fixed `components.html` SRI generator to use live `cdn.jsdelivr.net/gh/daveymason/fathead-ui@v...` URLs.
+- [x] **Auto-Sync Version/Size/SRI in Docs:** `scripts/build.mjs` automatically syncs version, gzip sizes, and SHA-384 SRI into `readme.md` and `available-html-elements.md`.
 
 ### B. Automated WCAG 2.1 AA Contrast, A11y & `fathead-ui-mcp`
-- [x] **Automated WCAG 2.1 AA Contrast & A11y Audit (`scripts/test.mjs`):** Added headless Chrome canvas RGBA contrast verification across BOTH Light (19/19, min `4.84:1`) and Dark (19/19, min `5.20:1`) themes, upgraded semantic palette + `color-mix(in oklab)` `--fh-*-text` foreground tokens in `src/tokens.css`, and added live `:user-invalid` form validation and anchored `[popover]` click assertions.
-- [x] **Zero-Dependency `fathead-ui-mcp` Server (`mcp/server.mjs`):** Shipped executable Node 22 stdio JSON-RPC 2.0 MCP server (`"bin": { "fathead-ui-mcp": "./mcp/server.mjs" }`) with 4 read-only tools (`list_components`, `get_component`, `get_tokens`, `validate_html`) and full automated stdio integration tests in `scripts/test.mjs`.
-
-### C. Upcoming Ecosystem Follow-Ups
-- [ ] **Sync to Ruby Dog `0.4`:** Sync `v0.4.0` `dist/fathead-ui.min.css` (with WCAG AA tokens) into Ruby Dog `0.4` (`app/assets/stylesheets/fathead_ui.css`).
-- [ ] **Optional `npm publish`:** Publish `fathead-ui@0.4.0` (including `fathead-ui-mcp` bin) to npmjs.com.
+- [x] **Automated WCAG 2.1 AA Contrast & A11y Audit (`scripts/test.mjs`):** Headless Chrome canvas RGBA contrast verification across Light (`19/19`, min `4.84:1`) and Dark (`19/19`, min `5.20:1`) themes, plus `:user-invalid`, anchored `[popover]`, container width (`>= 700px`), and dismissible toast/loader assertions.
+- [x] **Zero-Dependency `fathead-ui-mcp` Server (`mcp/server.mjs`):** Executable Node 22 stdio JSON-RPC 2.0 MCP server (`256 KB` input DoS guard) with 4 read-only tools (`list_components`, `get_component`, `get_tokens`, `validate_html`) and full automated stdio tests.
+- [x] **Synced to Both Downstream Apps:** `v0.4.1` synced into **Ruby Dog `v0.5.0`** and **The Patroller `v0.2.1`**.
 
 ---
 
-## 4. Points to Consider (Strategic & Ecosystem Opportunities)
+## 4. Post-v0.4.1 Extensive Code & Security Review (2026-12-20)
+
+### A. Security Findings Caught & Fixed Today
+1. **Broken npm CDN URL in `components.html` — Medium [FIXED]:** The live SRI snippet generator emitted `cdn.jsdelivr.net/npm/fathead-ui@0.4.x/...` (which 404s prior to `npm publish`). Switched to live GitHub-backed `cdn.jsdelivr.net/gh/daveymason/fathead-ui@v0.4.1/dist/fathead-ui.min.css`.
+2. **Unbounded Input Size in `mcp/server.mjs` (`validateHtml`) — Low [FIXED]:** Added a `256 KB` UTF-8 byte cap before HTML parsing/regex scanning to guard against accidental memory/CPU spikes.
+3. **Missing Least-Privilege `permissions:` in `.github/workflows/ci.yml` — Low [FIXED]:** Added explicit `permissions: contents: read`.
+4. **Core CSS Regression (`container-type: inline-size` collapse) — High [FIXED in `v0.4.1`]:** Added `width: 100%` to `.fh-ui-container` & `.fh-ui-card` and regression-tested container widths on `index.html` & `documentation.html` in `scripts/test.mjs`.
+
+### B. Remaining Residual Risks & Tech Debt
+| ID | Severity | Finding | Where | Next Action (`v0.5`) |
+| :---: | :---: | :--- | :--- | :--- |
+| **FH-SEC-1** | **Medium** | **Unpinned Third-Party Font Awesome CDN Without SRI on Legacy Demo Pages:** `index.html` and `documentation.html` load `cdnjs.cloudflare.com/.../font-awesome/6.4.0/css/all.min.css` without an `integrity=` SRI hash (and contradict FatheadUI's zero-icon-font positioning). | `index.html:15`, `documentation.html:12` | Replace Font Awesome icons on `index.html` & `documentation.html` with inline SVGs / Unicode so the entire demo site has zero external CDN dependencies. |
+| **FH-SEC-2** | **Low** | **Inline `<script>` & `innerHTML` in Demo Site Pages:** `index.html`, `components.html`, and `documentation.html` use inline `<script>` tags (copy buttons, theme picker) — fine for static docs, though migrating copy handlers to `textContent` avoids `innerHTML` patterns. | `index.html`, `components.html`, `documentation.html` | Replace `this.innerHTML` in `index.html` copy button with `textContent` and optionally extract demo page interactivity cleanly. |
+| **FH-DEBT-1** | **Low** | **Monolithic `demo/demo.css` (1,575 lines) & Legacy `documentation.html` (1,303 lines):** Both work and pass Chrome checks, but `documentation.html` still documents pre-v0.3 patterns in places. | `demo/demo.css`, `documentation.html` | Rebuild `documentation.html` directly on FatheadUI `v0.4.1` + `marketing.min.css` and retire 90% of `demo/demo.css`. |
+
+---
+
+## 5. FatheadUI Stop-Gap Analysis (What Stops External Developers Adopting FatheadUI Today?)
+
+FatheadUI `v0.4.1` is **battle-tested across 3 live products** (`Ruby Dog`, `The Patroller`, and its own site) with automated WCAG AA contrast & headless Chrome CI. Four stop-gaps remain for broad external adoption:
+
+1. **`npm publish` (`fathead-ui` + `npx fathead-ui-mcp`):** Right now developers install via jsDelivr GitHub tags or vendoring; publishing to npm unlocks `npm install fathead-ui`, `cdn.jsdelivr.net/npm/fathead-ui`, and one-command `npx fathead-ui-mcp` for Claude Code / Antigravity / Cursor users.
+2. **Zero-CDN Demo Site (`index.html` & `documentation.html`):** Removing the leftover `cdnjs` Font Awesome `<link>` and rebuilding `documentation.html` on `v0.4.1` makes the live homepage match the "Zero-Dependency, Strict-CSP" promise 100%.
+3. **Interactive Copy-Paste HTML Snippets per Component on `components.html`:** Adding a collapsible `<details>` HTML contract + Copy button underneath each of the 7 sections on `components.html` turns it into a true Bootstrap-class docs reference.
+4. **Cross-Browser Matrix (Firefox + WebKit Playwright/CI Check):** Automated tests currently verify Chromium; adding a Firefox smoke check in CI ensures `@supports`-gated Anchor Positioning fallbacks and `::-moz-meter-bar` styling never regress.
+
+---
+
+## 6. Updated Next Steps — FatheadUI `v0.5.0`
+- [ ] **Publish `fathead-ui` to npmjs.com** (unlocking `npx fathead-ui-mcp` and `npm install fathead-ui`).
+- [ ] **Remove Font Awesome CDN from `index.html` & `documentation.html`** and replace `innerHTML` in copy button with `textContent` (`FH-SEC-1`, `FH-SEC-2`).
+- [ ] **Rebuild `documentation.html` on `v0.4.1` + `marketing.min.css`** and add copy-paste HTML contract `<details>` blocks on `components.html` (`FH-DEBT-1`).
+- [ ] **Add Firefox smoke check to CI** + dogfood `daveymason/the-patroller@v0.2.1` on the repo.
+
+---
+
+## 7. Strategic Positioning & Ecosystem Dogfooding Loop
 
 ### 1. Build a FatheadUI MCP Server (`fathead-ui-mcp`)
 - **Why this is a massive differentiator:** Modern developers increasingly build UIs with coding agents (Claude Code, Antigravity, Cursor, Codex). Coding agents default to Tailwind or hallucinate Bootstrap classes unless given exact, structured component contracts.

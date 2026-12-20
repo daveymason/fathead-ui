@@ -968,7 +968,17 @@ function getAllText(node) {
   return out.trim();
 }
 
+const MAX_VALIDATE_HTML_BYTES = 256 * 1024;
+
 function validateHtml(html) {
+  if (Buffer.byteLength(String(html), "utf8") > MAX_VALIDATE_HTML_BYTES) {
+    return {
+      valid: false,
+      summary: { elements: 0, fatheadClassesUsed: 0, errors: 1, warnings: 0 },
+      errors: [{ rule: "input-too-large", message: `HTML snippet exceeds ${MAX_VALIDATE_HTML_BYTES} byte safety limit.` }],
+      warnings: []
+    };
+  }
   const validClasses = getValidFhClasses();
   const tree = parseHtmlTree(html);
   const errors = [];
