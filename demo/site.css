@@ -1,8 +1,13 @@
 /* FatheadUI Site Layout Helpers (never shipped in dist/).
-   Built directly on top of FatheadUI tokens — zero overrides that fight core components. */
+   Cognitive-friendly minimalist layout, 100dvh snapscroll, auto-hiding section HUD,
+   fluid 4K scaling, and navbar theme brush switcher. */
+
+html {
+  font-size: clamp(16px, 12px + 0.42vw, 28px);
+}
 
 .site-nav {
-  max-width: 1320px;
+  max-width: min(92vw, 96rem);
   width: 100%;
   margin: 0 auto;
   display: flex;
@@ -18,13 +23,16 @@
   gap: 0.55rem;
   font-weight: 700;
   font-size: 1rem;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: var(--fh-text);
   text-decoration: none;
 }
 
-.site-brand svg {
-  color: var(--fh-primary-text);
+.site-brand-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--fh-primary), var(--fh-accent));
   flex-shrink: 0;
 }
 
@@ -36,7 +44,7 @@
 }
 
 .site-link {
-  padding: 0.4rem 0.82rem;
+  padding: 0.38rem 0.82rem;
   border-radius: 999px;
   font-size: 0.88rem;
   font-weight: 500;
@@ -56,161 +64,364 @@
   font-weight: 600;
 }
 
-/* Bold Atmospheric Hero Band (macOS glassmorphic ambient mesh) */
-.site-hero-band {
-  position: relative;
-  overflow: hidden;
-  border-bottom: 1px solid var(--fh-glass-border);
-  background:
-    radial-gradient(62% 55% at 22% 8%, color-mix(in oklab, #219EFF 24%, transparent), transparent 68%),
-    radial-gradient(54% 52% at 82% 14%, color-mix(in oklab, #7C3AED 20%, transparent), transparent 66%),
-    radial-gradient(46% 42% at 54% 92%, color-mix(in oklab, #FF8A00 14%, transparent), transparent 68%),
-    var(--fh-background);
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.site-hero-band .fh-ui-hero {
-  max-width: 1120px;
-  padding: clamp(2.8rem, 6vw, 4.6rem) var(--fh-md) clamp(2.8rem, 5vw, 4.2rem);
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  margin-bottom: 0;
-}
-
-.hero-display {
-  font-size: clamp(2.35rem, 1.65rem + 3vw, 4.1rem);
-  font-weight: 800;
-  letter-spacing: -0.038em;
-  line-height: 1.07;
-  margin: 0 auto var(--fh-md);
-  max-width: 860px;
+/* Navbar Theme Brush Popover */
+.theme-popover {
+  position: fixed;
+  inset: calc(var(--fh-navbar-height) + 10px) max(1rem, 3vw) auto auto;
+  margin: 0;
+  width: min(310px, calc(100vw - 2rem));
+  padding: var(--fh-md);
+  background: var(--fh-surface);
   color: var(--fh-text);
+  border: 1px solid var(--fh-glass-border);
+  border-radius: var(--fh-radius);
+  box-shadow: var(--fh-shadow-overlay);
+  z-index: 2500;
 }
 
-.hero-gradient {
-  background: linear-gradient(135deg, #219EFF 0%, var(--fh-primary) 46%, #7C3AED 100%);
+.theme-popover-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--fh-text-tertiary);
+  margin: 0 0 0.65rem;
+}
+
+.theme-presets {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin-bottom: var(--fh-sm);
+}
+
+.theme-preset {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--fh-radius-sm);
+  border: 1px solid var(--fh-glass-border);
+  background: var(--fh-glass-bg);
+  color: var(--fh-text);
+  font-size: 0.84rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color var(--fh-transition-fast), background-color var(--fh-transition-fast);
+}
+
+.theme-preset:hover,
+.theme-preset.active {
+  border-color: var(--fh-primary);
+  background: var(--fh-primary-soft);
+}
+
+.preset-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.preset-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  display: inline-block;
+}
+
+.theme-custom-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--fh-glass-border);
+  margin-bottom: 0.65rem;
+}
+
+.theme-custom-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--fh-glass-border);
+  border-radius: 8px;
+  font-size: 0.78rem;
+  color: var(--fh-text-secondary);
+}
+
+.color-input {
+  width: 24px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Full-Viewport Snapscroll Shell (index.html) */
+body.snap-body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100dvh;
+}
+
+.snap-shell {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-snap-type: y proximity;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  width: 100%;
+}
+
+.snap-section {
+  scroll-snap-align: start;
+  min-height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  align-items: safe center;
+  padding: clamp(2rem, 5vh, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  position: relative;
+}
+
+.snap-section-alt {
+  background: color-mix(in oklab, var(--fh-primary) 3%, var(--fh-background));
+}
+
+.snap-inner {
+  width: min(92vw, 76rem);
+  margin: 0 auto;
+}
+
+/* Minimalist Hero with Signature Blue-to-Orange Gradient & Calm Opening Motion */
+.hero-section {
+  text-align: center;
+  background:
+    radial-gradient(50% 42% at 32% 18%, color-mix(in oklab, var(--fh-primary) 11%, transparent), transparent 72%),
+    radial-gradient(46% 38% at 70% 80%, color-mix(in oklab, var(--fh-accent) 9%, transparent), transparent 72%);
+}
+
+.hero-title {
+  font-size: clamp(2.8rem, 2.2rem + 3.2vw, 5.2rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  margin: 0 0 var(--fh-sm);
+  background: linear-gradient(90deg, var(--fh-primary), #219EFF 42%, var(--fh-accent));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Frosted-glass CDN Install Pill */
+.hero-subtitle {
+  font-size: clamp(1.1rem, 1rem + 0.45vw, 1.55rem);
+  font-weight: 500;
+  color: var(--fh-text);
+  margin: 0 auto var(--fh-xs);
+  max-width: 34ch;
+}
+
+.hero-desc {
+  font-size: clamp(0.95rem, 0.92rem + 0.18vw, 1.12rem);
+  color: var(--fh-text-secondary);
+  margin: 0 auto var(--fh-lg);
+  max-width: 52ch;
+  line-height: 1.6;
+}
+
+@keyframes fh-hero-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-anim-1 { animation: fh-hero-rise 460ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .hero-anim-2 { animation: fh-hero-rise 460ms cubic-bezier(0.23, 1, 0.32, 1) 80ms both; }
+  .hero-anim-3 { animation: fh-hero-rise 460ms cubic-bezier(0.23, 1, 0.32, 1) 160ms both; }
+  .hero-anim-4 { animation: fh-hero-rise 460ms cubic-bezier(0.23, 1, 0.32, 1) 240ms both; }
+}
+
+/* Single-line Copyable Install Bar */
 .install-bar {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--fh-sm);
-  max-width: 100%;
+  width: fit-content;
+  max-width: min(100%, 60rem);
   margin: 0 auto var(--fh-lg);
   padding: 0.45rem 0.5rem 0.45rem 1.05rem;
   background: var(--fh-glass-bg);
-  backdrop-filter: blur(16px);
   border: 1px solid var(--fh-glass-border);
   border-radius: 999px;
-  box-shadow: inset 0 1px 0 var(--fh-glass-highlight), var(--fh-shadow-card);
+  box-shadow: var(--fh-specular), var(--fh-shadow-card);
   text-align: start;
 }
 
 .install-bar code {
   font-family: var(--fh-font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   color: var(--fh-text);
   overflow-x: auto;
   scrollbar-width: none;
   white-space: nowrap;
+  min-width: 0;
 }
 
 .install-bar .fh-ui-button-sm {
   border-radius: 999px;
 }
 
-/* Live Interactive macOS Frosted Glass Preview Window in Hero */
-.hero-preview {
-  margin: clamp(2.2rem, 4vw, 3.2rem) auto 0;
-  max-width: 1020px;
-  text-align: start;
-  background: var(--fh-glass-bg);
-  backdrop-filter: blur(20px);
-  border: 1px solid var(--fh-glass-border);
-  border-radius: 18px;
-  box-shadow: inset 0 1px 0 var(--fh-glass-highlight), 0 24px 60px color-mix(in oklab, var(--fh-primary) 14%, rgba(15, 23, 42, 0.16));
-  overflow: hidden;
-}
-
-.hero-preview-chrome {
+.hero-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: var(--fh-sm);
-  padding: 0.7rem 1.1rem;
-  border-bottom: 1px solid var(--fh-glass-border);
-  background: color-mix(in oklab, var(--fh-surface) 45%, transparent);
 }
 
-.window-dots {
+.scroll-down-btn {
+  position: absolute;
+  bottom: clamp(1rem, 3vh, 2rem);
+  left: 50%;
+  transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--fh-glass-border);
+  background: var(--fh-glass-bg);
+  color: var(--fh-text-secondary);
+  font-size: 0.8rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color var(--fh-transition-fast), border-color var(--fh-transition-fast), transform var(--fh-transition-fast);
 }
 
-.window-dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  display: inline-block;
-}
-.window-dot.red   { background: #FF5F56; }
-.window-dot.amber { background: #FFBD2E; }
-.window-dot.green { background: #27C93F; }
-
-.hero-preview-body {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: var(--fh-lg);
-  padding: var(--fh-lg);
+.scroll-down-btn:hover {
+  color: var(--fh-primary-text);
+  border-color: var(--fh-primary-border);
+  transform: translateX(-50%) translateY(2px);
 }
 
-.hero-preview-pane {
+/* Subtle Auto-Hiding Section Indicator HUD (appears on move, disappears when idle) */
+.section-hud {
+  position: fixed;
+  right: clamp(0.75rem, 1.6vw, 1.75rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 900;
   display: flex;
   flex-direction: column;
-  gap: var(--fh-md);
-  min-width: 0;
+  align-items: flex-end;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity 420ms ease;
 }
 
-.hero-mini-label {
-  font-size: 0.71rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--fh-text-tertiary);
-  margin-bottom: 0.35rem;
+.section-hud.is-visible,
+.section-hud:hover,
+.section-hud:focus-within {
+  opacity: 1;
 }
 
-@media (max-width: 820px) {
-  .hero-preview-body { grid-template-columns: 1fr; }
+.section-hud-pill {
+  padding: 0.34rem 0.78rem;
+  border-radius: 999px;
+  background: var(--fh-glass-bg);
+  border: 1px solid var(--fh-glass-border);
+  box-shadow: var(--fh-shadow-card);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--fh-text);
+  white-space: nowrap;
+  pointer-events: none;
 }
 
-.site-page {
-  max-width: 1200px;
-  width: 100%;
-  margin: 0 auto;
-  padding: var(--fh-xl) var(--fh-md);
+.section-hud-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 6px;
+  border-radius: 999px;
+  background: var(--fh-glass-bg);
+  border: 1px solid var(--fh-glass-border);
+  box-shadow: var(--fh-shadow-sm);
 }
 
-.site-section {
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+.hud-arrow {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: var(--fh-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color var(--fh-transition-fast), color var(--fh-transition-fast);
 }
 
+.hud-arrow:hover {
+  background: var(--fh-primary-soft);
+  color: var(--fh-primary-text);
+}
+
+.hud-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: var(--fh-glass-border);
+  cursor: pointer;
+  transition: transform var(--fh-transition-fast), background-color var(--fh-transition-fast);
+}
+
+.hud-dot.active {
+  background: linear-gradient(135deg, var(--fh-primary), var(--fh-accent));
+  transform: scale(1.45);
+}
+
+@media (max-width: 760px) {
+  .section-hud { display: none; }
+}
+
+/* Section Headers */
 .site-section-head {
-  margin-bottom: var(--fh-md);
+  margin-bottom: var(--fh-lg);
+}
+
+.site-section-head h2 {
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.35rem);
+  letter-spacing: -0.025em;
+  margin-bottom: 0.35rem;
 }
 
 .site-section-head p {
   color: var(--fh-text-secondary);
-  max-width: 640px;
-  margin-top: 0.35rem;
-  font-size: 0.95rem;
+  max-width: 60ch;
+  font-size: 0.98rem;
 }
 
 .site-kicker {
@@ -223,16 +434,42 @@
   margin-bottom: 0.35rem;
 }
 
-/* Two-column catalog / docs shell */
+/* Golden Ratio Visual Ruler */
+.phi-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.phi-row {
+  display: grid;
+  grid-template-columns: 112px 72px minmax(0, 1fr) 74px;
+  align-items: center;
+  gap: var(--fh-sm);
+  font-size: 0.86rem;
+}
+
+.phi-bar {
+  height: 11px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--fh-primary), var(--fh-accent));
+}
+
+@media (max-width: 560px) {
+  .phi-row { grid-template-columns: 88px 1fr 56px; }
+  .phi-row .phi-formula { display: none; }
+}
+
+/* Two-Column Components & Docs Shell (scales cleanly to 4K) */
 .site-shell {
   display: grid;
-  grid-template-columns: 232px minmax(0, 1fr);
-  gap: var(--fh-xl);
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
   align-items: start;
-  max-width: 1320px;
+  max-width: min(92vw, 96rem);
   width: 100%;
-  margin: var(--fh-lg) auto var(--fh-xxl);
-  padding-inline: var(--fh-md);
+  margin: 0 auto;
+  padding: var(--fh-lg) clamp(1rem, 3.5vw, 3.8rem) var(--fh-xxl) clamp(1rem, 2.5vw, 2rem);
 }
 
 .site-rail {
@@ -283,15 +520,25 @@
   gap: var(--fh-xl);
 }
 
+/* One-Component-Per-Viewport framing on Components page */
+.component-screen {
+  min-height: calc(100dvh - var(--fh-navbar-height) - 3rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  scroll-margin-top: calc(var(--fh-navbar-height) + 16px);
+}
+
 .site-mobile-btn { display: none; }
 
 @media (max-width: 900px) {
   .site-shell { grid-template-columns: 1fr; gap: var(--fh-lg); }
   .site-rail { display: none; }
   .site-mobile-btn { display: inline-flex; }
+  .component-screen { min-height: auto; }
 }
 
-/* Preview stage & collapsible HTML contract */
+/* Preview Stage & Collapsible HTML Contract */
 .stage {
   padding: var(--fh-lg);
   background: color-mix(in oklab, var(--fh-background) 78%, transparent);
@@ -339,83 +586,15 @@
   border-top: 1px solid var(--fh-glass-border);
 }
 
-/* Golden ratio visual ruler */
-.phi-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-}
-
-.phi-row {
-  display: grid;
-  grid-template-columns: 108px 64px minmax(0, 1fr) 72px;
-  align-items: center;
-  gap: var(--fh-sm);
-  font-size: 0.84rem;
-}
-
-.phi-bar {
-  height: 10px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #219EFF, var(--fh-primary));
-  box-shadow: 0 2px 8px color-mix(in oklab, var(--fh-primary) 28%, transparent);
-}
-
-@media (max-width: 560px) {
-  .phi-row { grid-template-columns: 88px 1fr 56px; }
-  .phi-row .phi-formula { display: none; }
-}
-
-/* Live theme studio controls */
-.studio-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--fh-sm);
-  padding: 0.75rem var(--fh-md);
-  background: var(--fh-glass-bg);
-  border: 1px solid var(--fh-glass-border);
-  border-radius: var(--fh-radius);
-  box-shadow: inset 0 1px 0 var(--fh-glass-highlight), var(--fh-shadow-sm);
-}
-
-.swatch {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 2px solid var(--fh-surface);
-  box-shadow: 0 0 0 1px var(--fh-glass-border), 0 2px 6px rgba(0, 0, 0, 0.14);
-  cursor: pointer;
-  padding: 0;
-  transition: transform var(--fh-transition-fast);
-}
-.swatch:hover { transform: scale(1.14); }
-
-.color-input {
-  width: 28px;
-  height: 26px;
-  padding: 0;
-  border: 1px solid var(--fh-glass-border);
-  border-radius: 6px;
-  background: transparent;
-  cursor: pointer;
-}
-
-.icon-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
 .site-footer {
+  width: 100%;
   border-top: 1px solid var(--fh-glass-border);
   padding: var(--fh-lg) var(--fh-md);
-  margin-top: var(--fh-xl);
+  margin-top: var(--fh-lg);
 }
 
 .site-footer-inner {
-  max-width: 1200px;
+  max-width: min(92vw, 76rem);
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;

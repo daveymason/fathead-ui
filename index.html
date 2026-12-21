@@ -4,31 +4,32 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <title>FatheadUI — Glassmorphic Zero-JS CSS Design System</title>
+  <title>Fathead UI - Cognitive-Friendly, CSS-First UI Kit</title>
+  <meta name="description" content="Fathead UI is a fast, drop-in CSS kit built on cognitive design principles and the golden ratio (1.618). Created at fatheadsolutions.com." />
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <link rel="stylesheet" href="dist/fathead-ui.min.css" />
   <link rel="stylesheet" href="dist/marketing.min.css" />
   <link rel="stylesheet" href="demo/site.css" />
 </head>
-<body class="fh-ui" data-theme="light">
+<body class="fh-ui snap-body" data-theme="light">
 
   <header class="fh-ui-navbar">
     <div class="site-nav">
       <a href="index.html" class="site-brand">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="5" />
-          <line x1="14" y1="3" x2="14" y2="21" />
-          <line x1="14" y1="12" x2="21" y2="12" />
-        </svg>
-        <span>FatheadUI</span>
-        <span class="fh-ui-code">v0.5.1</span>
+        <span class="site-brand-dot" aria-hidden="true"></span>
+        <span>Fathead UI</span>
+        <span class="fh-ui-code">v0.6.0</span>
       </a>
       <nav class="site-links" aria-label="Primary navigation">
         <a href="index.html" class="site-link" aria-current="page">Overview</a>
         <a href="components.html" class="site-link">Components</a>
-        <a href="documentation.html" class="site-link">Documentation</a>
+        <a href="documentation.html" class="site-link">Docs</a>
         <a href="https://github.com/daveymason/fathead-ui" class="site-link" target="_blank" rel="noopener">GitHub</a>
-        <button type="button" id="theme-toggle" class="fh-ui-button fh-ui-button-sm ghost icon-btn" aria-label="Toggle color theme">
+        <button type="button" class="fh-ui-button fh-ui-button-sm ghost icon-btn" popovertarget="theme-popover" aria-label="Choose color theme">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18.37 2.63 14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z" /><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7" /></svg>
+          <span>Theme</span>
+        </button>
+        <button type="button" id="theme-toggle" class="fh-ui-button fh-ui-button-sm ghost icon-btn" aria-label="Toggle light or dark mode">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z" /></svg>
           <span id="theme-label">Dark</span>
         </button>
@@ -36,117 +37,243 @@
     </div>
   </header>
 
-  <section class="site-hero-band">
-    <div class="fh-ui-container fh-ui-hero">
-      <span class="fh-ui-badge primary fh-ui-hero-eyebrow">v0.5.1 · 10.5 KB gzipped · 0 KB JavaScript</span>
-      <h1 class="hero-display">Luminous glass CSS.<br /><span class="hero-gradient">Zero runtime JavaScript.</span></h1>
-      <p class="fh-ui-hero-lead">A drop-in macOS-inspired design system built on the golden ratio (φ = 1.618), native CSS cascade layers, <code>color-mix(in oklab)</code> live theming, and verified WCAG 2.1 AA contrast — crafted for Rails, HTMX, Go, WASM, and strict-CSP apps.</p>
-
-      <div class="install-bar">
-        <code id="install-code">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v0.5.1/dist/fathead-ui.min.css" /&gt;</code>
-        <button type="button" id="copy-install" class="fh-ui-button fh-ui-button-sm ghost">Copy</button>
-      </div>
-
-      <div class="fh-ui-hero-actions">
-        <a href="components.html" class="fh-ui-button">Explore Components</a>
-        <a href="documentation.html" class="fh-ui-button ghost">Read Documentation</a>
-      </div>
-
-      <!-- Live Interactive Glassmorphic Component Preview -->
-      <div class="hero-preview" aria-label="Live interactive component preview">
-        <div class="hero-preview-chrome">
-          <div class="fh-ui-flex fh-ui-items-center fh-ui-gap-sm">
-            <span class="window-dots" aria-hidden="true">
-              <span class="window-dot red"></span>
-              <span class="window-dot amber"></span>
-              <span class="window-dot green"></span>
-            </span>
-            <span class="fh-ui-text-muted" style="font-size:0.82rem;font-weight:600;">Live Preview — click any control or accent color</span>
-          </div>
-          <div class="fh-ui-flex fh-ui-items-center fh-ui-gap-xs">
-            <button type="button" class="swatch" data-color="#0070F3" title="Sky Blue" style="background:#0070F3;"></button>
-            <button type="button" class="swatch" data-color="#7C3AED" title="Violet" style="background:#7C3AED;"></button>
-            <button type="button" class="swatch" data-color="#0F766E" title="Teal" style="background:#0F766E;"></button>
-            <button type="button" class="swatch" data-color="#BE123C" title="Rose" style="background:#BE123C;"></button>
-          </div>
-        </div>
-
-        <div class="hero-preview-body">
-          <div class="hero-preview-pane">
-            <div>
-              <div class="hero-mini-label">Luminous Buttons</div>
-              <div class="fh-ui-flex fh-ui-flex-wrap fh-ui-gap-xs">
-                <label for="demo-toast-checkbox" class="fh-ui-button fh-ui-button-sm">Deploy Build</label>
-                <button type="button" class="fh-ui-button fh-ui-button-sm accent" onclick="document.getElementById('hero-dialog').showModal()">Export PDF</button>
-                <span class="fh-ui-button fh-ui-button-sm success">Verified</span>
-                <label for="loader-overlay-checkbox" class="fh-ui-button fh-ui-button-sm ghost">Preview Loader</label>
-              </div>
-            </div>
-
-            <div>
-              <div class="hero-mini-label">Interactive Glass Filter Chips</div>
-              <div class="fh-ui-flex fh-ui-flex-wrap fh-ui-gap-xs">
-                <label class="fh-ui-chip"><input type="checkbox" checked />Zero JavaScript</label>
-                <label class="fh-ui-chip"><input type="checkbox" checked />color-mix(in oklab)</label>
-                <label class="fh-ui-chip"><input type="checkbox" />@container</label>
-                <label class="fh-ui-chip"><input type="checkbox" checked />WCAG 2.1 AA</label>
-              </div>
-            </div>
-
-            <div>
-              <div class="hero-mini-label">Segmented Control &amp; Status Pills</div>
-              <div class="fh-ui-flex fh-ui-flex-wrap fh-ui-items-center fh-ui-gap-xs" style="margin-bottom:0.55rem;">
-                <div class="fh-ui-segmented">
-                  <label><input type="radio" name="hero-seg" checked />Glass</label>
-                  <label><input type="radio" name="hero-seg" />Tokens</label>
-                  <label><input type="radio" name="hero-seg" />MCP</label>
-                </div>
-              </div>
-              <div class="fh-ui-flex fh-ui-flex-wrap fh-ui-items-center fh-ui-gap-xs">
-                <span class="fh-ui-badge success">Healthy</span>
-                <span class="fh-ui-badge accent">High</span>
-                <span class="fh-ui-badge warning">Warning</span>
-                <span class="fh-ui-badge error">Critical</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="hero-preview-pane">
-            <div class="fh-ui-stat-grid">
-              <div class="fh-ui-stat">
-                <div class="fh-ui-stat-value fh-ui-text-primary">10.5 KB</div>
-                <div class="fh-ui-stat-label">Gzipped Core</div>
-              </div>
-              <div class="fh-ui-stat">
-                <div class="fh-ui-stat-value fh-ui-text-success">19 / 19</div>
-                <div class="fh-ui-stat-label">WCAG AA Checks</div>
-              </div>
-            </div>
-
-            <div>
-              <div class="fh-ui-flex fh-ui-justify-between fh-ui-items-center" style="font-size:0.82rem;margin-bottom:5px;">
-                <span class="fh-ui-text-muted">Bundle Budget Headroom</span>
-                <strong>98% optimal</strong>
-              </div>
-              <meter class="fh-ui-meter fh-ui-meter-lg" min="0" max="100" low="40" high="80" optimum="95" value="94"></meter>
-            </div>
-
-            <div class="fh-ui-alert fh-ui-alert-success" style="margin:0;padding:0.75rem 1rem;">
-              <div class="fh-ui-alert-content">
-                <p class="fh-ui-alert-title" style="font-size:0.88rem;">Strict-CSP Verified</p>
-                <p class="fh-ui-alert-text" style="font-size:0.82rem;">One stylesheet, SHA-384 SRI manifest, zero runtime scripts.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+  <!-- Navbar Color Theme Brush Popover -->
+  <div id="theme-popover" class="theme-popover" popover>
+    <p class="theme-popover-title">Color Themes</p>
+    <div class="theme-presets">
+      <button type="button" class="theme-preset active" data-primary="#0070F3" data-accent="#FF8A00" data-color="#0070F3">
+        <span>Fathead Blue &amp; Orange</span>
+        <span class="preset-pair"><span class="preset-swatch" style="background:#0070F3;"></span><span class="preset-swatch" style="background:#FF8A00;"></span></span>
+      </button>
+      <button type="button" class="theme-preset" data-primary="#1D4ED8" data-accent="#F59E0B" data-color="#1D4ED8">
+        <span>Cyberdog Gold</span>
+        <span class="preset-pair"><span class="preset-swatch" style="background:#1D4ED8;"></span><span class="preset-swatch" style="background:#F59E0B;"></span></span>
+      </button>
+      <button type="button" class="theme-preset" data-primary="#16803C" data-accent="#FB923C" data-color="#16803C">
+        <span>Forest &amp; Coral</span>
+        <span class="preset-pair"><span class="preset-swatch" style="background:#16803C;"></span><span class="preset-swatch" style="background:#FB923C;"></span></span>
+      </button>
+      <button type="button" class="theme-preset" data-primary="#7C3AED" data-accent="#38BDF8" data-color="#7C3AED">
+        <span>Violet &amp; Sky</span>
+        <span class="preset-pair"><span class="preset-swatch" style="background:#7C3AED;"></span><span class="preset-swatch" style="background:#38BDF8;"></span></span>
+      </button>
+      <button type="button" class="theme-preset" data-primary="#BE123C" data-accent="#FFB020" data-color="#BE123C">
+        <span>Crimson &amp; Amber</span>
+        <span class="preset-pair"><span class="preset-swatch" style="background:#BE123C;"></span><span class="preset-swatch" style="background:#FFB020;"></span></span>
+      </button>
     </div>
-  </section>
 
-  <!-- Zero-JS Preview Targets (all cleanly dismissible) -->
+    <div class="theme-custom-row">
+      <label class="theme-custom-field">
+        <span>Primary</span>
+        <input type="color" id="custom-primary" class="color-input" value="#0070F3" aria-label="Custom primary color" />
+      </label>
+      <label class="theme-custom-field">
+        <span>Accent</span>
+        <input type="color" id="custom-accent" class="color-input" value="#FF8A00" aria-label="Custom accent color" />
+      </label>
+    </div>
+
+    <div class="fh-ui-flex fh-ui-justify-between fh-ui-items-center fh-ui-gap-xs">
+      <label class="fh-ui-chip" style="padding:0.22em 0.68em;font-size:0.78rem;"><input type="checkbox" id="flat-toggle" />Flat mode</label>
+      <button type="button" id="theme-reset" class="fh-ui-button fh-ui-button-sm ghost">Reset</button>
+    </div>
+  </div>
+
+  <!-- Subtle Auto-Hiding Section Indicator HUD -->
+  <aside id="section-hud" class="section-hud" aria-label="Section navigation">
+    <div id="hud-pill" class="section-hud-pill" aria-live="polite">01 / 06 · Overview</div>
+    <div class="section-hud-rail">
+      <button type="button" id="hud-prev" class="hud-arrow" aria-label="Previous section">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15" /></svg>
+      </button>
+      <button type="button" class="hud-dot active" data-target="hero" aria-label="Overview"></button>
+      <button type="button" class="hud-dot" data-target="principles" aria-label="Cognitive Design"></button>
+      <button type="button" class="hud-dot" data-target="scale" aria-label="Golden Ratio"></button>
+      <button type="button" class="hud-dot" data-target="performance" aria-label="Performance"></button>
+      <button type="button" class="hud-dot" data-target="try-it" aria-label="Live Controls"></button>
+      <button type="button" class="hud-dot" data-target="faq" aria-label="Questions"></button>
+      <button type="button" id="hud-next" class="hud-arrow" aria-label="Next section">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9" /></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Full-Viewport Snapscroll Shell -->
+  <main id="snap-shell" class="snap-shell">
+
+    <!-- Screen 1: Minimalist Hero -->
+    <section id="hero" class="snap-section hero-section" data-title="Overview">
+      <div class="snap-inner">
+        <h1 class="hero-title hero-anim-1">Fathead UI</h1>
+        <p class="hero-subtitle hero-anim-2">A calm, CSS-first UI kit shaped by cognitive design and 1.618.</p>
+        <p class="hero-desc hero-anim-2">Built for high-performance apps that need clean structure, readable contrast, and zero JavaScript overhead. Drop one stylesheet into any stack and ship.</p>
+
+        <div class="install-bar hero-anim-3">
+          <code id="install-code">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v0.6.0/dist/fathead-ui.min.css" /&gt;</code>
+          <button type="button" id="copy-install" class="fh-ui-button fh-ui-button-sm ghost">Copy</button>
+        </div>
+
+        <div class="hero-actions hero-anim-4">
+          <a href="components.html" class="fh-ui-button">Browse Components</a>
+          <a href="documentation.html" class="fh-ui-button ghost">Documentation</a>
+        </div>
+      </div>
+
+      <button type="button" class="scroll-down-btn" data-next="principles" aria-label="Scroll to next section">
+        <span>Cognitive Design</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+      </button>
+    </section>
+
+    <!-- Screen 2: Cognitive Principles -->
+    <section id="principles" class="snap-section snap-section-alt" data-title="Cognitive Design">
+      <div class="fh-ui-container">
+        <div class="site-section-head">
+          <span class="site-kicker">Why It Feels Calm</span>
+          <h2>Designed around how people actually scan screens</h2>
+          <p>Rooted in the design language of fatheadsolutions.com and daveymason.com, every component reduces visual noise so users focus on decisions instead of chrome.</p>
+        </div>
+
+        <div class="fh-ui-grid">
+          <article class="fh-ui-card" style="margin-bottom:0;">
+            <h3>Clear Chunking</h3>
+            <p class="fh-ui-text-muted">Cards, tables, and form groups separate cleanly with subtle surfaces and consistent spacing, so dense dashboards stay easy to parse.</p>
+          </article>
+          <article class="fh-ui-card" style="margin-bottom:0;">
+            <h3>Predictable Feedback</h3>
+            <p class="fh-ui-text-muted">Outer panels stay calm while buttons, chips, rows, and alerts respond locally under the pointer. You always know what is interactive.</p>
+          </article>
+          <article class="fh-ui-card" style="margin-bottom:0;">
+            <h3>Accessible by Default</h3>
+            <p class="fh-ui-text-muted">Automated 19-point WCAG 2.1 AA contrast checks run across light and dark modes, with visible keyboard focus rings and reduced-motion support.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 3: Golden Ratio Scale -->
+    <section id="scale" class="snap-section" data-title="Golden Ratio">
+      <div class="fh-ui-container">
+        <div class="site-section-head">
+          <span class="site-kicker">Mathematical Rhythm</span>
+          <h2>Golden Ratio Spacing (φ = 1.618)</h2>
+          <p>Every spacing token derives from one fluid <code>--fh-base</code> variable that scales smoothly from mobile phones up to 4K displays.</p>
+        </div>
+
+        <div class="phi-list">
+          <div class="phi-row"><code class="fh-ui-code">--fh-xxs</code><span class="phi-formula fh-ui-text-muted">base / φ³</span><div><div class="phi-bar" style="width: 8%;"></div></div><span class="fh-ui-text-muted">0.24x</span></div>
+          <div class="phi-row"><code class="fh-ui-code">--fh-xs</code><span class="phi-formula fh-ui-text-muted">base / φ²</span><div><div class="phi-bar" style="width: 14%;"></div></div><span class="fh-ui-text-muted">0.38x</span></div>
+          <div class="phi-row"><code class="fh-ui-code">--fh-sm</code><span class="phi-formula fh-ui-text-muted">base / φ</span><div><div class="phi-bar" style="width: 24%;"></div></div><span class="fh-ui-text-muted">0.62x</span></div>
+          <div class="phi-row"><code class="fh-ui-code">--fh-md</code><span class="phi-formula fh-ui-text-muted">base</span><div><div class="phi-bar" style="width: 38%;"></div></div><span class="fh-ui-text-muted">1.00x</span></div>
+          <div class="phi-row"><code class="fh-ui-code">--fh-lg</code><span class="phi-formula fh-ui-text-muted">base × φ</span><div><div class="phi-bar" style="width: 60%;"></div></div><span class="fh-ui-text-muted">1.62x</span></div>
+          <div class="phi-row"><code class="fh-ui-code">--fh-xl</code><span class="phi-formula fh-ui-text-muted">base × φ²</span><div><div class="phi-bar" style="width: 82%;"></div></div><span class="fh-ui-text-muted">2.62x</span></div>
+          <div class="phi-row"><code class="fh-ui-code">--fh-xxl</code><span class="phi-formula fh-ui-text-muted">base × φ³</span><div><div class="phi-bar" style="width: 100%;"></div></div><span class="fh-ui-text-muted">4.24x</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 4: High Performance & Drop-In Flexibility -->
+    <section id="performance" class="snap-section snap-section-alt" data-title="Performance">
+      <div class="fh-ui-container">
+        <div class="site-section-head">
+          <span class="site-kicker">High-Performance Core</span>
+          <h2>Small enough to ship anywhere</h2>
+          <p>Scoped inside <code>.fh-ui</code> and native CSS <code>@layer</code> blocks so you can drop it into Rails, HTMX, Go, Rust WASM, or legacy sites without breaking existing stylesheets.</p>
+        </div>
+
+        <div class="fh-ui-stat-grid" style="margin-bottom: var(--fh-lg);">
+          <div class="fh-ui-stat">
+            <div class="fh-ui-stat-value fh-ui-text-primary">10.5 KB</div>
+            <div class="fh-ui-stat-label">Gzipped CSS</div>
+          </div>
+          <div class="fh-ui-stat">
+            <div class="fh-ui-stat-value fh-ui-text-accent">0 KB</div>
+            <div class="fh-ui-stat-label">Runtime JS</div>
+          </div>
+          <div class="fh-ui-stat">
+            <div class="fh-ui-stat-value fh-ui-text-success">19 / 19</div>
+            <div class="fh-ui-stat-label">WCAG AA Checks</div>
+          </div>
+          <div class="fh-ui-stat">
+            <div class="fh-ui-stat-value">SHA-384</div>
+            <div class="fh-ui-stat-label">SRI Verified</div>
+          </div>
+        </div>
+
+        <p class="fh-ui-text-muted" style="margin:0;">Open the <strong>Theme</strong> brush in the top bar to switch palettes or test your own primary and accent colors live across every component on this page.</p>
+      </div>
+    </section>
+
+    <!-- Screen 5: Live Controls -->
+    <section id="try-it" class="snap-section" data-title="Live Controls">
+      <div class="fh-ui-container">
+        <div class="site-section-head">
+          <span class="site-kicker">Zero-JS Primitives</span>
+          <h2>Try interactive controls right here</h2>
+          <p>Toasts, dialogs, loaders, chips, and accordions work directly with native HTML and CSS. Every overlay includes a clean way to close.</p>
+        </div>
+
+        <div class="fh-ui-flex fh-ui-flex-wrap fh-ui-gap-sm" style="margin-bottom: var(--fh-lg);">
+          <label for="demo-toast-checkbox" class="fh-ui-button">Show Toast</label>
+          <button type="button" class="fh-ui-button accent" onclick="document.getElementById('home-dialog').showModal()">Open Dialog</button>
+          <label for="loader-overlay-checkbox" class="fh-ui-button ghost">Preview Loader</label>
+        </div>
+
+        <div class="fh-ui-flex fh-ui-flex-wrap fh-ui-gap-xs">
+          <label class="fh-ui-chip"><input type="checkbox" checked />Cognitive spacing</label>
+          <label class="fh-ui-chip"><input type="checkbox" checked />1.618 scale</label>
+          <label class="fh-ui-chip"><input type="checkbox" />Container queries</label>
+          <label class="fh-ui-chip"><input type="checkbox" checked />Strict CSP safe</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 6: FAQ & Footer -->
+    <section id="faq" class="snap-section snap-section-alt" data-title="Questions">
+      <div class="fh-ui-container">
+        <div class="site-section-head">
+          <span class="site-kicker">Common Questions</span>
+          <h2>Quick answers</h2>
+        </div>
+
+        <details class="fh-ui-disclosure" name="home-faq" open>
+          <summary>How do I customize the default blue and orange colors?</summary>
+          <div class="fh-ui-disclosure-body">
+            Override <code>--fh-primary</code> and <code>--fh-accent</code> on <code>:root</code> or <code>.fh-ui</code>. All soft tints, borders, focus rings, and hover states recalculate automatically via <code>color-mix(in oklab, ...)</code>.
+          </div>
+        </details>
+        <details class="fh-ui-disclosure" name="home-faq">
+          <summary>Will it clash with my existing CSS?</summary>
+          <div class="fh-ui-disclosure-body">
+            No. Every rule lives inside <code>@layer</code> declarations and uses the <code>.fh-ui-*</code> prefix, so unlayered styles in your app keep priority without fighting <code>!important</code>.
+          </div>
+        </details>
+        <details class="fh-ui-disclosure" name="home-faq">
+          <summary>Can AI coding tools validate Fathead UI markup?</summary>
+          <div class="fh-ui-disclosure-body">
+            Yes. Run the included stdio MCP server (<code>node mcp/server.mjs</code>) to list components, fetch HTML structures, inspect live tokens, and validate class names.
+          </div>
+        </details>
+      </div>
+
+      <footer class="site-footer">
+        <div class="site-footer-inner">
+          <span>Fathead UI v0.6.0 · MIT License · <a href="https://fatheadsolutions.com" target="_blank" rel="noopener">fatheadsolutions.com</a> · <a href="https://daveymason.com" target="_blank" rel="noopener">daveymason.com</a></span>
+          <div class="fh-ui-flex fh-ui-gap-md">
+            <a href="components.html" class="fh-ui-text-muted">Components</a>
+            <a href="documentation.html" class="fh-ui-text-muted">Docs</a>
+            <a href="https://github.com/daveymason/fathead-ui" class="fh-ui-text-muted" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Dismissible Zero-JS Overlays -->
   <input type="checkbox" id="demo-toast-checkbox" class="fh-ui-toast-checkbox fh-ui-visually-hidden" />
   <div id="demo-toast" class="fh-ui-toast" role="status">
-    <span>Build deployed — zero-JS notification active.</span>
+    <span>Toast notification active.</span>
     <label for="demo-toast-checkbox" class="fh-ui-button fh-ui-button-sm ghost">Dismiss</label>
   </div>
 
@@ -156,14 +283,14 @@
     <label for="loader-overlay-checkbox" class="fh-ui-button fh-ui-button-sm">Close Loader</label>
   </div>
 
-  <dialog id="hero-dialog" class="fh-ui-dialog">
+  <dialog id="home-dialog" class="fh-ui-dialog">
     <div class="fh-ui-dialog-content">
       <div class="fh-ui-dialog-header">
-        <h3>Native &lt;dialog&gt; Top Layer</h3>
+        <h3>Native Dialog</h3>
         <button type="button" class="fh-ui-dialog-close" aria-label="Close dialog" onclick="this.closest('dialog').close()">&times;</button>
       </div>
       <div class="fh-ui-dialog-body">
-        <p>Rendered natively in the browser top layer with <code>@starting-style</code> entry transitions, backdrop blur, focus trapping, and <code>Esc</code> dismissal.</p>
+        <p>Uses the browser top layer with backdrop blur, keyboard focus trapping, and Escape dismissal.</p>
       </div>
       <div class="fh-ui-dialog-footer">
         <button type="button" class="fh-ui-button fh-ui-button-sm ghost" onclick="this.closest('dialog').close()">Cancel</button>
@@ -172,127 +299,131 @@
     </div>
   </dialog>
 
-  <main class="fh-ui-container site-page">
-    <!-- Core Engineering Pillars -->
-    <section class="site-section" aria-label="Core architecture">
-      <div class="fh-ui-feature-grid">
-        <article class="fh-ui-feature-card">
-          <div class="fh-ui-feature-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>
-          </div>
-          <h3>Zero Runtime JavaScript</h3>
-          <p class="fh-ui-text-muted">Tabs, exclusive accordions, off-canvas drawers, dialogs, anchored popovers, banners, and post-interaction form validation run natively in HTML and CSS.</p>
-        </article>
-
-        <article class="fh-ui-feature-card">
-          <div class="fh-ui-feature-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3" /><line x1="14" y1="3" x2="14" y2="21" /><line x1="14" y1="12" x2="21" y2="12" /></svg>
-          </div>
-          <h3>Mathematical Scale (φ = 1.618)</h3>
-          <p class="fh-ui-text-muted">Every spacing step derives deterministically from a single fluid <code>--fh-base</code> clamp via golden-ratio progression, with <code>@container</code> responsiveness.</p>
-        </article>
-
-        <article class="fh-ui-feature-card">
-          <div class="fh-ui-feature-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" opacity="0.2" /></svg>
-          </div>
-          <h3>100% color-mix(in oklab)</h3>
-          <p class="fh-ui-text-muted">Override <code>--fh-primary</code> once and every button glow, chip tint, focus ring, alert surface, and table header recalculates perceptually in both themes.</p>
-        </article>
-
-        <article class="fh-ui-feature-card">
-          <div class="fh-ui-feature-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><polyline points="9 12 11 14 15 10" /></svg>
-          </div>
-          <h3>WCAG 2.1 AA &amp; MCP Native</h3>
-          <p class="fh-ui-text-muted">Automated 19-point contrast verification across light and dark modes, strict CSP safety, SHA-384 SRI hashes, and a zero-dep <code>fathead-ui-mcp</code> server.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Mathematical Scale -->
-    <section class="site-section">
-      <div class="fh-ui-card">
-        <div class="site-section-head">
-          <span class="site-kicker">Proportional System</span>
-          <h2>Golden Ratio Spacing Scale</h2>
-          <p>All margins, gaps, radii, and paddings compute from <code>--fh-base</code> using <code>--fh-golden: 1.618</code>, ensuring harmonious visual rhythm across viewports.</p>
-        </div>
-
-        <div class="phi-list">
-          <div class="phi-row"><code class="fh-ui-code">--fh-xxs</code><span class="phi-formula fh-ui-text-muted">base / φ³</span><div><div class="phi-bar" style="width: 8%;"></div></div><span class="fh-ui-text-muted">~4px</span></div>
-          <div class="phi-row"><code class="fh-ui-code">--fh-xs</code><span class="phi-formula fh-ui-text-muted">base / φ²</span><div><div class="phi-bar" style="width: 14%;"></div></div><span class="fh-ui-text-muted">~6px</span></div>
-          <div class="phi-row"><code class="fh-ui-code">--fh-sm</code><span class="phi-formula fh-ui-text-muted">base / φ</span><div><div class="phi-bar" style="width: 24%;"></div></div><span class="fh-ui-text-muted">~10px</span></div>
-          <div class="phi-row"><code class="fh-ui-code">--fh-md</code><span class="phi-formula fh-ui-text-muted">base</span><div><div class="phi-bar" style="width: 38%;"></div></div><span class="fh-ui-text-muted">~16px</span></div>
-          <div class="phi-row"><code class="fh-ui-code">--fh-lg</code><span class="phi-formula fh-ui-text-muted">base × φ</span><div><div class="phi-bar" style="width: 60%;"></div></div><span class="fh-ui-text-muted">~26px</span></div>
-          <div class="phi-row"><code class="fh-ui-code">--fh-xl</code><span class="phi-formula fh-ui-text-muted">base × φ²</span><div><div class="phi-bar" style="width: 82%;"></div></div><span class="fh-ui-text-muted">~42px</span></div>
-          <div class="phi-row"><code class="fh-ui-code">--fh-xxl</code><span class="phi-formula fh-ui-text-muted">base × φ³</span><div><div class="phi-bar" style="width: 100%;"></div></div><span class="fh-ui-text-muted">~68px</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Architecture FAQ -->
-    <section class="site-section">
-      <div class="fh-ui-card">
-        <div class="site-section-head">
-          <span class="site-kicker">Engineering Notes</span>
-          <h2>Common Questions</h2>
-        </div>
-
-        <details class="fh-ui-disclosure" name="home-faq" open>
-          <summary>How does FatheadUI work with strict Content Security Policies?</summary>
-          <div class="fh-ui-disclosure-body">
-            FatheadUI ships zero runtime JavaScript and zero inline event handlers. Serve <code>dist/fathead-ui.min.css</code> from your origin or jsDelivr with the generated SHA-384 SRI hash and run under <code>script-src 'self'; style-src 'self'</code>.
-          </div>
-        </details>
-        <details class="fh-ui-disclosure" name="home-faq">
-          <summary>Can I customize brand colors without compiling Sass or PostCSS?</summary>
-          <div class="fh-ui-disclosure-body">
-            Yes. Override <code>--fh-primary</code> on <code>:root</code> or <code>.fh-ui</code> with any CSS color. Every button sheen, glow, focus ring, chip tint, alert surface, and table header updates automatically via <code>color-mix(in oklab, ...)</code>.
-          </div>
-        </details>
-        <details class="fh-ui-disclosure" name="home-faq">
-          <summary>How do AI coding agents generate valid FatheadUI markup?</summary>
-          <div class="fh-ui-disclosure-body">
-            Run the bundled zero-dependency stdio MCP server (<code>node mcp/server.mjs</code> / <code>npx fathead-ui-mcp</code>). It exposes <code>list_components</code>, <code>get_component</code>, <code>get_tokens</code>, and <code>validate_html</code> so agents verify exact DOM contracts and class names.
-          </div>
-        </details>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="site-footer-inner">
-      <span>FatheadUI v0.5.1 — MIT License · Zero-dependency CSS architecture</span>
-      <div class="fh-ui-flex fh-ui-gap-md">
-        <a href="components.html" class="fh-ui-text-muted">Components</a>
-        <a href="documentation.html" class="fh-ui-text-muted">Documentation</a>
-        <a href="https://github.com/daveymason/fathead-ui" class="fh-ui-text-muted" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
-  </footer>
-
   <script>
-    const body = document.body;
-    const themeBtn = document.getElementById("theme-toggle");
-    const themeLabel = document.getElementById("theme-label");
-    themeBtn.addEventListener("click", () => {
-      const next = body.dataset.theme === "dark" ? "light" : "dark";
-      body.dataset.theme = next;
-      themeLabel.textContent = next === "dark" ? "Light" : "Dark";
-    });
-    document.querySelectorAll(".swatch[data-color]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.documentElement.style.setProperty("--fh-primary", btn.dataset.color);
+    (function () {
+      const body = document.body;
+      const root = document.documentElement;
+      const STORAGE_KEY = "fh-ui-theme-v1";
+      const DEFAULTS = { mode: "light", primary: "#0070F3", accent: "#FF8A00", flat: false };
+
+      const themeBtn = document.getElementById("theme-toggle");
+      const themeLabel = document.getElementById("theme-label");
+      const customPrimary = document.getElementById("custom-primary");
+      const customAccent = document.getElementById("custom-accent");
+      const flatToggle = document.getElementById("flat-toggle");
+      const presets = document.querySelectorAll(".theme-preset");
+
+      function loadState() {
+        try { return Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}")); }
+        catch { return Object.assign({}, DEFAULTS); }
+      }
+
+      let state = loadState();
+
+      function applyState(save) {
+        body.dataset.theme = state.mode;
+        themeLabel.textContent = state.mode === "dark" ? "Light" : "Dark";
+        root.style.setProperty("--fh-primary", state.primary);
+        root.style.setProperty("--fh-accent", state.accent);
+        body.classList.toggle("fh-ui-flat", Boolean(state.flat));
+        customPrimary.value = state.primary;
+        customAccent.value = state.accent;
+        flatToggle.checked = Boolean(state.flat);
+        presets.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.primary.toLowerCase() === state.primary.toLowerCase() && btn.dataset.accent.toLowerCase() === state.accent.toLowerCase());
+        });
+        if (save) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+        }
+      }
+
+      applyState(false);
+
+      themeBtn.addEventListener("click", () => {
+        state.mode = state.mode === "dark" ? "light" : "dark";
+        applyState(true);
       });
-    });
-    const copyBtn = document.getElementById("copy-install");
-    copyBtn.addEventListener("click", () => {
-      const text = document.getElementById("install-code").textContent;
-      if (navigator.clipboard) navigator.clipboard.writeText(text);
-      copyBtn.textContent = "Copied";
-      setTimeout(() => { copyBtn.textContent = "Copy"; }, 1800);
-    });
+
+      presets.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.primary = btn.dataset.primary;
+          state.accent = btn.dataset.accent;
+          applyState(true);
+        });
+      });
+
+      customPrimary.addEventListener("input", () => { state.primary = customPrimary.value; applyState(true); });
+      customAccent.addEventListener("input", () => { state.accent = customAccent.value; applyState(true); });
+      flatToggle.addEventListener("change", () => { state.flat = flatToggle.checked; applyState(true); });
+      document.getElementById("theme-reset").addEventListener("click", () => { state = Object.assign({}, DEFAULTS); applyState(true); });
+
+      const copyBtn = document.getElementById("copy-install");
+      copyBtn.addEventListener("click", () => {
+        const text = document.getElementById("install-code").textContent;
+        if (navigator.clipboard) navigator.clipboard.writeText(text);
+        copyBtn.textContent = "Copied";
+        setTimeout(() => { copyBtn.textContent = "Copy"; }, 1800);
+      });
+
+      // Full-screen snapscroll navigation + auto-hiding section HUD
+      const shell = document.getElementById("snap-shell");
+      const sections = Array.from(shell.querySelectorAll(".snap-section"));
+      const hud = document.getElementById("section-hud");
+      const hudPill = document.getElementById("hud-pill");
+      const dots = Array.from(document.querySelectorAll(".hud-dot"));
+      let activeIndex = 0;
+      let hideTimer = null;
+
+      function revealHud() {
+        hud.classList.add("is-visible");
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => { hud.classList.remove("is-visible"); }, 1800);
+      }
+
+      function updateHud(index) {
+        activeIndex = index;
+        const sec = sections[index];
+        const num = String(index + 1).padStart(2, "0");
+        const total = String(sections.length).padStart(2, "0");
+        hudPill.textContent = num + " / " + total + " · " + (sec.dataset.title || "");
+        dots.forEach((d, i) => d.classList.toggle("active", i === index));
+        revealHud();
+      }
+
+      function goTo(index) {
+        const clamped = Math.max(0, Math.min(sections.length - 1, index));
+        sections[clamped].scrollIntoView({ behavior: "smooth" });
+        updateHud(clamped);
+      }
+
+      dots.forEach((dot, i) => dot.addEventListener("click", () => goTo(i)));
+      document.getElementById("hud-prev").addEventListener("click", () => goTo(activeIndex - 1));
+      document.getElementById("hud-next").addEventListener("click", () => goTo(activeIndex + 1));
+      document.querySelectorAll("[data-next]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = sections.findIndex((s) => s.id === btn.dataset.next);
+          if (idx >= 0) goTo(idx);
+        });
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = sections.indexOf(entry.target);
+            if (idx >= 0) updateHud(idx);
+          }
+        });
+      }, { root: shell, threshold: 0.55 });
+
+      sections.forEach((s) => observer.observe(s));
+      shell.addEventListener("scroll", revealHud, { passive: true });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.target.matches("input, textarea, select, button, a, summary")) return;
+        if (e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); goTo(activeIndex + 1); }
+        else if (e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); goTo(activeIndex - 1); }
+      });
+    })();
   </script>
 </body>
 </html>

@@ -1,6 +1,6 @@
-# Available HTML Elements in FatheadUI (v<!-- fh:version -->0.5.1<!-- /fh:version -->)
+# Available HTML Elements in FatheadUI (v<!-- fh:version -->0.6.0<!-- /fh:version -->)
 
-`dist/fathead-ui.min.css` (**<!-- fh:core-gzip -->10.50 KB<!-- /fh:core-gzip -->** gzipped, SRI: <!-- fh:core-sri -->`sha384-tEIOh0XJ+ZCaHfanI2bds/ZVDR9HCMcWKO4f/yX6JhQvejc0JzJ25Tu4kRn9MixN`<!-- /fh:core-sri -->) + optional `dist/marketing.min.css` (**<!-- fh:marketing-gzip -->0.95 KB<!-- /fh:marketing-gzip -->** gzipped)
+`dist/fathead-ui.min.css` (**<!-- fh:core-gzip -->10.50 KB<!-- /fh:core-gzip -->** gzipped, SRI: <!-- fh:core-sri -->`sha384-vnFoZMojL09Dv6iDxl3XSsWXeZxvdtCeH0wqQ4v8HJKQas1PzPGwEsIk+2KgQh5A`<!-- /fh:core-sri -->) + optional `dist/marketing.min.css` (**<!-- fh:marketing-gzip -->0.95 KB<!-- /fh:marketing-gzip -->** gzipped)
 
 ## Layout & Structure
 - `.fh-ui-container` / `.fh-ui-container-wide` — Centered page container (`960px` / `1400px`, `@container` enabled)

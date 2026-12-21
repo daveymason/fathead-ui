@@ -378,8 +378,8 @@ async function runBrowserChecks() {
 
     // Native exclusive <details name="ex-acc"> accordion
     await evalJS(`document.querySelector('label[for="ex-t1"]').click()`);
-    await evalJS(`document.querySelectorAll('#interactive details summary')[1].click()`);
-    const accState = await evalJS(`Array.from(document.querySelectorAll('#interactive details')).map(d => d.open)`);
+    await evalJS(`document.querySelectorAll('#interactive details[name="ex-acc"] summary')[1].click()`);
+    const accState = await evalJS(`Array.from(document.querySelectorAll('#interactive details[name="ex-acc"]')).map(d => d.open)`);
     assert.deepEqual(accState, [false, true], `Exclusive <details name> accordion failed: ${JSON.stringify(accState)}`);
 
     // Desktop + Mobile overflow checks in Light & Dark themes

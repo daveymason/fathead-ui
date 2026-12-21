@@ -1,5 +1,5 @@
 @layer components {
-  /* Buttons — Apple / macOS luminous glass sheen, smooth 12px curves & tactile press */
+  /* Buttons: clear affordance, tactile press, cognitive-friendly elevation */
   .fh-ui-button {
     --_btn-bg: var(--fh-primary);
     background: var(--fh-sheen) var(--_btn-bg);

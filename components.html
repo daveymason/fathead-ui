@@ -4,46 +4,58 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <title>Components — FatheadUI</title>
-  <meta name="description" content="Interactive component catalog and live color-mix(in oklab) theme studio for FatheadUI." />
-  <link rel="icon" href="./favicon.ico" />
-  <link rel="stylesheet" href="./dist/fathead-ui.min.css" />
-  <link rel="stylesheet" href="./dist/marketing.min.css" />
-  <link rel="stylesheet" href="./demo/site.css" />
+  <title>Components - Fathead UI</title>
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+  <link rel="stylesheet" href="dist/fathead-ui.min.css" />
+  <link rel="stylesheet" href="dist/marketing.min.css" />
+  <link rel="stylesheet" href="demo/site.css" />
 </head>
 <body class="fh-ui" data-theme="light">
+
   <!-- Zero-JS Dismissible Announcement Banner -->
-  <input type="checkbox" id="top-banner-dismiss" class="fh-ui-banner-checkbox" />
+  <input type="checkbox" id="banner-dismiss" class="fh-ui-banner-checkbox fh-ui-visually-hidden" />
   <div class="fh-ui-banner" role="region" aria-label="Release announcement">
-    <span><strong>FatheadUI v0.5.1</strong> — Apple / macOS glassmorphic surfaces, verified WCAG 2.1 AA contrast, 100% <span class="fh-ui-code">color-mix(in oklab)</span>, zero runtime JavaScript.</span>
-    <label for="top-banner-dismiss" class="fh-ui-banner-close" aria-label="Dismiss announcement">Dismiss</label>
+    <span><strong>Fathead UI v0.6.0</strong> · Fluid 4K scaling, cognitive spacing (1.618), live color themes, and 19/19 WCAG AA contrast.</span>
+    <label for="banner-dismiss" class="fh-ui-banner-close" aria-label="Dismiss announcement">&times;</label>
   </div>
 
-  <!-- Unified Architectural Navbar -->
+  <!-- Mobile Off-Canvas Navigation Drawer -->
+  <div id="mobile-nav" class="fh-ui-drawer-panel" popover>
+    <div class="fh-ui-drawer-header">
+      <strong>Components</strong>
+      <button type="button" class="fh-ui-button fh-ui-button-sm ghost" popovertarget="mobile-nav" popovertargetaction="hide">Close</button>
+    </div>
+    <nav class="site-rail-nav" style="padding: var(--fh-sm);">
+      <a href="#controls">Buttons &amp; Chips</a>
+      <a href="#surfaces">Surfaces &amp; Data</a>
+      <a href="#forms">Forms &amp; Validation</a>
+      <a href="#feedback">Alerts &amp; Meters</a>
+      <a href="#interactive">Tabs, Dialogs &amp; Popovers</a>
+      <a href="#marketing">Marketing Blocks</a>
+      <a href="#cdn">CDN &amp; SRI</a>
+    </nav>
+  </div>
+
   <header class="fh-ui-navbar">
     <div class="site-nav">
       <div class="fh-ui-flex fh-ui-items-center fh-ui-gap-sm">
-        <button type="button" class="fh-ui-button fh-ui-button-sm ghost site-mobile-btn" popovertarget="mobile-nav" aria-label="Open component catalog">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" /></svg>
-          <span>Catalog</span>
-        </button>
+        <button type="button" class="fh-ui-button fh-ui-button-sm ghost site-mobile-btn" popovertarget="mobile-nav" aria-label="Open component index">Menu</button>
         <a href="index.html" class="site-brand">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
-            <line x1="14.2" y1="4.5" x2="14.2" y2="19.5" />
-            <line x1="14.2" y1="11.8" x2="21.5" y2="11.8" />
-          </svg>
-          <span>FatheadUI</span>
-          <span class="fh-ui-code">v0.5.1</span>
+          <span class="site-brand-dot" aria-hidden="true"></span>
+          <span>Fathead UI</span>
+          <span class="fh-ui-code">v0.6.0</span>
         </a>
       </div>
-
       <nav class="site-links" aria-label="Primary navigation">
         <a href="index.html" class="site-link">Overview</a>
         <a href="components.html" class="site-link" aria-current="page">Components</a>
-        <a href="documentation.html" class="site-link">Documentation</a>
+        <a href="documentation.html" class="site-link">Docs</a>
         <a href="https://github.com/daveymason/fathead-ui" class="site-link" target="_blank" rel="noopener">GitHub</a>
-        <button type="button" id="theme-toggle" class="fh-ui-button fh-ui-button-sm ghost icon-btn" aria-label="Toggle color theme">
+        <button type="button" class="fh-ui-button fh-ui-button-sm ghost icon-btn" popovertarget="theme-popover" aria-label="Choose color theme">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18.37 2.63 14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z" /><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7" /></svg>
+          <span>Theme</span>
+        </button>
+        <button type="button" id="theme-toggle" class="fh-ui-button fh-ui-button-sm ghost icon-btn" aria-label="Toggle light or dark mode">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z" /></svg>
           <span id="theme-label">Dark</span>
         </button>
@@ -51,91 +63,98 @@
     </div>
   </header>
 
-  <!-- Mobile Catalog Drawer (Native Popover) -->
-  <aside id="mobile-nav" popover class="fh-ui-drawer-panel" aria-label="Component sections">
-    <div class="fh-ui-flex fh-ui-items-center fh-ui-justify-between" style="margin-bottom:var(--fh-md);">
-      <strong>Components</strong>
-      <button type="button" class="fh-ui-button fh-ui-button-sm ghost" popovertarget="mobile-nav" popovertargetaction="hide">Close</button>
+  <!-- Navbar Color Theme Brush Popover -->
+  <div id="theme-popover" class="theme-popover" popover>
+    <p class="theme-popover-title">Color Themes</p>
+    <div class="theme-presets">
+      <button type="button" class="theme-preset active" data-primary="#0070F3" data-accent="#FF8A00" data-color="#0070F3">
+        <span>Fathead Blue &amp; Orange</span>
+        <span class="preset-pair"><span class="preset-swatch" style="background:#0070F3;"></span><span class="preset-swatch" style="background:#FF8A00;"></span></span>
+      </button>
+      <button type="button" class="theme-preset" data-primary="#1D4ED8" data-accent="#F59E0B" data-color="#1D4ED8">
+        <span>Cyberdog Gold</span>
+        <span class="preset-pair"><span class="preset-swatch" style="background:#1D4ED8;"></span><span class="preset-swatch" style="background:#F59E0B;"></span></span>
+      </button>
+      <button type="button" class="theme-preset" data-primary="#16803C" data-accent="#FB923C" data-color="#16803C">
+        <span>Forest &amp; Coral</span>
+        <span class="preset-pair"><span class="preset-swatch" style="background:#16803C;"></span><span class="preset-swatch" style="background:#FB923C;"></span></span>
+      </button>
+      <button type="button" class="theme-preset" data-primary="#7C3AED" data-accent="#38BDF8" data-color="#7C3AED">
+        <span>Violet &amp; Sky</span>
+        <span class="preset-pair"><span class="preset-swatch" style="background:#7C3AED;"></span><span class="preset-swatch" style="background:#38BDF8;"></span></span>
+      </button>
+      <button type="button" class="theme-preset" data-primary="#BE123C" data-accent="#FFB020" data-color="#BE123C">
+        <span>Crimson &amp; Amber</span>
+        <span class="preset-pair"><span class="preset-swatch" style="background:#BE123C;"></span><span class="preset-swatch" style="background:#FFB020;"></span></span>
+      </button>
     </div>
-    <nav class="site-rail-nav">
-      <a href="#theming">Theming &amp; CDN</a>
-      <a href="#controls">Buttons &amp; Controls</a>
-      <a href="#surfaces">Surfaces &amp; Data</a>
-      <a href="#forms">Forms &amp; Validation</a>
-      <a href="#feedback">Feedback &amp; Status</a>
-      <a href="#interactive">Zero-JS Interactive</a>
-      <a href="#marketing">Marketing Add-On</a>
-    </nav>
+
+    <div class="theme-custom-row">
+      <label class="theme-custom-field">
+        <span>Primary</span>
+        <input type="color" id="custom-primary" class="color-input" value="#0070F3" aria-label="Custom primary color" />
+      </label>
+      <label class="theme-custom-field">
+        <span>Accent</span>
+        <input type="color" id="custom-accent" class="color-input" value="#FF8A00" aria-label="Custom accent color" />
+      </label>
+    </div>
+
+    <div class="fh-ui-flex fh-ui-justify-between fh-ui-items-center fh-ui-gap-xs">
+      <label class="fh-ui-chip" style="padding:0.22em 0.68em;font-size:0.78rem;"><input type="checkbox" id="flat-toggle" />Flat mode</label>
+      <button type="button" id="theme-reset" class="fh-ui-button fh-ui-button-sm ghost">Reset</button>
+    </div>
+  </div>
+
+  <!-- Subtle Auto-Hiding Section Indicator HUD -->
+  <aside id="section-hud" class="section-hud" aria-label="Component section indicator">
+    <div id="hud-pill" class="section-hud-pill" aria-live="polite">01 / 07 · Buttons &amp; Chips</div>
+    <div class="section-hud-rail">
+      <button type="button" id="hud-prev" class="hud-arrow" aria-label="Previous component">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15" /></svg>
+      </button>
+      <button type="button" class="hud-dot active" data-target="controls" aria-label="Buttons and Chips"></button>
+      <button type="button" class="hud-dot" data-target="surfaces" aria-label="Surfaces and Data"></button>
+      <button type="button" class="hud-dot" data-target="forms" aria-label="Forms and Validation"></button>
+      <button type="button" class="hud-dot" data-target="feedback" aria-label="Alerts and Meters"></button>
+      <button type="button" class="hud-dot" data-target="interactive" aria-label="Tabs and Dialogs"></button>
+      <button type="button" class="hud-dot" data-target="marketing" aria-label="Marketing"></button>
+      <button type="button" class="hud-dot" data-target="cdn" aria-label="CDN and SRI"></button>
+      <button type="button" id="hud-next" class="hud-arrow" aria-label="Next component">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9" /></svg>
+      </button>
+    </div>
   </aside>
 
   <div class="site-shell">
-    <!-- Sticky Left Rail -->
-    <aside class="site-rail" aria-label="Component catalog">
-      <div class="site-rail-label">Library</div>
+    <aside class="site-rail" aria-label="Component sections">
+      <div class="site-rail-label">Components</div>
       <nav class="site-rail-nav">
-        <a href="#theming" class="active">Theming &amp; CDN</a>
-        <a href="#controls">Buttons &amp; Controls</a>
+        <a href="#controls" class="active">Buttons &amp; Chips</a>
         <a href="#surfaces">Surfaces &amp; Data</a>
         <a href="#forms">Forms &amp; Validation</a>
-        <a href="#feedback">Feedback &amp; Status</a>
-        <a href="#interactive">Zero-JS Interactive</a>
-        <a href="#marketing">Marketing Add-On</a>
+        <a href="#feedback">Alerts &amp; Meters</a>
+        <a href="#interactive">Tabs, Dialogs &amp; Popovers</a>
+        <a href="#marketing">Marketing Blocks</a>
+        <a href="#cdn">CDN &amp; SRI</a>
       </nav>
     </aside>
 
-    <!-- Main Component Canvas -->
     <main class="site-canvas">
-      <!-- Live Theme Studio Toolbar -->
-      <div class="studio-bar" aria-label="Live theme customizer">
-        <div class="fh-ui-flex fh-ui-items-center fh-ui-gap-sm fh-ui-flex-wrap">
-          <label class="fh-ui-flex fh-ui-items-center fh-ui-gap-xs" title="Override --fh-primary live">
-            <span class="fh-ui-text-muted" style="font-size:0.82rem;font-weight:500;">Primary Token</span>
-            <input type="color" id="primary-picker" class="color-input" value="#0066CC" aria-label="Pick primary brand color" />
-          </label>
-          <div class="fh-ui-flex fh-ui-gap-xs" role="group" aria-label="Preset accent colors">
-            <button type="button" class="swatch" data-color="#0066CC" style="background:#0066CC" title="Cobalt"></button>
-            <button type="button" class="swatch" data-color="#7C3AED" style="background:#7C3AED" title="Violet"></button>
-            <button type="button" class="swatch" data-color="#147D42" style="background:#147D42" title="Emerald"></button>
-            <button type="button" class="swatch" data-color="#C92A2A" style="background:#C92A2A" title="Crimson"></button>
-            <button type="button" class="swatch" data-color="#1E293B" style="background:#1E293B" title="Graphite"></button>
-          </div>
-          <label class="fh-ui-chip" title="Disable glass backdrop blur"><input type="checkbox" id="flat-toggle" /> Flat mode</label>
+
+      <!-- 1. Buttons, Controls, Chips & Badges -->
+      <section id="controls" class="fh-ui-card component-screen" data-title="Buttons &amp; Chips">
+        <div class="site-section-head">
+          <span class="site-kicker">Actions &amp; Filters</span>
+          <h2>Buttons, Chips &amp; Badges</h2>
+          <p>Semantic buttons, button groups, segmented controls, selectable filter chips, and status pills. Open <strong>Theme</strong> in the navbar to recolor them live.</p>
         </div>
-        <span id="bundle-badge" class="fh-ui-badge success">Loading SRI…</span>
-      </div>
-
-      <!-- Theming & CDN -->
-      <section class="fh-ui-card" id="theming" style="margin-bottom:0;">
-        <span class="site-kicker">Foundation</span>
-        <h2>Dynamic Theming &amp; Distribution</h2>
-        <p class="fh-ui-text-muted" style="margin-top:0.25rem;">Every tinted surface, focus glow, hover border, and table header derives from <span class="fh-ui-code">--fh-primary</span> via <span class="fh-ui-code">color-mix(in oklab, ...)</span>. Select a swatch above to verify live re-theming.</p>
-
-        <div class="fh-ui-stat-grid" style="margin:var(--fh-md) 0;">
-          <div class="fh-ui-stat"><div id="stat-core-gz" class="fh-ui-stat-value fh-ui-text-primary">—</div><div class="fh-ui-stat-label">Core Gzipped</div></div>
-          <div class="fh-ui-stat"><div id="stat-mkt-gz" class="fh-ui-stat-value fh-ui-text-success">—</div><div class="fh-ui-stat-label">Marketing Add-On</div></div>
-          <div class="fh-ui-stat"><div class="fh-ui-stat-value">0 KB</div><div class="fh-ui-stat-label">Runtime JS</div></div>
-          <div class="fh-ui-stat"><div class="fh-ui-stat-value">19 / 19</div><div class="fh-ui-stat-label">WCAG 2.1 AA</div></div>
-        </div>
-
-        <div class="fh-ui-code-block" style="margin:0;">
-          <div class="fh-ui-code-block-header">
-            <span>jsDelivr CDN + SHA-384 Subresource Integrity</span>
-            <button type="button" class="fh-ui-button fh-ui-button-sm ghost" data-copy="sri-snippet">Copy</button>
-          </div>
-          <pre><code id="sri-snippet">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v0.5.1/dist/fathead-ui.min.css" /&gt;</code></pre>
-        </div>
-      </section>
-
-      <!-- Buttons, Chips & Badges -->
-      <section class="fh-ui-card" id="controls" style="margin-bottom:0;">
-        <span class="site-kicker">Actions &amp; Filters</span>
-        <h2>Buttons, Controls &amp; Badges</h2>
-        <p class="fh-ui-text-muted" style="margin-top:0.25rem;">Semantic actions, joined button groups, radio segmented controls, and selectable filter chips powered by <span class="fh-ui-code">:has(:checked)</span>.</p>
 
         <div class="stage">
           <div class="stage-label">Buttons &amp; States</div>
-          <div class="fh-ui-flex fh-ui-flex-wrap fh-ui-items-center fh-ui-gap-sm" style="margin-bottom:var(--fh-md);">
+          <div class="fh-ui-flex fh-ui-flex-wrap fh-ui-gap-xs" style="margin-bottom: var(--fh-md);">
             <button type="button" class="fh-ui-button fh-ui-button-sm">Primary</button>
+            <button type="button" class="fh-ui-button fh-ui-button-sm accent">Accent</button>
             <button type="button" class="fh-ui-button fh-ui-button-sm secondary">Secondary</button>
             <button type="button" class="fh-ui-button fh-ui-button-sm success">Confirm</button>
             <button type="button" class="fh-ui-button fh-ui-button-sm error">Delete</button>
@@ -143,69 +162,102 @@
             <button type="button" class="fh-ui-button fh-ui-button-sm" disabled>Disabled</button>
           </div>
 
-          <div class="stage-label">Groups, Segmented Control &amp; Filter Chips</div>
-          <div class="fh-ui-flex fh-ui-flex-wrap fh-ui-items-center fh-ui-gap-md">
+          <div class="stage-label">Button Groups, Segmented Control &amp; Filter Chips</div>
+          <div class="fh-ui-flex fh-ui-flex-wrap fh-ui-items-center fh-ui-gap-sm" style="margin-bottom: var(--fh-md);">
             <div class="fh-ui-button-group" role="group" aria-label="Export formats">
               <button type="button" class="fh-ui-button fh-ui-button-sm">JSON</button>
               <button type="button" class="fh-ui-button fh-ui-button-sm ghost">CSV</button>
               <button type="button" class="fh-ui-button fh-ui-button-sm ghost">PDF</button>
             </div>
-            <div class="fh-ui-segmented" role="radiogroup" aria-label="Display density">
-              <label><input type="radio" name="ex-view" checked /> Comfortable</label>
-              <label><input type="radio" name="ex-view" /> Compact</label>
+            <div class="fh-ui-segmented">
+              <label><input type="radio" name="ex-view" checked />Overview</label>
+              <label><input type="radio" name="ex-view" />Activity</label>
+              <label><input type="radio" name="ex-view" />Settings</label>
             </div>
-            <div class="fh-ui-flex fh-ui-gap-xs fh-ui-flex-wrap">
-              <label class="fh-ui-chip"><input type="checkbox" checked /> Active</label>
-              <label class="fh-ui-chip"><input type="checkbox" /> Archived</label>
-              <label class="fh-ui-chip"><input type="checkbox" /> Verified</label>
-            </div>
+            <label class="fh-ui-chip"><input type="checkbox" checked />Active</label>
+            <label class="fh-ui-chip"><input type="checkbox" />Archived</label>
+            <label class="fh-ui-chip"><input type="checkbox" checked />Verified</label>
+          </div>
+
+          <div class="stage-label">Badges &amp; Status Pills</div>
+          <div class="fh-ui-flex fh-ui-flex-wrap fh-ui-gap-xs">
+            <span class="fh-ui-badge primary">Primary</span>
+            <span class="fh-ui-badge secondary">Beta</span>
+            <span class="fh-ui-badge success">Healthy</span>
+            <span class="fh-ui-badge fh-ui-badge-critical">Critical</span>
+            <span class="fh-ui-badge fh-ui-badge-high">High</span>
+            <span class="fh-ui-badge warning">Medium</span>
+            <span class="fh-ui-badge">Neutral</span>
           </div>
         </div>
 
         <details class="code-drawer">
-          <summary>View HTML Contract</summary>
-          <pre><code>&lt;div class="fh-ui-segmented" role="radiogroup" aria-label="View"&gt;
-  &lt;label&gt;&lt;input type="radio" name="v" checked /&gt; Comfortable&lt;/label&gt;
-  &lt;label&gt;&lt;input type="radio" name="v" /&gt; Compact&lt;/label&gt;
-&lt;/div&gt;
-&lt;label class="fh-ui-chip"&gt;&lt;input type="checkbox" checked /&gt; Active&lt;/label&gt;</code></pre>
+          <summary>Show HTML</summary>
+          <pre><code>&lt;button class="fh-ui-button"&gt;Primary&lt;/button&gt;
+&lt;button class="fh-ui-button accent"&gt;Accent&lt;/button&gt;
+&lt;button class="fh-ui-button ghost"&gt;Ghost&lt;/button&gt;
+
+&lt;label class="fh-ui-chip"&gt;&lt;input type="checkbox" checked /&gt;Active&lt;/label&gt;
+&lt;span class="fh-ui-badge primary"&gt;Primary&lt;/span&gt;
+&lt;span class="fh-ui-badge success"&gt;Healthy&lt;/span&gt;</code></pre>
         </details>
       </section>
 
-      <!-- Surfaces, Stepper, Timeline & Tables -->
-      <section class="fh-ui-card" id="surfaces" style="margin-bottom:0;">
-        <span class="site-kicker">Data Display</span>
-        <h2>Stepper, Timeline, Callouts &amp; Tables</h2>
-        <p class="fh-ui-text-muted" style="margin-top:0.25rem;">Container-query aware surfaces (<span class="fh-ui-code">@container</span>) with hairline borders and tabular numerals.</p>
+      <!-- 2. Surfaces, Stats, Stepper, Timeline & Tables -->
+      <section id="surfaces" class="fh-ui-card component-screen" data-title="Surfaces &amp; Data">
+        <div class="site-section-head">
+          <span class="site-kicker">Layout &amp; Data</span>
+          <h2>Stats, Stepper, Timeline &amp; Tables</h2>
+          <p>Container-query aware surfaces (<code>@container</code>) with tabular numerals and readable light and dark table contrast.</p>
+        </div>
+
+        <div class="fh-ui-stat-grid" style="margin-bottom: var(--fh-md);">
+          <div class="fh-ui-stat">
+            <div class="fh-ui-stat-value fh-ui-text-primary">10.5 KB</div>
+            <div class="fh-ui-stat-label">Gzipped Core</div>
+          </div>
+          <div class="fh-ui-stat">
+            <div class="fh-ui-stat-value fh-ui-text-success">19 / 19</div>
+            <div class="fh-ui-stat-label">WCAG AA Checks</div>
+          </div>
+          <div class="fh-ui-stat">
+            <div class="fh-ui-stat-value">0 KB</div>
+            <div class="fh-ui-stat-label">Runtime JS</div>
+          </div>
+          <div class="fh-ui-stat">
+            <div class="fh-ui-stat-value">φ 1.618</div>
+            <div class="fh-ui-stat-label">Modular Scale</div>
+          </div>
+        </div>
 
         <div class="stage">
           <div class="stage-label">Workflow Stepper</div>
-          <ol class="fh-ui-stepper" aria-label="Release workflow">
+          <ol class="fh-ui-stepper">
             <li class="fh-ui-step done">Configure</li>
             <li class="fh-ui-step done">Verify</li>
             <li class="fh-ui-step current">Deploy</li>
             <li class="fh-ui-step">Monitor</li>
           </ol>
 
-          <div class="fh-ui-split" style="margin-top:var(--fh-lg);">
+          <div class="fh-ui-split" style="margin-top: var(--fh-md);">
             <div>
               <div class="stage-label">Activity Timeline</div>
               <ol class="fh-ui-timeline">
                 <li class="fh-ui-timeline-item">
                   <span class="fh-ui-timeline-dot success"></span>
-                  <time class="fh-ui-timeline-time">Today · 14:10 UTC</time>
+                  <span class="fh-ui-timeline-time">Today · 14:10 UTC</span>
                   <strong>Production deployment promoted</strong>
-                  <p class="fh-ui-text-muted" style="font-size:0.86rem;">Zero-downtime rollout across eu-west-1.</p>
+                  <p class="fh-ui-text-muted">Rollout finished across eu-west-1.</p>
                 </li>
                 <li class="fh-ui-timeline-item">
                   <span class="fh-ui-timeline-dot warning"></span>
-                  <time class="fh-ui-timeline-time">Today · 12:45 UTC</time>
-                  <strong>Rate limit threshold adjusted</strong>
-                  <p class="fh-ui-text-muted" style="font-size:0.86rem;">Updated API burst policy from 60 to 120 req/min.</p>
+                  <span class="fh-ui-timeline-time">Today · 12:45 UTC</span>
+                  <strong>Rate limit updated</strong>
+                  <p class="fh-ui-text-muted">Adjusted burst cap from 60 to 120 req/min.</p>
                 </li>
                 <li class="fh-ui-timeline-item">
                   <span class="fh-ui-timeline-dot"></span>
-                  <time class="fh-ui-timeline-time">Yesterday · 18:00 UTC</time>
+                  <span class="fh-ui-timeline-time">Yesterday · 18:00 UTC</span>
                   <strong>Release branch tagged</strong>
                 </li>
               </ol>
@@ -213,263 +265,398 @@
 
             <div>
               <div class="stage-label">Callout &amp; Data Table</div>
-              <div class="fh-ui-callout" style="margin-bottom:var(--fh-md);">
-                <strong>Live Primary Tint</strong> — Callouts and table headers recalculate automatically from <span class="fh-ui-code">--fh-primary</span>.
+              <div class="fh-ui-callout" style="margin-bottom: var(--fh-sm);">
+                <strong>Live theme tint:</strong> Callouts and table headers update from <code>--fh-primary</code>.
               </div>
               <div class="fh-ui-table-responsive">
                 <table class="fh-ui-table fh-ui-table-hover fh-ui-table-compact">
-                  <thead><tr><th>Service</th><th>Region</th><th>Status</th></tr></thead>
+                  <thead>
+                    <tr><th>Service</th><th>Region</th><th>Status</th></tr>
+                  </thead>
                   <tbody>
-                    <tr><td><span class="fh-ui-code">edge-api</span></td><td>eu-central-1</td><td><span class="fh-ui-badge fh-ui-badge-low">Healthy</span></td></tr>
-                    <tr><td><span class="fh-ui-code">worker-02</span></td><td>eu-west-1</td><td><span class="fh-ui-badge fh-ui-badge-high">Elevated</span></td></tr>
-                    <tr><td><span class="fh-ui-code">ingest-db</span></td><td>us-east-1</td><td><span class="fh-ui-badge fh-ui-badge-critical">Degraded</span></td></tr>
+                    <tr><td><code class="fh-ui-code">edge-api</code></td><td>eu-central-1</td><td><span class="fh-ui-badge success">Healthy</span></td></tr>
+                    <tr><td><code class="fh-ui-code">worker-02</code></td><td>eu-west-1</td><td><span class="fh-ui-badge accent">Elevated</span></td></tr>
+                    <tr><td><code class="fh-ui-code">ingest-db</code></td><td>us-east-1</td><td><span class="fh-ui-badge error">Degraded</span></td></tr>
                   </tbody>
                 </table>
               </div>
             </div>
           </div>
         </div>
+
+        <details class="code-drawer">
+          <summary>Show HTML</summary>
+          <pre><code>&lt;ol class="fh-ui-stepper"&gt;
+  &lt;li class="fh-ui-step done"&gt;Configure&lt;/li&gt;
+  &lt;li class="fh-ui-step current"&gt;Deploy&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;table class="fh-ui-table fh-ui-table-hover fh-ui-table-compact"&gt;...&lt;/table&gt;</code></pre>
+        </details>
       </section>
 
-      <!-- Forms & :user-invalid Validation -->
-      <section class="fh-ui-card" id="forms" style="margin-bottom:0;">
-        <span class="site-kicker">Inputs</span>
-        <h2>Forms, :user-invalid &amp; Code Editors</h2>
-        <p class="fh-ui-text-muted" style="margin-top:0.25rem;">Post-interaction HTML5 constraint validation reveals <span class="fh-ui-code">.fh-ui-form-error</span> only after a user leaves an invalid field.</p>
+      <!-- 3. Forms, :user-invalid & Editors -->
+      <section id="forms" class="fh-ui-card component-screen" data-title="Forms &amp; Validation">
+        <div class="site-section-head">
+          <span class="site-kicker">Inputs</span>
+          <h2>Forms, :user-invalid &amp; Code Editors</h2>
+          <p>Post-interaction HTML5 constraint validation reveals <code>.fh-ui-form-error</code> only after a user edits and leaves an invalid field.</p>
+        </div>
 
         <div class="stage">
-          <form novalidate class="fh-ui-split">
-            <div>
+          <div class="fh-ui-split">
+            <form class="fh-ui-form" onsubmit="return false;">
               <div class="fh-ui-form-group">
-                <label for="ex-email" class="fh-ui-form-label">Work Email</label>
-                <input id="ex-email" type="email" required class="fh-ui-input" placeholder="alex@studio.example" />
-                <div class="fh-ui-form-error">Enter a valid email address (for example, alex@studio.example).</div>
+                <label class="fh-ui-form-label" for="ex-email">Work Email</label>
+                <input id="ex-email" class="fh-ui-input" type="email" required placeholder="name@company.com" />
+                <span class="fh-ui-form-error">Please enter a valid email address.</span>
+                <span class="fh-ui-form-help">Type an invalid email and blur to preview validation.</span>
               </div>
-              <label class="fh-ui-dropzone fh-ui-dropzone-sm">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
-                <span>Drop a configuration file here, or <strong>browse</strong></span>
+              <div class="fh-ui-form-group">
+                <label class="fh-ui-form-label" for="ex-env">Environment</label>
+                <select id="ex-env" class="fh-ui-select">
+                  <option>Production (eu-west-1)</option>
+                  <option>Staging (eu-central-1)</option>
+                  <option>Development (local)</option>
+                </select>
+              </div>
+              <label class="fh-ui-switch">
+                <input type="checkbox" class="fh-ui-switch-input" checked />
+                <span class="fh-ui-switch-slider"></span>
+                <span>Enable automatic backups</span>
               </label>
-            </div>
-            <div class="fh-ui-form-group" style="margin-bottom:0;">
-              <label for="ex-code" class="fh-ui-form-label">Monospace Editor (<span class="fh-ui-code">.fh-ui-textarea-code</span>)</label>
-              <textarea id="ex-code" class="fh-ui-textarea fh-ui-textarea-code" rows="4">{
+            </form>
+
+            <div class="fh-ui-form-group">
+              <label class="fh-ui-form-label" for="ex-code">Monospace Editor (<code>.fh-ui-textarea-code</code>)</label>
+              <textarea id="ex-code" class="fh-ui-textarea fh-ui-textarea-code" rows="8">{
   "region": "eu-central-1",
   "replicas": 3,
-  "strictCsp": true
+  "timeoutMs": 1500
 }</textarea>
             </div>
-          </form>
+          </div>
         </div>
+
+        <details class="code-drawer">
+          <summary>Show HTML</summary>
+          <pre><code>&lt;div class="fh-ui-form-group"&gt;
+  &lt;label class="fh-ui-form-label" for="email"&gt;Work Email&lt;/label&gt;
+  &lt;input id="email" class="fh-ui-input" type="email" required /&gt;
+  &lt;span class="fh-ui-form-error"&gt;Please enter a valid email address.&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+        </details>
       </section>
 
-      <!-- Feedback, Native <meter> & Popover Toast -->
-      <section class="fh-ui-card" id="feedback" style="margin-bottom:0;">
-        <span class="site-kicker">Status &amp; Telemetry</span>
-        <h2>Alerts, Native &lt;meter&gt; &amp; Manual Popover Toast</h2>
-        <p class="fh-ui-text-muted" style="margin-top:0.25rem;">Semantic alerts with perceptual <span class="fh-ui-code">color-mix()</span> tints, native optimum/suboptimum gauges, and top-layer <span class="fh-ui-code">popover="manual"</span> notifications.</p>
+      <!-- 4. Alerts, Native <meter> & Toasts -->
+      <section id="feedback" class="fh-ui-card component-screen" data-title="Alerts &amp; Meters">
+        <div class="site-section-head">
+          <span class="site-kicker">Feedback</span>
+          <h2>Alerts, Native &lt;meter&gt; &amp; Toasts</h2>
+          <p>Localized hover feedback, semantic gauges backed by native HTML <code>&lt;meter&gt;</code>, and dismissible top-layer toasts.</p>
+        </div>
 
         <div class="stage">
           <div class="fh-ui-alert fh-ui-alert-info" style="margin-top:0;">
-            <span class="fh-ui-alert-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>
-            </span>
             <div class="fh-ui-alert-content">
-              <p class="fh-ui-alert-title">Dynamic Color-Mix Surface</p>
-              <p class="fh-ui-alert-text">Changing the Primary Token in the toolbar updates this alert's border, tint, title, and hover elevation simultaneously.</p>
+              <p class="fh-ui-alert-title">Adaptive Alert Surface</p>
+              <p class="fh-ui-alert-text">Border, tint, and hover shadow derive from <code>--fh-primary</code> via <code>color-mix(in oklab)</code>.</p>
             </div>
           </div>
 
-          <div class="fh-ui-split" style="margin-top:var(--fh-md);">
-            <div class="fh-ui-flex" style="flex-direction:column;gap:var(--fh-sm);">
+          <div class="fh-ui-split" style="margin-top: var(--fh-md);">
+            <div class="fh-ui-flex" style="flex-direction:column; gap: var(--fh-sm);">
               <div>
-                <p class="fh-ui-form-label">Service Availability — 92%</p>
-                <meter class="fh-ui-meter fh-ui-meter-lg" min="0" max="100" low="40" high="80" optimum="95" value="92">92%</meter>
+                <div class="fh-ui-flex fh-ui-justify-between" style="font-size:0.84rem; margin-bottom:4px;"><span>Service Uptime</span><strong>99.2%</strong></div>
+                <meter class="fh-ui-meter fh-ui-meter-lg" min="0" max="100" low="40" high="80" optimum="95" value="94"></meter>
               </div>
               <div>
-                <p class="fh-ui-form-label">Cache Hit Ratio — 58%</p>
-                <meter class="fh-ui-meter" min="0" max="100" low="40" high="80" optimum="95" value="58">58%</meter>
+                <div class="fh-ui-flex fh-ui-justify-between" style="font-size:0.84rem; margin-bottom:4px;"><span>Cache Hit Ratio</span><strong>58%</strong></div>
+                <meter class="fh-ui-meter" min="0" max="100" low="40" high="80" optimum="95" value="58"></meter>
               </div>
               <div>
-                <p class="fh-ui-form-label">Quota Remaining — 22%</p>
-                <meter class="fh-ui-meter" min="0" max="100" low="40" high="80" optimum="95" value="22">22%</meter>
+                <div class="fh-ui-flex fh-ui-justify-between" style="font-size:0.84rem; margin-bottom:4px;"><span>Free Quota Remaining</span><strong>22%</strong></div>
+                <meter class="fh-ui-meter" min="0" max="100" low="40" high="80" optimum="95" value="22"></meter>
               </div>
             </div>
 
-            <div class="fh-ui-flex fh-ui-flex-wrap fh-ui-items-center fh-ui-gap-sm">
-              <button type="button" class="fh-ui-button fh-ui-button-sm" popovertarget="ex-toast" popovertargetaction="show">Show Popover Toast</button>
+            <div class="fh-ui-flex fh-ui-flex-wrap fh-ui-items-center fh-ui-gap-xs" style="align-content:flex-start;">
+              <button type="button" class="fh-ui-button fh-ui-button-sm" popovertarget="ex-toast" popovertargetaction="show">Show Toast</button>
               <button type="button" class="fh-ui-button fh-ui-button-sm ghost" popovertarget="ex-toast" popovertargetaction="hide">Dismiss Toast</button>
             </div>
           </div>
         </div>
+
+        <div id="ex-toast" class="fh-ui-toast-item success" popover="manual" role="status">
+          <span>Configuration saved successfully.</span>
+          <button type="button" class="fh-ui-button fh-ui-button-sm ghost" popovertarget="ex-toast" popovertargetaction="hide">Close</button>
+        </div>
+
+        <details class="code-drawer">
+          <summary>Show HTML</summary>
+          <pre><code>&lt;meter class="fh-ui-meter fh-ui-meter-lg" min="0" max="100" low="40" high="80" optimum="95" value="94"&gt;&lt;/meter&gt;
+
+&lt;button class="fh-ui-button" popovertarget="toast-1" popovertargetaction="show"&gt;Show Toast&lt;/button&gt;
+&lt;div id="toast-1" class="fh-ui-toast-item success" popover="manual"&gt;Saved.&lt;/div&gt;</code></pre>
+        </details>
       </section>
 
-      <!-- Zero-JS Interactive -->
-      <section class="fh-ui-card" id="interactive" style="margin-bottom:0;">
-        <span class="site-kicker">Zero-JS Behavior</span>
-        <h2>Tabs, Exclusive Accordion, Dialog &amp; Anchored Popover</h2>
-        <p class="fh-ui-text-muted" style="margin-top:0.25rem;">Declarative browser primitives enhanced with <span class="fh-ui-code">@starting-style</span> and <span class="fh-ui-code">@supports (position-area: block-end)</span>.</p>
+      <!-- 5. Zero-JS Interactive Components -->
+      <section id="interactive" class="fh-ui-card component-screen" data-title="Tabs &amp; Dialogs">
+        <div class="site-section-head">
+          <span class="site-kicker">Native Interactions</span>
+          <h2>Tabs, Exclusive Accordions, Dialogs &amp; Popovers</h2>
+          <p>Radio-driven tabs, native <code>&lt;details name&gt;</code> accordions, top-layer <code>&lt;dialog&gt;</code> modals, and CSS-anchored popovers.</p>
+        </div>
 
         <div class="stage">
           <div class="fh-ui-tabs">
             <input type="radio" name="ex-tabs" id="ex-t1" class="fh-ui-css-tab-input" checked />
             <input type="radio" name="ex-tabs" id="ex-t2" class="fh-ui-css-tab-input" />
             <div class="fh-ui-tabs-nav" role="tablist">
-              <label for="ex-t1" class="fh-ui-tab-item">Exclusive Accordion</label>
-              <label for="ex-t2" class="fh-ui-tab-item">Dialog &amp; Anchored Menu</label>
+              <label for="ex-t1" class="fh-ui-tab-item" role="tab">Exclusive Accordion</label>
+              <label for="ex-t2" class="fh-ui-tab-item" role="tab">Dialogs &amp; Popover</label>
             </div>
             <div class="fh-ui-tabs-content">
               <div class="fh-ui-tab-pane">
-                <div class="fh-ui-accordion">
-                  <details name="ex-acc" open>
-                    <summary>Single-open accordion without JavaScript</summary>
-                    <p>HTML's native <code>&lt;details name="ex-acc"&gt;</code> groups items natively and animates cleanly with <code>::details-content</code>.</p>
-                  </details>
-                  <details name="ex-acc">
-                    <summary>Progressive Anchor Positioning fallback</summary>
-                    <p><code>inset: auto</code> and <code>position-area</code> are gated inside <code>@supports (position-area: block-end)</code> so browsers without anchor positioning keep centered user-agent popover placement.</p>
-                  </details>
-                </div>
+                <details class="fh-ui-disclosure" name="ex-acc" open>
+                  <summary>Single-open native accordion</summary>
+                  <div class="fh-ui-disclosure-body">Uses native <code>&lt;details name="ex-acc"&gt;</code> and <code>::details-content</code> transitions without JavaScript.</div>
+                </details>
+                <details class="fh-ui-disclosure" name="ex-acc">
+                  <summary>How does Anchor Positioning fall back?</summary>
+                  <div class="fh-ui-disclosure-body">Anchor rules sit inside <code>@supports (position-area: block-end)</code> so older browsers keep clean centered popovers.</div>
+                </details>
               </div>
               <div class="fh-ui-tab-pane">
                 <div class="fh-ui-flex fh-ui-flex-wrap fh-ui-gap-sm">
-                  <button type="button" class="fh-ui-button fh-ui-button-sm" id="open-dialog-btn">Open Native &lt;dialog&gt;</button>
-                  <button type="button" class="fh-ui-button fh-ui-button-sm ghost" popovertarget="anchored-actions">Action Panel ▾</button>
-                  <div id="anchored-actions" popover="auto" class="fh-ui-dropdown-menu">
-                    <button type="button" class="fh-ui-dropdown-item" style="width:100%;text-align:start;border:0;background:none;cursor:pointer;" popovertarget="anchored-actions" popovertargetaction="hide">Duplicate Workspace</button>
-                    <button type="button" class="fh-ui-dropdown-item" style="width:100%;text-align:start;border:0;background:none;cursor:pointer;" popovertarget="anchored-actions" popovertargetaction="hide">Export Configuration</button>
+                  <button type="button" id="open-dialog-btn" class="fh-ui-button fh-ui-button-sm" onclick="document.getElementById('ex-dialog').showModal()">Open Dialog</button>
+                  <button type="button" class="fh-ui-button fh-ui-button-sm ghost" style="anchor-name:--demo-menu;" popovertarget="anchored-actions">Anchored Menu</button>
+                  <div id="anchored-actions" class="fh-ui-dropdown-menu" style="position-anchor:--demo-menu;" popover>
+                    <button type="button" class="fh-ui-dropdown-item" popovertarget="anchored-actions" popovertargetaction="hide">Duplicate Item</button>
+                    <button type="button" class="fh-ui-dropdown-item" popovertarget="anchored-actions" popovertargetaction="hide">Export JSON</button>
+                    <button type="button" class="fh-ui-dropdown-item" popovertarget="anchored-actions" popovertargetaction="hide">Archive</button>
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
+
+        <dialog id="ex-dialog" class="fh-ui-dialog">
+          <div class="fh-ui-dialog-content">
+            <div class="fh-ui-dialog-header">
+              <h3>Confirm Action</h3>
+              <button type="button" id="close-dialog-btn" class="fh-ui-dialog-close" aria-label="Close dialog" onclick="this.closest('dialog').close()">&times;</button>
+            </div>
+            <div class="fh-ui-dialog-body">
+              <p>Native <code>&lt;dialog&gt;</code> with <code>@starting-style</code> entry transitions and built-in keyboard handling.</p>
+            </div>
+            <div class="fh-ui-dialog-footer">
+              <button type="button" class="fh-ui-button fh-ui-button-sm ghost" onclick="this.closest('dialog').close()">Cancel</button>
+              <button type="button" class="fh-ui-button fh-ui-button-sm" onclick="this.closest('dialog').close()">Confirm</button>
+            </div>
+          </div>
+        </dialog>
+
+        <details class="code-drawer">
+          <summary>Show HTML</summary>
+          <pre><code>&lt;details class="fh-ui-disclosure" name="group" open&gt;
+  &lt;summary&gt;Section Title&lt;/summary&gt;
+  &lt;div class="fh-ui-disclosure-body"&gt;Content&lt;/div&gt;
+&lt;/details&gt;</code></pre>
+        </details>
       </section>
 
-      <!-- Optional Marketing Add-On -->
-      <section class="fh-ui-card" id="marketing" style="margin-bottom:0;">
-        <span class="site-kicker">Optional Add-On · 0.92 KB Gzipped</span>
-        <h2>Marketing Primitives (<span class="fh-ui-code">fathead-ui/marketing.css</span>)</h2>
-        <p class="fh-ui-text-muted" style="margin-top:0.25rem;">Shipped outside the core bundle so application dashboards never pay for landing-page styles.</p>
+      <!-- 6. Optional Marketing Add-On -->
+      <section id="marketing" class="fh-ui-card component-screen" data-title="Marketing">
+        <div class="site-section-head">
+          <span class="site-kicker">Optional Add-On (0.95 KB gzip)</span>
+          <h2>Marketing Primitives (<code>fathead-ui/marketing.css</code>)</h2>
+          <p>Kept strictly outside the core stylesheet so web apps never download landing-page CSS unless they opt in.</p>
+        </div>
 
-        <div class="stage">
-          <div class="fh-ui-pricing-grid" style="margin:0;">
-            <div class="fh-ui-pricing-card">
-              <h3>Core Kit</h3>
-              <div class="fh-ui-price">$0 <small>/ MIT License</small></div>
-              <ul class="fh-ui-pricing-features">
-                <li>10.3 KB gzipped minified CSS</li>
-                <li>Zero runtime JavaScript</li>
-                <li>SHA-384 SRI manifest included</li>
-              </ul>
-              <a href="#theming" class="fh-ui-button fh-ui-button-sm ghost">Copy CDN Link</a>
+        <div class="fh-ui-pricing-grid" style="margin: var(--fh-sm) 0;">
+          <div class="fh-ui-pricing-card">
+            <strong>Starter</strong>
+            <div class="fh-ui-price">$0 <small>/ month</small></div>
+            <ul class="fh-ui-pricing-features">
+              <li>MIT licensed core stylesheet</li>
+              <li>Zero runtime JavaScript</li>
+              <li>SHA-384 integrity manifest</li>
+            </ul>
+            <a href="documentation.html" class="fh-ui-button fh-ui-button-sm ghost">Read Docs</a>
+          </div>
+          <div class="fh-ui-pricing-card fh-ui-pricing-featured">
+            <div class="fh-ui-flex fh-ui-justify-between fh-ui-items-center">
+              <strong>Production</strong>
+              <span class="fh-ui-badge primary">Recommended</span>
             </div>
-            <div class="fh-ui-pricing-card fh-ui-pricing-featured">
-              <span class="fh-ui-badge primary" style="align-self:flex-start;">Full Stack</span>
-              <h3>Core + Marketing + MCP</h3>
-              <div class="fh-ui-price">11.2 KB <small>/ combined gzip</small></div>
-              <ul class="fh-ui-pricing-features">
-                <li>100% color-mix(in oklab) theming</li>
-                <li>Container queries &amp; RTL logical CSS</li>
-                <li>Zero-dep fathead-ui-mcp agent server</li>
-              </ul>
-              <a href="documentation.html" class="fh-ui-button fh-ui-button-sm">Read Documentation</a>
-            </div>
+            <div class="fh-ui-price">10.5 KB <small>/ gzipped</small></div>
+            <ul class="fh-ui-pricing-features">
+              <li>Live color-mix() theming</li>
+              <li>Container queries &amp; RTL support</li>
+              <li>Fluid mobile to 4K scaling</li>
+            </ul>
+            <a href="#cdn" class="fh-ui-button fh-ui-button-sm">Get CDN Link</a>
           </div>
         </div>
       </section>
+
+      <!-- 7. CDN & SRI Snippet -->
+      <section id="cdn" class="fh-ui-card component-screen" data-title="CDN &amp; SRI">
+        <div class="site-section-head">
+          <span class="site-kicker">Installation</span>
+          <h2>CDN &amp; SHA-384 Subresource Integrity</h2>
+          <p>Drop a single pinned stylesheet into your HTML head with verified integrity hashes generated at build time.</p>
+        </div>
+
+        <div class="fh-ui-code-block">
+          <pre><code id="sri-snippet">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v0.6.0/dist/fathead-ui.min.css" /&gt;</code></pre>
+        </div>
+
+        <div class="fh-ui-flex fh-ui-flex-wrap fh-ui-gap-xs" style="margin-top: var(--fh-sm);">
+          <button type="button" id="copy-sri" class="fh-ui-button fh-ui-button-sm">Copy Snippet</button>
+          <a href="documentation.html" class="fh-ui-button fh-ui-button-sm ghost">Full Setup Guide</a>
+        </div>
+      </section>
+
     </main>
-  </div>
-
-  <!-- Native <dialog> with @starting-style -->
-  <dialog id="ex-dialog" class="fh-ui-dialog" aria-labelledby="ex-dialog-title">
-    <h3 id="ex-dialog-title">Native &lt;dialog&gt; with @starting-style</h3>
-    <p class="fh-ui-text-muted" style="margin-top:0.4rem;">Smooth top-layer entry and exit via <code>@starting-style</code>, <code>overlay</code>, and <code>transition-behavior: allow-discrete</code>. Press <kbd>Esc</kbd> to dismiss.</p>
-    <div class="popup-button-container">
-      <button type="button" class="fh-ui-button fh-ui-button-sm" id="close-dialog-btn">Close</button>
-    </div>
-  </dialog>
-
-  <!-- Native popover="manual" Toast -->
-  <div role="region" aria-label="Notifications">
-    <div id="ex-toast" popover="manual" class="fh-ui-toast-item success">
-      <span>Changes saved (native <code>popover="manual"</code> toast).</span>
-      <button type="button" class="fh-ui-button fh-ui-button-sm ghost" popovertarget="ex-toast" popovertargetaction="hide" aria-label="Close notification">Close</button>
-    </div>
   </div>
 
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <span>FatheadUI · MIT License · Pure CSS Design System</span>
-      <div class="site-links">
-        <a href="index.html" class="site-link">Overview</a>
-        <a href="components.html" class="site-link">Components</a>
-        <a href="documentation.html" class="site-link">Documentation</a>
-        <a href="https://github.com/daveymason/fathead-ui" class="site-link" target="_blank" rel="noopener">GitHub</a>
+      <span>Fathead UI v0.6.0 · MIT License · <a href="https://fatheadsolutions.com" target="_blank" rel="noopener">fatheadsolutions.com</a></span>
+      <div class="fh-ui-flex fh-ui-gap-md">
+        <a href="index.html" class="fh-ui-text-muted">Overview</a>
+        <a href="documentation.html" class="fh-ui-text-muted">Docs</a>
+        <a href="https://github.com/daveymason/fathead-ui" class="fh-ui-text-muted" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </footer>
 
   <script>
-    const body = document.body;
-    const themeBtn = document.getElementById("theme-toggle");
-    const themeLabel = document.getElementById("theme-label");
-    function setTheme(theme) {
-      body.setAttribute("data-theme", theme);
-      themeLabel.textContent = theme === "dark" ? "Light" : "Dark";
-    }
-    const saved = localStorage.getItem("fh-site-theme");
-    if (saved === "dark" || saved === "light") setTheme(saved);
-    themeBtn.addEventListener("click", () => {
-      const next = body.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      setTheme(next);
-      localStorage.setItem("fh-site-theme", next);
-    });
+    (function () {
+      const body = document.body;
+      const root = document.documentElement;
+      const STORAGE_KEY = "fh-ui-theme-v1";
+      const DEFAULTS = { mode: "light", primary: "#0070F3", accent: "#FF8A00", flat: false };
 
-    const picker = document.getElementById("primary-picker");
-    function applyPrimary(hex) {
-      document.documentElement.style.setProperty("--fh-primary", hex);
-      picker.value = hex;
-    }
-    picker.addEventListener("input", (e) => applyPrimary(e.target.value));
-    for (const sw of document.querySelectorAll(".swatch")) {
-      sw.addEventListener("click", () => applyPrimary(sw.dataset.color));
-    }
+      const themeBtn = document.getElementById("theme-toggle");
+      const themeLabel = document.getElementById("theme-label");
+      const customPrimary = document.getElementById("custom-primary");
+      const customAccent = document.getElementById("custom-accent");
+      const flatToggle = document.getElementById("flat-toggle");
+      const presets = document.querySelectorAll(".theme-preset");
 
-    document.getElementById("flat-toggle").addEventListener("change", (e) => {
-      body.classList.toggle("fh-ui-flat", e.target.checked);
-    });
+      function loadState() {
+        try { return Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}")); }
+        catch { return Object.assign({}, DEFAULTS); }
+      }
 
-    const dlg = document.getElementById("ex-dialog");
-    document.getElementById("open-dialog-btn").addEventListener("click", () => dlg.showModal());
-    document.getElementById("close-dialog-btn").addEventListener("click", () => dlg.close());
+      let state = loadState();
 
-    for (const btn of document.querySelectorAll("[data-copy]")) {
-      btn.addEventListener("click", async () => {
-        const target = document.getElementById(btn.dataset.copy);
-        if (!target) return;
-        try {
-          await navigator.clipboard.writeText(target.textContent);
-          btn.textContent = "Copied";
-          setTimeout(() => { btn.textContent = "Copy"; }, 1600);
-        } catch {}
+      function applyState(save) {
+        body.dataset.theme = state.mode;
+        themeLabel.textContent = state.mode === "dark" ? "Light" : "Dark";
+        root.style.setProperty("--fh-primary", state.primary);
+        root.style.setProperty("--fh-accent", state.accent);
+        body.classList.toggle("fh-ui-flat", Boolean(state.flat));
+        customPrimary.value = state.primary;
+        customAccent.value = state.accent;
+        flatToggle.checked = Boolean(state.flat);
+        presets.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.primary.toLowerCase() === state.primary.toLowerCase() && btn.dataset.accent.toLowerCase() === state.accent.toLowerCase());
+        });
+        if (save) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+        }
+      }
+
+      applyState(false);
+
+      themeBtn.addEventListener("click", () => {
+        state.mode = state.mode === "dark" ? "light" : "dark";
+        applyState(true);
       });
-    }
 
-    fetch("./dist/sri.json")
-      .then((r) => r.json())
-      .then((data) => {
-        const core = data.files["dist/fathead-ui.min.css"];
-        const mkt = data.files["dist/marketing.min.css"];
-        const kb = (n) => `${(n / 1024).toFixed(2)} KB`;
-        document.getElementById("stat-core-gz").textContent = kb(core.gzipBytes);
-        if (mkt) document.getElementById("stat-mkt-gz").textContent = kb(mkt.gzipBytes);
-        document.getElementById("bundle-badge").textContent = `v${data.version} · ${kb(core.gzipBytes)} gzip`;
+      presets.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.primary = btn.dataset.primary;
+          state.accent = btn.dataset.accent;
+          applyState(true);
+        });
+      });
+
+      customPrimary.addEventListener("input", () => { state.primary = customPrimary.value; applyState(true); });
+      customAccent.addEventListener("input", () => { state.accent = customAccent.value; applyState(true); });
+      flatToggle.addEventListener("change", () => { state.flat = flatToggle.checked; applyState(true); });
+      document.getElementById("theme-reset").addEventListener("click", () => { state = Object.assign({}, DEFAULTS); applyState(true); });
+
+      // Live SHA-384 SRI snippet loader
+      fetch("./dist/sri.json").then((r) => r.json()).then((manifest) => {
+        const core = manifest.files["dist/fathead-ui.min.css"];
+        const ver = manifest.version || "0.6.0";
         document.getElementById("sri-snippet").textContent =
-          `<link rel="stylesheet"\n  href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v${data.version}/dist/fathead-ui.min.css"\n  integrity="${core.sri}"\n  crossorigin="anonymous" />`;
-      })
-      .catch(() => {
-        document.getElementById("bundle-badge").textContent = "Serve via HTTP for SRI";
+          `<link rel="stylesheet"\n  href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v${ver}/dist/fathead-ui.min.css"\n  integrity="${core.sri}"\n  crossorigin="anonymous" />`;
+      }).catch(() => {});
+
+      const copySri = document.getElementById("copy-sri");
+      copySri.addEventListener("click", () => {
+        const text = document.getElementById("sri-snippet").textContent;
+        if (navigator.clipboard) navigator.clipboard.writeText(text);
+        copySri.textContent = "Copied";
+        setTimeout(() => { copySri.textContent = "Copy Snippet"; }, 1800);
       });
+
+      // Sidebar + auto-hiding section HUD sync
+      const sections = Array.from(document.querySelectorAll(".component-screen"));
+      const railLinks = Array.from(document.querySelectorAll(".site-rail-nav a"));
+      const hud = document.getElementById("section-hud");
+      const hudPill = document.getElementById("hud-pill");
+      const dots = Array.from(document.querySelectorAll(".hud-dot"));
+      let activeIndex = 0;
+      let hideTimer = null;
+
+      function revealHud() {
+        hud.classList.add("is-visible");
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => { hud.classList.remove("is-visible"); }, 1800);
+      }
+
+      function updateHud(index) {
+        activeIndex = index;
+        const sec = sections[index];
+        const num = String(index + 1).padStart(2, "0");
+        const total = String(sections.length).padStart(2, "0");
+        hudPill.textContent = num + " / " + total + " · " + (sec.dataset.title || "");
+        dots.forEach((d, i) => d.classList.toggle("active", i === index));
+        railLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + sec.id));
+        revealHud();
+      }
+
+      function goTo(index) {
+        const clamped = Math.max(0, Math.min(sections.length - 1, index));
+        sections[clamped].scrollIntoView({ behavior: "smooth" });
+        updateHud(clamped);
+      }
+
+      dots.forEach((dot, i) => dot.addEventListener("click", () => goTo(i)));
+      document.getElementById("hud-prev").addEventListener("click", () => goTo(activeIndex - 1));
+      document.getElementById("hud-next").addEventListener("click", () => goTo(activeIndex + 1));
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = sections.indexOf(entry.target);
+            if (idx >= 0) updateHud(idx);
+          }
+        });
+      }, { rootMargin: "-25% 0px -50% 0px", threshold: 0.1 });
+
+      sections.forEach((s) => observer.observe(s));
+      window.addEventListener("scroll", revealHud, { passive: true });
+    })();
   </script>
 </body>
 </html>

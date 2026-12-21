@@ -1,6 +1,6 @@
 @layer tokens {
   :root {
-    /* Apple / macOS glassmorphic semantic palette (WCAG AA verified; 100% color-mix ready) */
+    /* FatheadUI signature palette: blue & orange default (WCAG AA verified; color-mix ready) */
     --fh-primary: #0070F3;
     --fh-secondary: #7C3AED;
     --fh-tertiary: var(--fh-secondary);
@@ -10,7 +10,7 @@
     --fh-error: #DC2626;
     --fh-info: var(--fh-primary);
 
-    /* Dark theme defaults — macOS midnight glass */
+    /* Dark theme defaults */
     --fh-background: #0D111C;
     --fh-surface: #151B2B;
     --fh-text: #F5F7FB;
@@ -37,7 +37,7 @@
     --fh-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.36), 0 2px 6px rgba(0, 0, 0, 0.2);
     --fh-shadow-overlay: 0 20px 48px rgba(0, 0, 0, 0.54);
 
-    /* Golden ratio modular scale (φ = 1.618) & smooth Apple 12px geometry */
+    /* Golden ratio modular scale (φ = 1.618), fluid from mobile to 4K */
     --fh-golden: 1.618;
     --fh-radius: 12px;
     --fh-radius-sm: 10px;
@@ -46,7 +46,7 @@
     --fh-navbar-height: 64px;
     --fh-sidebar-width: 252px;
 
-    --fh-base: clamp(0.95rem, 0.9rem + 0.25vw, 1.08rem);
+    --fh-base: clamp(0.95rem, 0.86rem + 0.32vw, 1.32rem);
     --fh-xxs: calc(var(--fh-base) / var(--fh-golden) / var(--fh-golden) / var(--fh-golden));
     --fh-xs: calc(var(--fh-base) / var(--fh-golden) / var(--fh-golden));
     --fh-sm: calc(var(--fh-base) / var(--fh-golden));
@@ -79,7 +79,7 @@
     --fh-error-text: color-mix(in oklab, var(--fh-error) 52%, #fff);
   }
 
-  /* macOS frosted light theme — soft cool canvas, luminous white glass, WCAG AA text */
+  /* Light theme: calm contrast, soft frosted surfaces, WCAG AA text */
   .fh-ui[data-theme="light"] {
     --fh-primary-text: color-mix(in oklab, var(--fh-primary) 80%, #000);
     --fh-accent-text: #C2410C;

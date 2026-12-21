@@ -7,13 +7,13 @@
     box-shadow: var(--fh-shadow-card);
     padding: var(--fh-lg);
     margin: var(--fh-lg) auto;
-    max-width: 960px;
+    max-width: min(92vw, 1360px);
     position: relative;
     container-type: inline-size;
   }
 
   .fh-ui-container-wide {
-    max-width: 1400px;
+    max-width: min(94vw, 1680px);
   }
 
   /* Responsive split workspace (editor / preview, sidebar / detail) */
