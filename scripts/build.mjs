@@ -8,7 +8,7 @@
  * - Syncs dist/fathead-ui.css -> ./fathead-ui.css for GitHub Pages backward compat
  * - Computes raw, minified, and gzipped byte sizes + SHA-384 SRI hashes in dist/sri.json
  * - Auto-syncs version, core gzip size, marketing gzip size & SHA-384 SRI in
- *   readme.md and available-html-elements.md
+ *   README.md and available-html-elements.md
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -113,7 +113,7 @@ const docValues = {
   marketingGzip: kb(marketingStats.gzipBytes),
   coreSri: minifiedStats.sri
 };
-const docFiles = [path.join(root, "readme.md"), path.join(root, "available-html-elements.md")];
+const docFiles = [path.join(root, "README.md"), path.join(root, "available-html-elements.md")];
 
 if (process.argv.includes("--check")) {
   const current = fs.existsSync(minifiedPath) ? fs.readFileSync(minifiedPath, "utf8") : "";

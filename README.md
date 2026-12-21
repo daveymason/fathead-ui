@@ -1,12 +1,10 @@
 # Fathead UI (v<!-- fh:version -->0.6.1<!-- /fh:version -->)
 
-A minimalist, **CSS-first** UI kit shaped by cognitive design principles and the golden ratio (`φ = 1.618`), with live `color-mix(in oklab, ...)` themes (defaulting to Fathead Blue & Orange), fluid scaling from mobile to 4K, verified WCAG 2.1 AA contrast, `@container` queries, native `@layer` scoping, an MCP server (`fathead-ui-mcp`), and **zero JavaScript or icon-font requirements**.
+Drop in one tiny stylesheet to get accessible buttons, forms, tables, tabs, drawers, dialogs, and live color themes with zero JavaScript required.
 
-- **Small footprint:** **<!-- fh:core-gzip -->10.50 KB<!-- /fh:core-gzip --> gzipped** (`dist/fathead-ui.min.css`) + optional **<!-- fh:marketing-gzip -->0.95 KB<!-- /fh:marketing-gzip --> gzipped** marketing add-on (`fathead-ui/marketing.css`)
-- **Zero build dependencies:** Modular `@layer`-ordered partials in `src/` bundled with Node (`npm run build`) and verified via headless Chrome WCAG AA & A11y tests (`npm test`)
-- **Components Showcase:** Open `components.html` for live demos, copyable HTML snippets, and the navbar color theme brush
-- **MCP Server:** Zero-dependency `fathead-ui-mcp` stdio server exposing exact component contracts, live `--fh-*` tokens, and HTML validation
-- **Pinned versioning & SRI:** SemVer `package.json` with subpath exports + generated `dist/sri.json` SHA-384 hashes (<!-- fh:core-sri -->`sha384-kYui/srW2UB1aBFJsdDSAWcDajnxGU0pdQwzhkFfzo9klN9Jgw7aF+xy+dtiitHv`<!-- /fh:core-sri -->)
+**Standards & stack:** **<!-- fh:core-gzip -->10.50 KB<!-- /fh:core-gzip --> gzipped** core (`dist/fathead-ui.min.css`), optional **<!-- fh:marketing-gzip -->0.95 KB<!-- /fh:marketing-gzip --> gzipped** marketing add-on (`fathead-ui/marketing.css`), golden-ratio spacing (`φ = 1.618`), live `color-mix(in oklab, ...)` themes (Blue & Orange default), fluid mobile-to-4K scaling, native CSS `@layer` and `@container` queries, verified 19-point WCAG 2.1 AA contrast in light and dark modes, strict-CSP safe, SHA-384 SRI (<!-- fh:core-sri -->`sha384-kYui/srW2UB1aBFJsdDSAWcDajnxGU0pdQwzhkFfzo9klN9Jgw7aF+xy+dtiitHv`<!-- /fh:core-sri -->), and a bundled zero-dependency MCP server (`fathead-ui-mcp`).
+
+**Live demo & component showcase:** https://daveymason.github.io/fathead-ui/
 
 ---
 
@@ -32,8 +30,8 @@ A minimalist, **CSS-first** UI kit shaped by cognitive design principles and the
 ### Self-Hosted / Subpath Imports (`package.json` exports)
 - Full minified kit: `fathead-ui` (`dist/fathead-ui.min.css`)
 - Full readable kit: `fathead-ui/full` (`dist/fathead-ui.css`)
-- Optional marketing add-on: `fathead-ui/marketing.css` (`dist/marketing.min.css` — Hero, Features, Pricing, Testimonials)
-- Cherry-pick partials: `fathead-ui/tokens.css`, `fathead-ui/forms.css`, `fathead-ui/tables.css`, `fathead-ui/interactive.css`, etc.
+- Optional marketing add-on: `fathead-ui/marketing.css` (`dist/marketing.min.css` for Hero, Features, Pricing, and Testimonials)
+- Cherry-pick partials: `fathead-ui/tokens.css`, `fathead-ui/forms.css`, `fathead-ui/tables.css`, `fathead-ui/interactive.css`, and more
 
 ### Usage
 ```html
@@ -46,7 +44,7 @@ A minimalist, **CSS-first** UI kit shaped by cognitive design principles and the
 
 ## AI-Agent MCP Server (`fathead-ui-mcp`)
 
-FatheadUI ships a zero-dependency Node 22 stdio JSON-RPC 2.0 MCP server (`mcp/server.mjs`) so coding agents (Antigravity, Claude Code, Cursor, Codex, etc.) generate valid, strict-CSP, zero-JS FatheadUI markup on the first try.
+Fathead UI ships a zero-dependency Node 22 stdio JSON-RPC 2.0 MCP server (`mcp/server.mjs`) so coding agents generate valid, strict-CSP, zero-JS Fathead UI markup on the first try.
 
 ### Run Locally or via `npx`
 ```bash
@@ -68,10 +66,10 @@ node mcp/server.mjs
 ```
 
 ### Exposed Read-Only Tools
-- `list_components(category?)` — Returns all FatheadUI components with category, CSS classes, zero-JS status, and summary.
-- `get_component(name)` — Returns exact HTML contract (including sibling-order requirements for zero-JS tabs, drawers, dialogs, banners, dropdowns, and accordions), modifiers, and accessibility notes.
-- `get_tokens()` — Parses `src/tokens.css` live and returns all `--fh-*` design tokens plus `color-mix(in oklab, ...)` theming guidance.
-- `validate_html(html)` — Extracts valid `.fh-ui-*` classes dynamically from `dist/fathead-ui.css` + `dist/marketing.css`, flags unknown classes with suggestions, verifies zero-JS sibling-order contracts, flags inline `style=` strict-CSP issues, and checks basic ARIA/accessibility omissions.
+- `list_components(category?)`: Returns all Fathead UI components with category, CSS classes, zero-JS status, and summary.
+- `get_component(name)`: Returns exact HTML markup contracts (including sibling-order requirements for zero-JS tabs, drawers, dialogs, banners, dropdowns, and accordions), modifiers, and accessibility notes.
+- `get_tokens()`: Parses `src/tokens.css` live and returns all `--fh-*` design tokens plus `color-mix(in oklab, ...)` theming guidance.
+- `validate_html(html)`: Extracts valid `.fh-ui-*` classes dynamically from `dist/fathead-ui.css` and `dist/marketing.css`, flags unknown classes with suggestions, verifies zero-JS sibling-order contracts, checks strict-CSP inline `style=` issues, and catches common ARIA omissions.
 
 ---
 
@@ -92,9 +90,9 @@ src/
 ├── interactive.css     # Zero-JS Tabs, <details name> Accordions, Drawers, Popovers, Dialogs
 ├── utilities.css       # .fh-ui-flat (zero blur), flex/semantic text helpers, opt-in [data-animate]
 └── marketing.css       # Optional add-on (Hero, Feature Grid, Pricing Cards, Testimonials)
-mcp/server.mjs          # Zero-dependency stdio MCP server (`fathead-ui-mcp`)
-components.html         # Interactive component showcase with live --fh-primary picker & SRI generator
-demo/site.css           # Minimal site-layout helpers (never shipped in dist/)
+mcp/server.mjs          # Zero-dependency stdio MCP server (fathead-ui-mcp)
+components.html         # Interactive component showcase with live theme brush & copyable HTML
+demo/site.css           # Minimal showcase layout helpers (never shipped in dist/)
 scripts/build.mjs       # Zero-dependency bundler, minifier, SRI manifest & doc auto-syncer
 scripts/test.mjs        # Static CSS, budget, headless Chrome WCAG AA/A11y & MCP integration tests
 ```
@@ -105,6 +103,4 @@ npm run check   # Verifies dist artifacts and doc metadata/SRI match src/
 npm test        # Runs static + budget + live Chrome WCAG AA/A11y + fathead-ui-mcp tests
 ```
 
----
-
-📦 Repository: https://github.com/daveymason/fathead-ui
+See [CHANGELOG.md](CHANGELOG.md), [ROADMAP.md](ROADMAP.md), and [SECURITY.md](SECURITY.md) for release history, planned work, and security policy.

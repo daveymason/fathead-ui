@@ -1,7 +1,7 @@
 {
   "name": "fathead-ui",
   "version": "0.6.1",
-  "description": "Minimalist CSS-first design kit with golden-ratio spacing, refined glassmorphism, light/dark themes, and zero JS requirements.",
+  "description": "Minimalist CSS-first UI kit with golden-ratio spacing, live OKLAB themes, WCAG 2.1 AA contrast, and zero runtime JavaScript.",
   "license": "MIT",
   "homepage": "https://daveymason.github.io/fathead-ui/",
   "repository": {
@@ -19,7 +19,7 @@
     "mcp/",
     "fathead-ui.css",
     "LICENSE",
-    "readme.md"
+    "README.md"
   ],
   "exports": {
     ".": "./dist/fathead-ui.min.css",
