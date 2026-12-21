@@ -1,4 +1,4 @@
-# Fathead UI (v<!-- fh:version -->0.6.0<!-- /fh:version -->)
+# Fathead UI (v<!-- fh:version -->0.6.1<!-- /fh:version -->)
 
 A minimalist, **CSS-first** UI kit shaped by cognitive design principles and the golden ratio (`φ = 1.618`), with live `color-mix(in oklab, ...)` themes (defaulting to Fathead Blue & Orange), fluid scaling from mobile to 4K, verified WCAG 2.1 AA contrast, `@container` queries, native `@layer` scoping, an MCP server (`fathead-ui-mcp`), and **zero JavaScript or icon-font requirements**.
 
@@ -6,7 +6,7 @@ A minimalist, **CSS-first** UI kit shaped by cognitive design principles and the
 - **Zero build dependencies:** Modular `@layer`-ordered partials in `src/` bundled with Node (`npm run build`) and verified via headless Chrome WCAG AA & A11y tests (`npm test`)
 - **Components Showcase:** Open `components.html` for live demos, copyable HTML snippets, and the navbar color theme brush
 - **MCP Server:** Zero-dependency `fathead-ui-mcp` stdio server exposing exact component contracts, live `--fh-*` tokens, and HTML validation
-- **Pinned versioning & SRI:** SemVer `package.json` with subpath exports + generated `dist/sri.json` SHA-384 hashes (<!-- fh:core-sri -->`sha384-vnFoZMojL09Dv6iDxl3XSsWXeZxvdtCeH0wqQ4v8HJKQas1PzPGwEsIk+2KgQh5A`<!-- /fh:core-sri -->)
+- **Pinned versioning & SRI:** SemVer `package.json` with subpath exports + generated `dist/sri.json` SHA-384 hashes (<!-- fh:core-sri -->`sha384-kYui/srW2UB1aBFJsdDSAWcDajnxGU0pdQwzhkFfzo9klN9Jgw7aF+xy+dtiitHv`<!-- /fh:core-sri -->)
 
 ---
 
@@ -17,8 +17,8 @@ A minimalist, **CSS-first** UI kit shaped by cognitive design principles and the
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v0.6.0/dist/fathead-ui.min.css"
-  integrity="sha384-vnFoZMojL09Dv6iDxl3XSsWXeZxvdtCeH0wqQ4v8HJKQas1PzPGwEsIk+2KgQh5A"
+  href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v0.6.1/dist/fathead-ui.min.css"
+  integrity="sha384-kYui/srW2UB1aBFJsdDSAWcDajnxGU0pdQwzhkFfzo9klN9Jgw7aF+xy+dtiitHv"
   crossorigin="anonymous"
 />
 ```

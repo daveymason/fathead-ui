@@ -1,7 +1,7 @@
 # FatheadUI — Release Summary & Ecosystem Strategy
 
-> **Updated:** 2026-12-21 | **Current Release:** `v0.6.0` (on `main`, tagged `v0.6.0`, GitHub Actions CI green)
-> **v0.6.0 (`dist/fathead-ui.min.css`):** **`64.60 KB` minified (`10.50 KB` gzipped, `<= 10.50 KB` budget)** + optional `dist/marketing.min.css` (`0.95 KB` gzipped), fluid mobile-to-4K scaling, cognitive minimalist full-screen snapscroll + auto-hiding section HUD, navbar Theme Brush switcher (Fathead Blue & Orange default + presets + custom color pickers), **19/19 WCAG 2.1 AA contrast passes** in Light & Dark modes, SHA-384 SRI auto-synced, and `fathead-ui-mcp` tested end-to-end.
+> **Updated:** 2026-12-21 | **Current Release:** `v0.6.1` (on `main`, tagged `v0.6.1`, GitHub Actions CI green)
+> **v0.6.1 (`dist/fathead-ui.min.css`):** **`64.60 KB` minified (`10.50 KB` gzipped, `<= 10.50 KB` budget)** + optional `dist/marketing.min.css` (`0.95 KB` gzipped), Tactile Joy x Nordic Industrial design language (alternating Midnight Stage & Light Gallery bands, oversized Cyan/Gold medallions, hardware pills, deep navy `#18202C` dark mode), fluid mobile-to-4K scaling, full-screen snapscroll + auto-hiding section HUD, navbar Theme Brush switcher, **19/19 WCAG 2.1 AA contrast passes** in Light & Dark modes, SHA-384 SRI auto-synced, and `fathead-ui-mcp` tested end-to-end.
 
 ---
 

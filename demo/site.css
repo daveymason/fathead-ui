@@ -1,9 +1,18 @@
-/* FatheadUI Site Layout Helpers (never shipped in dist/).
-   Cognitive-friendly minimalist layout, 100dvh snapscroll, auto-hiding section HUD,
-   fluid 4K scaling, and navbar theme brush switcher. */
+/* Fathead UI Site Layout Helpers (never shipped in dist/).
+   Tactile Joy x Nordic Industrial ("Nintendo meets Nokia"):
+   Alternating Midnight Stage & Light Gallery bands, oversized medallions,
+   hardware capsule pills, fluid mobile-to-4K scaling, and auto-hiding HUD. */
 
 html {
   font-size: clamp(16px, 12px + 0.42vw, 28px);
+}
+
+:root {
+  --site-navy: #18202C;
+  --site-navy-slab: #1C2735;
+  --site-cyan: #2DC0FF;
+  --site-gold: #FBC305;
+  --site-magenta: #C3317D;
 }
 
 .site-nav {
@@ -29,10 +38,11 @@ html {
 }
 
 .site-brand-dot {
-  width: 11px;
-  height: 11px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--fh-primary), var(--fh-accent));
+  background: linear-gradient(135deg, var(--site-cyan), var(--site-gold));
+  box-shadow: 0 0 10px color-mix(in oklab, var(--site-cyan) 45%, transparent);
   flex-shrink: 0;
 }
 
@@ -44,7 +54,7 @@ html {
 }
 
 .site-link {
-  padding: 0.38rem 0.82rem;
+  padding: 0.38rem 0.85rem;
   border-radius: 999px;
   font-size: 0.88rem;
   font-weight: 500;
@@ -75,7 +85,7 @@ html {
   position: fixed;
   inset: calc(var(--fh-navbar-height) + 10px) max(1rem, 3vw) auto auto;
   margin: 0;
-  width: min(310px, calc(100vw - 2rem));
+  width: min(320px, calc(100vw - 2rem));
   padding: var(--fh-md);
   background: var(--fh-surface);
   color: var(--fh-text);
@@ -86,10 +96,10 @@ html {
 }
 
 .theme-popover-title {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   color: var(--fh-text-tertiary);
   margin: 0 0 0.65rem;
 }
@@ -107,12 +117,12 @@ html {
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  padding: 0.45rem 0.65rem;
-  border-radius: var(--fh-radius-sm);
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
   border: 1px solid var(--fh-glass-border);
   background: var(--fh-glass-bg);
   color: var(--fh-text);
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   font-weight: 500;
   font-family: inherit;
   cursor: pointer;
@@ -153,9 +163,9 @@ html {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  padding: 0.3rem 0.5rem;
+  padding: 0.3rem 0.55rem;
   border: 1px solid var(--fh-glass-border);
-  border-radius: 8px;
+  border-radius: 999px;
   font-size: 0.78rem;
   color: var(--fh-text-secondary);
 }
@@ -165,12 +175,12 @@ html {
   height: 22px;
   padding: 0;
   border: 0;
-  border-radius: 5px;
+  border-radius: 50%;
   background: transparent;
   cursor: pointer;
 }
 
-/* Full-Viewport Snapscroll Shell (index.html) */
+/* Full-Viewport Snapscroll Shell */
 body.snap-body {
   display: flex;
   flex-direction: column;
@@ -197,55 +207,299 @@ body.snap-body {
   flex-direction: column;
   justify-content: safe center;
   align-items: safe center;
-  padding: clamp(2rem, 5vh, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: clamp(2.2rem, 5vh, 4.5rem) clamp(1.25rem, 4.5vw, 4rem);
   position: relative;
 }
 
-.snap-section-alt {
-  background: color-mix(in oklab, var(--fh-primary) 3%, var(--fh-background));
-}
-
-.snap-inner {
-  width: min(92vw, 76rem);
+/* Open band wrapper (zero box-in-box claustrophobia, full 4K breathing room) */
+.band-canvas.fh-ui-container {
+  width: 100%;
+  max-width: min(92vw, 76rem);
   margin: 0 auto;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
 }
 
-/* Minimalist Hero with Signature Blue-to-Orange Gradient & Calm Opening Motion */
-.hero-section {
-  text-align: center;
+/* Midnight Stage Band (Nordic Navy + Magenta/Cyan atmospheric light sweep) */
+.band-midnight {
   background:
-    radial-gradient(50% 42% at 32% 18%, color-mix(in oklab, var(--fh-primary) 11%, transparent), transparent 72%),
-    radial-gradient(46% 38% at 70% 80%, color-mix(in oklab, var(--fh-accent) 9%, transparent), transparent 72%);
+    radial-gradient(58% 65% at 88% 22%, rgba(195, 49, 125, 0.34), transparent 64%),
+    radial-gradient(48% 58% at 14% 78%, color-mix(in oklab, var(--fh-primary) 24%, transparent), transparent 66%),
+    linear-gradient(135deg, #121923 0%, var(--site-navy) 52%, #1E1C2E 100%);
+  color: #F8FAFC;
+}
+
+.band-midnight p,
+.band-midnight .band-muted {
+  color: #CBD5E1;
+}
+
+.band-midnight .fh-ui-disclosure {
+  background: var(--site-navy-slab);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #F8FAFC;
+}
+
+.band-midnight .fh-ui-disclosure-body {
+  color: #CBD5E1;
+}
+
+/* Light Gallery Band (Pure Open Daylight White — Nintendo tactile joy) */
+.band-gallery {
+  background: #FFFFFF;
+  color: #0F172A;
+}
+
+.fh-ui[data-theme="dark"] .band-gallery {
+  background: #141B26;
+  color: #F8FAFC;
+}
+
+.band-gallery .band-muted {
+  color: #475569;
+}
+
+.fh-ui[data-theme="dark"] .band-gallery .band-muted {
+  color: #CBD5E1;
+}
+
+/* Hero Midnight Split Stage */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5.5rem);
+  align-items: center;
+}
+
+.hero-grid > * {
+  min-width: 0;
+}
+
+.hero-accent-bar {
+  width: 2.4rem;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--site-cyan), var(--site-gold));
+  margin-bottom: 1.1rem;
 }
 
 .hero-title {
-  font-size: clamp(2.8rem, 2.2rem + 3.2vw, 5.2rem);
+  font-size: clamp(2.6rem, 2rem + 2.6vw, 4.4rem);
   font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.06;
-  margin: 0 0 var(--fh-sm);
-  background: linear-gradient(90deg, var(--fh-primary), #219EFF 42%, var(--fh-accent));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 0 0 0.7rem;
+  color: #FFFFFF;
 }
 
-.hero-subtitle {
-  font-size: clamp(1.1rem, 1rem + 0.45vw, 1.55rem);
-  font-weight: 500;
-  color: var(--fh-text);
-  margin: 0 auto var(--fh-xs);
-  max-width: 34ch;
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.9rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #E2E8F0;
+  padding-bottom: 1.15rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
 }
 
-.hero-desc {
-  font-size: clamp(0.95rem, 0.92rem + 0.18vw, 1.12rem);
-  color: var(--fh-text-secondary);
-  margin: 0 auto var(--fh-lg);
+.hero-tag-sep {
+  color: var(--site-magenta);
+  font-weight: 700;
+}
+
+.hero-lead {
+  font-size: 1.02rem;
+  line-height: 1.65;
   max-width: 52ch;
-  line-height: 1.6;
+  margin: 0 0 1.45rem;
+  color: #CBD5E1;
 }
 
+/* Ring Icon Rows (Nordic Midnight Signature) */
+.ring-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ring-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: #F1F5F9;
+}
+
+.ring-badge {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in oklab, var(--site-magenta) 78%, #fff);
+  background: rgba(195, 49, 125, 0.14);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ring-badge.cyan {
+  border-color: color-mix(in oklab, var(--site-cyan) 78%, #fff);
+  background: rgba(45, 192, 255, 0.14);
+}
+
+.ring-badge.gold {
+  border-color: color-mix(in oklab, var(--site-gold) 82%, #fff);
+  background: rgba(251, 195, 5, 0.14);
+}
+
+/* Hero Right Quote & Hardware Pill Cluster */
+.hero-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.hero-quote-wrap {
+  position: relative;
+  padding-top: 0.5rem;
+}
+
+.hero-quote-mark {
+  font-family: Georgia, serif;
+  font-size: 4rem;
+  line-height: 0.7;
+  color: var(--site-magenta);
+  display: block;
+  margin-bottom: 0.35rem;
+  user-select: none;
+}
+
+.hero-quote {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #F8FAFC;
+  max-width: 30ch;
+  margin: 0;
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* Tactile Hardware Capsule Pills (999px) */
+.hw-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.62rem 1.35rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform var(--fh-transition-fast), box-shadow var(--fh-transition-fast), filter var(--fh-transition-fast);
+}
+
+.hw-pill:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+.hw-pill:active {
+  transform: translateY(0) scale(0.975);
+}
+
+.hw-pill.cyan {
+  background: var(--site-cyan);
+  color: #062133;
+  box-shadow: 0 6px 20px rgba(45, 192, 255, 0.32);
+}
+
+.hw-pill.gold {
+  background: var(--site-gold);
+  color: #1F1602;
+  box-shadow: 0 6px 20px rgba(251, 195, 5, 0.3);
+}
+
+.hw-pill.primary {
+  background: var(--fh-primary);
+  color: #FFFFFF;
+  box-shadow: 0 6px 20px color-mix(in oklab, var(--fh-primary) 36%, transparent);
+}
+
+.hw-pill.light {
+  background: #FFFFFF;
+  color: #0F172A;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+.hw-pill.dark {
+  background: #0F172A;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* Single-line Copyable Install Pill */
+.install-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 100%;
+  padding: 0.4rem 0.45rem 0.4rem 1rem;
+  background: rgba(15, 23, 42, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  color: #F1F5F9;
+}
+
+.install-bar code {
+  font-family: var(--fh-font-mono);
+  font-size: 0.72rem;
+  color: #E2E8F0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.install-bar button {
+  padding: 0.34rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.install-bar button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Calm Opening Stagger */
 @keyframes fh-hero-rise {
   from { opacity: 0; transform: translateY(12px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -253,75 +507,232 @@ body.snap-body {
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-anim-1 { animation: fh-hero-rise 460ms cubic-bezier(0.23, 1, 0.32, 1) both; }
-  .hero-anim-2 { animation: fh-hero-rise 460ms cubic-bezier(0.23, 1, 0.32, 1) 80ms both; }
-  .hero-anim-3 { animation: fh-hero-rise 460ms cubic-bezier(0.23, 1, 0.32, 1) 160ms both; }
-  .hero-anim-4 { animation: fh-hero-rise 460ms cubic-bezier(0.23, 1, 0.32, 1) 240ms both; }
+  .hero-anim-2 { animation: fh-hero-rise 460ms cubic-bezier(0.23, 1, 0.32, 1) 90ms both; }
+  .hero-anim-3 { animation: fh-hero-rise 460ms cubic-bezier(0.23, 1, 0.32, 1) 180ms both; }
 }
 
-/* Single-line Copyable Install Bar */
-.install-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--fh-sm);
-  width: fit-content;
-  max-width: min(100%, 60rem);
-  margin: 0 auto var(--fh-lg);
-  padding: 0.45rem 0.5rem 0.45rem 1.05rem;
-  background: var(--fh-glass-bg);
-  border: 1px solid var(--fh-glass-border);
-  border-radius: 999px;
-  box-shadow: var(--fh-specular), var(--fh-shadow-card);
+/* Light Gallery Editorial Header + Pull-Quote + 3 Open Medallion Pillars */
+.gallery-head {
+  text-align: center;
+  margin-bottom: clamp(2rem, 4vh, 3.2rem);
+}
+
+.gallery-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.9rem, 1.4rem + 1.5vw, 2.75rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  margin: 0 0 1.4rem;
+}
+
+.gallery-quote {
+  max-width: 54ch;
+  margin: 0 auto;
+  padding: 0.35rem 0 0.35rem 1.4rem;
+  border-inline-start: 3px solid color-mix(in oklab, var(--fh-primary) 28%, #CBD5E1);
+  font-style: italic;
+  font-size: 1.04rem;
+  line-height: 1.65;
   text-align: start;
 }
 
-.install-bar code {
-  font-family: var(--fh-font-mono);
-  font-size: 0.72rem;
-  color: var(--fh-text);
-  overflow-x: auto;
-  scrollbar-width: none;
-  white-space: nowrap;
-  min-width: 0;
+.medallion-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  text-align: center;
 }
 
-.install-bar .fh-ui-button-sm {
-  border-radius: 999px;
-}
-
-.hero-actions {
+.medallion-col {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--fh-sm);
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
 }
 
+.medallion {
+  width: clamp(84px, 5.6rem, 108px);
+  height: clamp(84px, 5.6rem, 108px);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+  transition: transform var(--fh-transition-fast), box-shadow var(--fh-transition-fast);
+}
+
+.medallion-col:hover .medallion {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.medallion.cyan {
+  background: var(--site-cyan);
+  box-shadow: 0 14px 30px rgba(45, 192, 255, 0.32);
+}
+
+.medallion.gold {
+  background: var(--site-gold);
+  color: #1F1602;
+  box-shadow: 0 14px 30px rgba(251, 195, 5, 0.32);
+}
+
+.medallion.orange {
+  background: var(--fh-accent);
+  color: #FFFFFF;
+  box-shadow: 0 14px 30px color-mix(in oklab, var(--fh-accent) 34%, transparent);
+}
+
+.medallion-col h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.18rem;
+  font-weight: 600;
+  margin: 0.2rem 0 0;
+}
+
+.medallion-col p {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  max-width: 34ch;
+  margin: 0 0 0.6rem;
+}
+
+.medallion-col .hw-pill {
+  margin-top: auto;
+}
+
+/* Numbered Editorial Dark Slabs (Nokia Industrial Signature) */
+.slab-layout {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  align-items: start;
+}
+
+.slab-index-num {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--site-magenta);
+  letter-spacing: 0.06em;
+  margin-bottom: 0.35rem;
+}
+
+.slab-index-label {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.slab-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--site-navy-slab);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--fh-radius);
+  overflow: hidden;
+}
+
+.slab-card {
+  padding: clamp(1.35rem, 2.5vw, 2.2rem);
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.slab-card:last-child {
+  border-inline-end: 0;
+}
+
+.slab-metric {
+  font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  margin-bottom: 0.45rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.slab-metric.cyan { color: var(--site-cyan); }
+.slab-metric.gold { color: var(--site-gold); }
+.slab-metric.magenta { color: #F472B6; }
+
+.slab-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0 0 0.45rem;
+}
+
+.slab-card p {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #CBD5E1;
+  margin: 0;
+}
+
+/* Golden Ratio Ruler on Dark Stage */
+.phi-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  margin-top: var(--fh-lg);
+}
+
+.phi-row {
+  display: grid;
+  grid-template-columns: 7rem 4.6rem minmax(0, 1fr) 4.4rem;
+  align-items: center;
+  gap: var(--fh-sm);
+  font-size: 0.85rem;
+}
+
+.phi-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--site-cyan), var(--site-gold));
+}
+
+@media (max-width: 960px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+  .medallion-grid { grid-template-columns: 1fr; gap: 2.2rem; }
+  .slab-layout { grid-template-columns: 1fr; }
+  .slab-grid { grid-template-columns: 1fr; }
+  .slab-card { border-inline-end: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  .slab-card:last-child { border-bottom: 0; }
+}
+
+@media (max-width: 560px) {
+  .phi-row { grid-template-columns: 5.5rem 1fr 3.5rem; }
+  .phi-row .phi-formula { display: none; }
+}
+
+/* Scroll-Down Button on Hero */
 .scroll-down-btn {
   position: absolute;
-  bottom: clamp(1rem, 3vh, 2rem);
+  bottom: clamp(0.85rem, 2.5vh, 1.8rem);
   left: 50%;
   transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 0.42rem 0.9rem;
+  padding: 0.42rem 0.95rem;
   border-radius: 999px;
-  border: 1px solid var(--fh-glass-border);
-  background: var(--fh-glass-bg);
-  color: var(--fh-text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(15, 23, 42, 0.55);
+  color: #E2E8F0;
   font-size: 0.8rem;
   font-family: inherit;
   cursor: pointer;
-  transition: color var(--fh-transition-fast), border-color var(--fh-transition-fast), transform var(--fh-transition-fast);
+  transition: border-color var(--fh-transition-fast), transform var(--fh-transition-fast), color var(--fh-transition-fast);
 }
 
 .scroll-down-btn:hover {
-  color: var(--fh-primary-text);
-  border-color: var(--fh-primary-border);
+  color: var(--site-cyan);
+  border-color: var(--site-cyan);
   transform: translateX(-50%) translateY(2px);
 }
 
-/* Subtle Auto-Hiding Section Indicator HUD (appears on move, disappears when idle) */
+/* Subtle Auto-Hiding Section Indicator HUD */
 .section-hud {
   position: fixed;
   right: clamp(0.75rem, 1.6vw, 1.75rem);
@@ -343,12 +754,15 @@ body.snap-body {
 }
 
 .section-hud-pill {
-  padding: 0.34rem 0.78rem;
+  position: fixed;
+  right: clamp(0.75rem, 1.6vw, 1.75rem);
+  bottom: clamp(0.85rem, 2.2vh, 1.6rem);
+  padding: 0.32rem 0.78rem;
   border-radius: 999px;
-  background: var(--fh-glass-bg);
+  background: var(--fh-surface);
   border: 1px solid var(--fh-glass-border);
   box-shadow: var(--fh-shadow-card);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 600;
   color: var(--fh-text);
   white-space: nowrap;
@@ -362,7 +776,7 @@ body.snap-body {
   gap: 7px;
   padding: 8px 6px;
   border-radius: 999px;
-  background: var(--fh-glass-bg);
+  background: var(--fh-surface);
   border: 1px solid var(--fh-glass-border);
   box-shadow: var(--fh-shadow-sm);
 }
@@ -379,7 +793,6 @@ body.snap-body {
   justify-content: center;
   cursor: pointer;
   padding: 0;
-  transition: background-color var(--fh-transition-fast), color var(--fh-transition-fast);
 }
 
 .hud-arrow:hover {
@@ -399,7 +812,7 @@ body.snap-body {
 }
 
 .hud-dot.active {
-  background: linear-gradient(135deg, var(--fh-primary), var(--fh-accent));
+  background: linear-gradient(135deg, var(--site-cyan), var(--site-gold));
   transform: scale(1.45);
 }
 
@@ -407,13 +820,13 @@ body.snap-body {
   .section-hud { display: none; }
 }
 
-/* Section Headers */
+/* Components & Docs Two-Column Shell */
 .site-section-head {
-  margin-bottom: var(--fh-lg);
+  margin-bottom: var(--fh-md);
 }
 
 .site-section-head h2 {
-  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.35rem);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.3rem);
   letter-spacing: -0.025em;
   margin-bottom: 0.35rem;
 }
@@ -421,7 +834,7 @@ body.snap-body {
 .site-section-head p {
   color: var(--fh-text-secondary);
   max-width: 60ch;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
 }
 
 .site-kicker {
@@ -434,33 +847,6 @@ body.snap-body {
   margin-bottom: 0.35rem;
 }
 
-/* Golden Ratio Visual Ruler */
-.phi-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-}
-
-.phi-row {
-  display: grid;
-  grid-template-columns: 112px 72px minmax(0, 1fr) 74px;
-  align-items: center;
-  gap: var(--fh-sm);
-  font-size: 0.86rem;
-}
-
-.phi-bar {
-  height: 11px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--fh-primary), var(--fh-accent));
-}
-
-@media (max-width: 560px) {
-  .phi-row { grid-template-columns: 88px 1fr 56px; }
-  .phi-row .phi-formula { display: none; }
-}
-
-/* Two-Column Components & Docs Shell (scales cleanly to 4K) */
 .site-shell {
   display: grid;
   grid-template-columns: 15.5rem minmax(0, 1fr);
@@ -520,7 +906,6 @@ body.snap-body {
   gap: var(--fh-xl);
 }
 
-/* One-Component-Per-Viewport framing on Components page */
 .component-screen {
   min-height: calc(100dvh - var(--fh-navbar-height) - 3rem);
   display: flex;
@@ -538,7 +923,6 @@ body.snap-body {
   .component-screen { min-height: auto; }
 }
 
-/* Preview Stage & Collapsible HTML Contract */
 .stage {
   padding: var(--fh-lg);
   background: color-mix(in oklab, var(--fh-background) 78%, transparent);
@@ -588,9 +972,16 @@ body.snap-body {
 
 .site-footer {
   width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: var(--fh-lg) 0 0;
+  margin-top: clamp(2rem, 5vh, 3.5rem);
+}
+
+.site-footer-light {
+  width: 100%;
   border-top: 1px solid var(--fh-glass-border);
   padding: var(--fh-lg) var(--fh-md);
-  margin-top: var(--fh-lg);
+  margin-top: var(--fh-xl);
 }
 
 .site-footer-inner {
@@ -602,5 +993,9 @@ body.snap-body {
   justify-content: space-between;
   gap: var(--fh-md);
   font-size: 0.86rem;
+  color: #94A3B8;
+}
+
+.site-footer-light .site-footer-inner {
   color: var(--fh-text-tertiary);
 }

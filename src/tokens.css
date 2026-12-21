@@ -10,17 +10,17 @@
     --fh-error: #DC2626;
     --fh-info: var(--fh-primary);
 
-    /* Dark theme defaults */
-    --fh-background: #0D111C;
-    --fh-surface: #151B2B;
-    --fh-text: #F5F7FB;
+    /* Dark theme defaults: deep Nordic midnight navy */
+    --fh-background: #18202C;
+    --fh-surface: #1C2735;
+    --fh-text: #F8FAFC;
     --fh-text-primary: var(--fh-text);
     --fh-text-secondary: #CBD5E1;
     --fh-text-tertiary: #94A3B8;
     --fh-placeholder: #64748B;
 
     /* Frosted glass surfaces & luminous elevation */
-    --fh-glass-bg: rgba(22, 28, 44, 0.78);
+    --fh-glass-bg: rgba(28, 39, 53, 0.82);
     --fh-glass-border: rgba(255, 255, 255, 0.13);
     --fh-glass-hover: rgba(255, 255, 255, 0.06);
     --fh-glass-highlight: rgba(255, 255, 255, 0.09);
