@@ -15,7 +15,7 @@
   <!-- Zero-JS Dismissible Announcement Banner -->
   <input type="checkbox" id="banner-dismiss" class="fh-ui-banner-checkbox fh-ui-visually-hidden" />
   <div class="fh-ui-banner" role="region" aria-label="Release announcement">
-    <span><strong>Fathead UI v0.6.1</strong> · Fluid 4K scaling, cognitive spacing (1.618), live color themes, and 19/19 WCAG AA contrast.</span>
+    <span><strong>Fathead UI v0.7.0</strong> · Cyberdog Obsidian &amp; Gold theme, compact density, Kanban boards, toolbars, live dots, print CSS, and 19/19 WCAG AA contrast.</span>
     <label for="banner-dismiss" class="fh-ui-banner-close" aria-label="Dismiss announcement">&times;</label>
   </div>
 
@@ -43,7 +43,7 @@
         <a href="index.html" class="site-brand">
           <span class="site-brand-dot" aria-hidden="true"></span>
           <span>Fathead UI</span>
-          <span class="fh-ui-code">v0.6.1</span>
+          <span class="fh-ui-code">v0.7.0</span>
         </a>
       </div>
       <nav class="site-links" aria-label="Primary navigation">
@@ -83,6 +83,10 @@
         <span>Forest &amp; Coral</span>
         <span class="preset-pair"><span class="preset-swatch" style="background:#16803C;"></span><span class="preset-swatch" style="background:#FB923C;"></span></span>
       </button>
+      <button type="button" class="theme-preset" data-primary="#9A6A0F" data-accent="#D7B578" data-color="#9A6A0F">
+        <span>Cyberdog Obsidian &amp; Gold</span>
+        <span class="preset-pair"><span class="preset-swatch" style="background:#0D1012;"></span><span class="preset-swatch" style="background:#D7B578;"></span></span>
+      </button>
       <button type="button" class="theme-preset" data-primary="#7C3AED" data-accent="#38BDF8" data-color="#7C3AED">
         <span>Violet &amp; Sky</span>
         <span class="preset-pair"><span class="preset-swatch" style="background:#7C3AED;"></span><span class="preset-swatch" style="background:#38BDF8;"></span></span>
@@ -102,7 +106,10 @@
 
     <div class="fh-ui-flex fh-ui-justify-between fh-ui-items-center fh-ui-gap-xs">
       <label class="fh-ui-chip" style="padding:0.22em 0.68em;font-size:0.78rem;"><input type="checkbox" id="flat-toggle" />Flat mode</label>
-      <button type="button" id="theme-reset" class="fh-ui-button fh-ui-button-sm ghost">Reset</button>
+      <div class="fh-ui-flex fh-ui-gap-xs">
+        <button type="button" id="theme-export" class="fh-ui-button fh-ui-button-sm ghost">Export CSS</button>
+        <button type="button" id="theme-reset" class="fh-ui-button fh-ui-button-sm ghost">Reset</button>
+      </div>
     </div>
   </div>
 
@@ -211,14 +218,26 @@
           <p>Container-query aware surfaces (<code>@container</code>) with tabular numerals and readable light and dark table contrast.</p>
         </div>
 
+        <div class="fh-ui-toolbar">
+          <div class="fh-ui-toolbar-group">
+            <span class="fh-ui-badge"><span class="fh-ui-dot success live" aria-hidden="true"></span>All Monitors Active</span>
+            <span class="fh-ui-badge"><span class="fh-ui-dot warning" aria-hidden="true"></span>2 Drift Alerts</span>
+          </div>
+          <div class="fh-ui-toolbar-group">
+            <span class="fh-ui-code">themes/cyberdog.css</span>
+          </div>
+        </div>
+
         <div class="fh-ui-stat-grid" style="margin-bottom: var(--fh-md);">
           <div class="fh-ui-stat">
             <div class="fh-ui-stat-value fh-ui-text-primary">10.5 KB</div>
             <div class="fh-ui-stat-label">Gzipped Core</div>
+            <span class="fh-ui-stat-delta up">-0.01 KB</span>
           </div>
           <div class="fh-ui-stat">
             <div class="fh-ui-stat-value fh-ui-text-success">19 / 19</div>
             <div class="fh-ui-stat-label">WCAG AA Checks</div>
+            <span class="fh-ui-stat-delta up">+100%</span>
           </div>
           <div class="fh-ui-stat">
             <div class="fh-ui-stat-value">0 KB</div>
@@ -512,7 +531,7 @@
         </div>
 
         <div class="fh-ui-code-block">
-          <pre><code id="sri-snippet">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v0.6.1/dist/fathead-ui.min.css" /&gt;</code></pre>
+          <pre><code id="sri-snippet">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v0.7.0/dist/fathead-ui.min.css" /&gt;</code></pre>
         </div>
 
         <div class="fh-ui-flex fh-ui-flex-wrap fh-ui-gap-xs" style="margin-top: var(--fh-sm);">
@@ -526,7 +545,7 @@
 
   <footer class="site-footer-light">
     <div class="site-footer-inner">
-      <span>Fathead UI v0.6.1 · MIT License · CSS-First UI Kit</span>
+      <span>Fathead UI v0.7.0 · MIT License · CSS-First UI Kit</span>
       <div class="fh-ui-flex fh-ui-gap-md">
         <a href="index.html" class="fh-ui-text-muted">Overview</a>
         <a href="documentation.html" class="fh-ui-text-muted">Docs</a>
@@ -592,11 +611,20 @@
       customAccent.addEventListener("input", () => { state.accent = customAccent.value; applyState(true); });
       flatToggle.addEventListener("change", () => { state.flat = flatToggle.checked; applyState(true); });
       document.getElementById("theme-reset").addEventListener("click", () => { state = Object.assign({}, DEFAULTS); applyState(true); });
+      const exportBtn = document.getElementById("theme-export");
+      if (exportBtn) {
+        exportBtn.addEventListener("click", () => {
+          const css = `:root, .fh-ui {\n  --fh-primary: ${state.primary};\n  --fh-accent: ${state.accent};\n}\n`;
+          if (navigator.clipboard) navigator.clipboard.writeText(css);
+          exportBtn.textContent = "Copied CSS";
+          setTimeout(() => { exportBtn.textContent = "Export CSS"; }, 1800);
+        });
+      }
 
       // Live SHA-384 SRI snippet loader
       fetch("./dist/sri.json").then((r) => r.json()).then((manifest) => {
         const core = manifest.files["dist/fathead-ui.min.css"];
-        const ver = manifest.version || "0.6.1";
+        const ver = manifest.version || "0.7.0";
         document.getElementById("sri-snippet").textContent =
           `<link rel="stylesheet"\n  href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v${ver}/dist/fathead-ui.min.css"\n  integrity="${core.sri}"\n  crossorigin="anonymous" />`;
       }).catch(() => {});

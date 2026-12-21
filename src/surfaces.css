@@ -13,11 +13,11 @@
     position: relative;
     font-size: var(--fh-md);
     container-type: inline-size;
-    transition: border-color var(--fh-transition-fast), box-shadow var(--fh-transition-fast), transform var(--fh-transition-fast);
+    transition: transform var(--fh-transition-fast), box-shadow var(--fh-transition-fast), border-color var(--fh-transition-fast);
   }
 
-  /* Opt-in interactive card lift (clickable cards & <details class="fh-ui-card">) */
-  :where(a.fh-ui-card, .fh-ui-card-interactive):hover {
+  /* Opt-in interactive card lift (clickable cards, info cards, stat tiles) */
+  :where(a.fh-ui-card, .fh-ui-card-interactive, .fh-ui-info-card, .fh-ui-stat):hover {
     transform: translateY(-2px);
     border-color: color-mix(in oklab, var(--fh-primary) 35%, transparent);
     box-shadow: var(--fh-shadow-hover);
@@ -47,12 +47,6 @@
     box-shadow: var(--fh-shadow-sm);
     transition: transform var(--fh-transition-fast), box-shadow var(--fh-transition-fast), border-color var(--fh-transition-fast);
     position: relative;
-  }
-
-  .fh-ui-info-card:hover {
-    transform: translateY(-2px);
-    border-color: color-mix(in oklab, var(--fh-primary) 35%, transparent);
-    box-shadow: var(--fh-shadow-hover);
   }
 
   .fh-ui-info-card.with-icon { display: flex; align-items: flex-start; gap: var(--fh-md); }
@@ -88,12 +82,6 @@
     transition: transform var(--fh-transition-fast), box-shadow var(--fh-transition-fast), border-color var(--fh-transition-fast);
   }
 
-  .fh-ui-stat:hover {
-    transform: translateY(-2px);
-    border-color: color-mix(in oklab, var(--fh-primary) 32%, transparent);
-    box-shadow: var(--fh-shadow-hover);
-  }
-
   .fh-ui-stat-value {
     font-size: var(--fh-xl);
     font-weight: 650;
@@ -108,47 +96,41 @@
     letter-spacing: 0.05em;
     margin-top: 2px;
   }
+  .fh-ui-stat-delta {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--fh-glass-hover);
+    color: var(--fh-text-secondary);
+  }
+  .fh-ui-stat-delta.up   { background: var(--fh-success-soft); color: var(--fh-success-text); }
+  .fh-ui-stat-delta.down { background: var(--fh-error-soft); color: var(--fh-error-text); }
 
   /* Callout block — start-accented container with localized subtle hover */
   .fh-ui-callout {
-    border: 1px solid color-mix(in oklab, var(--fh-primary) 18%, transparent);
-    border-inline-start: 3px solid var(--fh-primary);
+    --_co: var(--fh-primary);
+    border: 1px solid color-mix(in oklab, var(--_co) 20%, transparent);
+    border-inline-start: 3px solid var(--_co);
     border-radius: 0 var(--fh-radius) var(--fh-radius) 0;
     padding: var(--fh-sm) var(--fh-md);
     margin-bottom: var(--fh-sm);
-    background: color-mix(in oklab, var(--fh-primary) 5%, transparent);
+    background: color-mix(in oklab, var(--_co) 6%, transparent);
     transition: transform var(--fh-transition-fast), box-shadow var(--fh-transition-fast), border-color var(--fh-transition-fast), background-color var(--fh-transition-fast);
   }
   .fh-ui-callout:hover {
     transform: translateY(-1px);
-    border-color: color-mix(in oklab, var(--fh-primary) 38%, transparent);
-    background: color-mix(in oklab, var(--fh-primary) 8%, transparent);
+    border-color: color-mix(in oklab, var(--_co) 38%, transparent);
+    background: color-mix(in oklab, var(--_co) 9%, transparent);
     box-shadow: var(--fh-shadow-hover);
   }
-  .fh-ui-callout.secondary {
-    border-color: color-mix(in oklab, var(--fh-secondary) 18%, transparent);
-    border-inline-start-color: var(--fh-secondary);
-    background: color-mix(in oklab, var(--fh-secondary) 5%, transparent);
-  }
-  .fh-ui-callout.secondary:hover {
-    border-color: color-mix(in oklab, var(--fh-secondary) 40%, transparent);
-    background: color-mix(in oklab, var(--fh-secondary) 9%, transparent);
-  }
-  .fh-ui-callout.success {
-    border-color: color-mix(in oklab, var(--fh-success) 22%, transparent);
-    border-inline-start-color: var(--fh-success);
-    background: color-mix(in oklab, var(--fh-success) 6%, transparent);
-  }
-  .fh-ui-callout.warning {
-    border-color: color-mix(in oklab, var(--fh-warning) 24%, transparent);
-    border-inline-start-color: var(--fh-warning);
-    background: color-mix(in oklab, var(--fh-warning) 7%, transparent);
-  }
-  .fh-ui-callout.error {
-    border-color: color-mix(in oklab, var(--fh-error) 22%, transparent);
-    border-inline-start-color: var(--fh-error);
-    background: color-mix(in oklab, var(--fh-error) 6%, transparent);
-  }
+  .fh-ui-callout.secondary { --_co: var(--fh-secondary); }
+  .fh-ui-callout.success   { --_co: var(--fh-success); }
+  .fh-ui-callout.warning   { --_co: var(--fh-warning); }
+  .fh-ui-callout.error     { --_co: var(--fh-error); }
 
   /* List Group (settings, activity feeds, history menus) */
   .fh-ui-list-group {
@@ -247,19 +229,20 @@
   }
   .fh-ui-timeline-item:last-child { padding-bottom: 0; }
   .fh-ui-timeline-dot {
+    --_td: var(--fh-primary);
     position: absolute;
     inset-inline-start: calc(-1.4rem + 1px);
     top: 4px;
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: var(--fh-primary);
+    background: var(--_td);
     border: 2px solid var(--fh-surface);
-    box-shadow: 0 0 0 2px color-mix(in oklab, var(--fh-primary) 28%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--_td) 28%, transparent);
   }
-  .fh-ui-timeline-dot.success { background: var(--fh-success); box-shadow: 0 0 0 2px color-mix(in oklab, var(--fh-success) 28%, transparent); }
-  .fh-ui-timeline-dot.warning { background: var(--fh-warning); box-shadow: 0 0 0 2px color-mix(in oklab, var(--fh-warning) 28%, transparent); }
-  .fh-ui-timeline-dot.error   { background: var(--fh-error);   box-shadow: 0 0 0 2px color-mix(in oklab, var(--fh-error) 28%, transparent); }
+  .fh-ui-timeline-dot.success { --_td: var(--fh-success); }
+  .fh-ui-timeline-dot.warning { --_td: var(--fh-warning); }
+  .fh-ui-timeline-dot.error   { --_td: var(--fh-error); }
   .fh-ui-timeline-time {
     display: block;
     font-size: 0.78rem;
@@ -361,9 +344,5 @@
     backdrop-filter: blur(var(--fh-glass-blur));
     border-radius: var(--fh-radius);
     box-shadow: var(--fh-shadow-card);
-  }
-
-  @media (max-width: 768px) {
-    .fh-ui-card { padding: var(--fh-md); }
   }
 }

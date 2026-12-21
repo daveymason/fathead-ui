@@ -161,13 +161,6 @@
   }
 
   /* Optional custom checkbox & radio marks */
-  .fh-ui-checkbox:has(> .fh-ui-checkbox-mark) input[type="checkbox"],
-  .fh-ui-radio:has(> .fh-ui-radio-mark) input[type="radio"] {
-    position: absolute;
-    opacity: 0;
-    width: 1px;
-    height: 1px;
-  }
   .fh-ui-checkbox-mark,
   .fh-ui-radio-mark {
     width: 18px;
@@ -206,7 +199,6 @@
     background: var(--fh-primary);
   }
 
-  .fh-ui-switch-input { position: absolute; opacity: 0; width: 1px; height: 1px; }
   .fh-ui-switch-slider {
     width: 44px;
     height: 24px;
@@ -229,7 +221,6 @@
   }
   .fh-ui-switch-input:checked + .fh-ui-switch-slider { background: var(--fh-primary); }
   .fh-ui-switch-input:checked + .fh-ui-switch-slider::after { transform: translateX(20px); }
-  .fh-ui-switch-input:focus-visible + .fh-ui-switch-slider { outline: 2px solid var(--fh-primary); outline-offset: 2px; }
 
   /* Range slider */
   .fh-ui-range-container { position: relative; padding-top: var(--fh-md); }

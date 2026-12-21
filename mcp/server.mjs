@@ -105,23 +105,46 @@ const COMPONENTS = [
   },
   {
     name: "stat",
-    aliases: ["kpi", "stat-grid", "metrics"],
+    aliases: ["kpi", "stat-grid", "metrics", "delta"],
     category: "surfaces",
     zeroJs: true,
-    classes: ["fh-ui-stat-grid", "fh-ui-stat", "fh-ui-stat-value", "fh-ui-stat-label"],
-    summary: "Container-query-adaptive dashboard KPI metric grid (switches to 2-column grid at container width <= 440px).",
-    modifiers: [".fh-ui-text-primary", ".fh-ui-text-success", ".fh-ui-text-warning", ".fh-ui-text-error"],
+    classes: ["fh-ui-stat-grid", "fh-ui-stat", "fh-ui-stat-value", "fh-ui-stat-label", "fh-ui-stat-delta"],
+    summary: "Container-query-adaptive dashboard KPI metric grid with optional .fh-ui-stat-delta (.up / .down) trend chips.",
+    modifiers: [".fh-ui-text-primary", ".fh-ui-text-success", ".fh-ui-text-warning", ".fh-ui-text-error", ".fh-ui-stat-delta.up", ".fh-ui-stat-delta.down"],
     siblingOrderRequirements: "Place .fh-ui-stat tiles directly inside .fh-ui-stat-grid.",
     accessibility: "Ensure stat labels clearly describe the numeric value.",
     html: `<div class="fh-ui-stat-grid">
   <div class="fh-ui-stat">
     <div class="fh-ui-stat-value fh-ui-text-primary">99.9%</div>
     <div class="fh-ui-stat-label">Uptime</div>
+    <span class="fh-ui-stat-delta up">+0.2%</span>
   </div>
   <div class="fh-ui-stat">
     <div class="fh-ui-stat-value fh-ui-text-success">0</div>
     <div class="fh-ui-stat-label">Open Findings</div>
   </div>
+</div>`
+  },
+  {
+    name: "board",
+    aliases: ["kanban", "toolbar", "dot", "compact"],
+    category: "layout",
+    zeroJs: true,
+    classes: ["fh-ui-board", "fh-ui-board-col", "fh-ui-board-head", "fh-ui-toolbar", "fh-ui-toolbar-group", "fh-ui-dot", "fh-ui-compact"],
+    summary: "Horizontal snap-scroll Kanban board columns, responsive split toolbars, live semantic status dots, and compact density mode.",
+    modifiers: [".fh-ui-dot.primary|.success|.warning|.error|.live", ".fh-ui-compact", ".fh-ui-no-print"],
+    siblingOrderRequirements: "Place .fh-ui-board-col elements inside .fh-ui-board; place .fh-ui-toolbar-group inside .fh-ui-toolbar.",
+    accessibility: "Add aria-hidden=\"true\" on decorative .fh-ui-dot indicators when adjacent text communicates state.",
+    html: `<div class="fh-ui-toolbar">
+  <div class="fh-ui-toolbar-group">
+    <span class="fh-ui-badge"><span class="fh-ui-dot success live" aria-hidden="true"></span>Active</span>
+  </div>
+</div>
+<div class="fh-ui-board">
+  <section class="fh-ui-board-col">
+    <div class="fh-ui-board-head"><span>Open</span><span class="fh-ui-badge">2</span></div>
+    <div class="fh-ui-card">Task item</div>
+  </section>
 </div>`
   },
   {

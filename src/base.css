@@ -21,13 +21,11 @@
     background: var(--fh-background);
     accent-color: var(--fh-primary);
     line-height: var(--fh-golden);
-    min-height: 100vh;
     min-height: 100dvh;
     width: 100%;
     position: relative;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
     transition: background-color 250ms ease, color 250ms ease;
   }
 
@@ -61,12 +59,14 @@
     .fh-ui-loader-checkbox,
     .fh-ui-toast-checkbox,
     .fh-ui-banner-checkbox,
+    .fh-ui-drawer-checkbox,
     .fh-ui-dialog-checkbox,
     .fh-ui-popup-checkbox,
     .theme-toggle-checkbox,
     .fh-ui-css-tab-input,
     .fh-ui-css-accordion-checkbox,
-    .fh-ui-css-dropdown-checkbox
+    .fh-ui-css-dropdown-checkbox,
+    .fh-ui-switch-input
   ) {
     position: absolute;
     width: 1px;
@@ -80,15 +80,18 @@
   }
 
   /* Typography helpers */
-  .fh-ui-main-title {
+  .fh-ui-main-title,
+  .fh-ui-header h1 {
     font-family: var(--fh-font-headings);
-    font-size: calc(var(--fh-xxl) * 1.4);
     font-weight: 300;
-    letter-spacing: 1px;
     background: linear-gradient(90deg, var(--fh-primary), var(--fh-secondary), var(--fh-accent));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+  .fh-ui-main-title {
+    font-size: calc(var(--fh-xxl) * 1.4);
+    letter-spacing: 1px;
     margin-bottom: var(--fh-sm);
   }
 
@@ -182,20 +185,21 @@
     background: var(--fh-surface);
     overflow: hidden;
   }
-  .fh-ui-dl dt {
+  .fh-ui-dl dt,
+  .fh-ui-dl dd {
     padding: var(--fh-xs) var(--fh-md);
+    border-bottom: 1px solid var(--fh-glass-border);
+  }
+  .fh-ui-dl dt {
     font-weight: 600;
     font-size: 0.86rem;
     color: var(--fh-text-secondary);
     background: var(--fh-glass-hover);
-    border-bottom: 1px solid var(--fh-glass-border);
   }
   .fh-ui-dl dd {
     margin: 0;
-    padding: var(--fh-xs) var(--fh-md);
     font-size: 0.9rem;
     color: var(--fh-text);
-    border-bottom: 1px solid var(--fh-glass-border);
   }
   .fh-ui-dl dt:last-of-type,
   .fh-ui-dl dd:last-of-type { border-bottom: 0; }

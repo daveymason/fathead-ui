@@ -1,12 +1,17 @@
-# Roadmap
+# Fathead UI — Roadmap
 
-Planned improvements for upcoming Fathead UI releases:
+Planned improvements for **Fathead UI** (`v0.7.0`), the zero-JS CSS-first design system powering the [cyberdog.ie](https://cyberdog.ie) web suite.
 
-## Next (`v0.7.x`)
-- **Theme Export in Showcase:** Allow users who customize `--fh-primary` and `--fh-accent` with the navbar Theme Brush to copy a ready-to-paste `:root` CSS override block.
-- **Additional Zero-JS Patterns:** Add CSS-only combobox/datalist styling helpers and responsive data-card table fallbacks while staying strictly under the `10.50 KB` gzipped core budget.
-- **npm Package Publish:** Publish `fathead-ui` (CSS + `fathead-ui-mcp` binary) directly to npm for one-command `npm install fathead-ui` and `npx fathead-ui-mcp`.
+## Shipped in `v0.7.0` — Cyberdog Suite Parity & Stop-Gap Components
+- [x] **Official Brand Theme Layer (`themes/cyberdog.css`):** Opt-in Obsidian & Gold preset (`#0D1012` / `#161B1D` / `#9A6A0F` / `#D7B578` / `#F4EEE3`, WCAG 2.1 AA verified light & dark) plus live Theme Preset & Export CSS button in the showcase.
+- [x] **Security & Compliance Stop-Gap Primitives (within the `10.50 KB` gzip budget):** `.fh-ui-compact`, `.fh-ui-stat-delta.up/.down`, `.fh-ui-dot` / `.live`, `.fh-ui-board` / `.fh-ui-board-col`, `.fh-ui-toolbar`, and `@media print`.
+- [ ] **npm Package Publish:** Run `npm login && npm publish --provenance` (package exports and `fathead-ui-mcp` bin are configured and verified).
 
-## Later (`v0.8.x`)
-- **Framework Copy Tabs:** Add optional copyable snippets for plain HTML, Rails ERB, and HTMX in `components.html` (generated at build time with zero runtime JS overhead).
-- **Automated Visual Regression Checks:** Capture and diff desktop/mobile/4K showcase renders in CI alongside the existing 19-point WCAG 2.1 AA suite.
+## Next (`v0.7.x` — Zero-JS Interaction Patterns)
+- **Zero-JS Combobox & Filter Bar Helpers:** Native `<datalist>` + `.fh-ui-chip` filter bar patterns for multi-ecosystem vulnerability and finding tables.
+- **Responsive Data-Card Table Fallback:** Container-query stacked card layout for wide tables on mobile viewports.
+- **Framework Copy Tabs:** Build-time generated copy snippets for plain HTML, Rails ERB (**The Guardian**), Django/HTMX (**The Scout** / **The Kennel**), and Chrome Extension popups (**The Pound**).
+
+## Later (`v0.8.x` — Governance & Visual QA)
+- **Automated Visual Regression CI:** Headless Playwright screenshot diffing across desktop, mobile, and 4K viewports in light, dark, and Cyberdog themes.
+- **Design Token JSON Export (`tokens.json`):** W3C Design Tokens format export so non-web native apps (**The Leash** Android/Wear OS XML & Compose) stay palette-synchronized automatically from one source of truth.

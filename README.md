@@ -1,8 +1,8 @@
-# Fathead UI (v<!-- fh:version -->0.6.1<!-- /fh:version -->)
+# Fathead UI (v<!-- fh:version -->0.7.0<!-- /fh:version -->)
 
 Drop in one tiny stylesheet to get accessible buttons, forms, tables, tabs, drawers, dialogs, and live color themes with zero JavaScript required.
 
-**Standards & stack:** **<!-- fh:core-gzip -->10.50 KB<!-- /fh:core-gzip --> gzipped** core (`dist/fathead-ui.min.css`), optional **<!-- fh:marketing-gzip -->0.95 KB<!-- /fh:marketing-gzip --> gzipped** marketing add-on (`fathead-ui/marketing.css`), golden-ratio spacing (`φ = 1.618`), live `color-mix(in oklab, ...)` themes (Blue & Orange default), fluid mobile-to-4K scaling, native CSS `@layer` and `@container` queries, verified 19-point WCAG 2.1 AA contrast in light and dark modes, strict-CSP safe, SHA-384 SRI (<!-- fh:core-sri -->`sha384-kYui/srW2UB1aBFJsdDSAWcDajnxGU0pdQwzhkFfzo9klN9Jgw7aF+xy+dtiitHv`<!-- /fh:core-sri -->), and a bundled zero-dependency MCP server (`fathead-ui-mcp`).
+**Standards & stack:** **<!-- fh:core-gzip -->10.49 KB<!-- /fh:core-gzip --> gzipped** core (`dist/fathead-ui.min.css`), optional **<!-- fh:marketing-gzip -->0.92 KB<!-- /fh:marketing-gzip --> gzipped** marketing add-on (`fathead-ui/marketing.css`), golden-ratio spacing (`φ = 1.618`), live `color-mix(in oklab, ...)` themes (Blue & Orange default), fluid mobile-to-4K scaling, native CSS `@layer` and `@container` queries, verified 19-point WCAG 2.1 AA contrast in light and dark modes, strict-CSP safe, SHA-384 SRI (<!-- fh:core-sri -->`sha384-6/EigvDCCuRtc9eX9jtIdBdDWlyq7P5qaPYFgBAwaWIPFCdeuzDqNqHkbphChqcn`<!-- /fh:core-sri -->), and a bundled zero-dependency MCP server (`fathead-ui-mcp`).
 
 **Live demo & component showcase:** https://daveymason.github.io/fathead-ui/
 
@@ -15,8 +15,8 @@ Drop in one tiny stylesheet to get accessible buttons, forms, tables, tabs, draw
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v0.6.1/dist/fathead-ui.min.css"
-  integrity="sha384-kYui/srW2UB1aBFJsdDSAWcDajnxGU0pdQwzhkFfzo9klN9Jgw7aF+xy+dtiitHv"
+  href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v0.7.0/dist/fathead-ui.min.css"
+  integrity="sha384-6/EigvDCCuRtc9eX9jtIdBdDWlyq7P5qaPYFgBAwaWIPFCdeuzDqNqHkbphChqcn"
   crossorigin="anonymous"
 />
 ```
@@ -30,6 +30,7 @@ Drop in one tiny stylesheet to get accessible buttons, forms, tables, tabs, draw
 ### Self-Hosted / Subpath Imports (`package.json` exports)
 - Full minified kit: `fathead-ui` (`dist/fathead-ui.min.css`)
 - Full readable kit: `fathead-ui/full` (`dist/fathead-ui.css`)
+- Cyberdog Obsidian & Gold theme: `fathead-ui/themes/cyberdog.css` (`dist/themes/cyberdog.min.css`)
 - Optional marketing add-on: `fathead-ui/marketing.css` (`dist/marketing.min.css` for Hero, Features, Pricing, and Testimonials)
 - Cherry-pick partials: `fathead-ui/tokens.css`, `fathead-ui/forms.css`, `fathead-ui/tables.css`, `fathead-ui/interactive.css`, and more
 

@@ -1,6 +1,6 @@
 {
   "name": "fathead-ui",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "description": "Minimalist CSS-first UI kit with golden-ratio spacing, live OKLAB themes, WCAG 2.1 AA contrast, and zero runtime JavaScript.",
   "license": "MIT",
   "homepage": "https://daveymason.github.io/fathead-ui/",
@@ -16,6 +16,7 @@
   "files": [
     "dist/",
     "src/",
+    "themes/",
     "mcp/",
     "fathead-ui.css",
     "LICENSE",
@@ -38,7 +39,9 @@
     "./interactive.css": "./src/interactive.css",
     "./utilities.css": "./src/utilities.css",
     "./marketing.css": "./dist/marketing.min.css",
-    "./marketing": "./dist/marketing.css"
+    "./marketing": "./dist/marketing.css",
+    "./themes/cyberdog.css": "./dist/themes/cyberdog.min.css",
+    "./themes/cyberdog": "./themes/cyberdog.css"
   },
   "scripts": {
     "build": "node scripts/build.mjs",

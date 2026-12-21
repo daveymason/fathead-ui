@@ -32,14 +32,8 @@
   }
 
   .fh-ui-header h1 {
-    font-family: var(--fh-font-headings);
     font-size: clamp(1.8rem, 1.4rem + 1.5vw, 2.5rem);
-    font-weight: 300;
     letter-spacing: 0.5px;
-    background: linear-gradient(90deg, var(--fh-primary), var(--fh-secondary), var(--fh-accent));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
     display: inline-block;
   }
 
@@ -70,8 +64,6 @@
   }
 
   .fh-ui-divider {
-    display: flex;
-    align-items: center;
     height: 1px;
     background: var(--fh-glass-border);
     margin: var(--fh-lg) 0;
@@ -113,13 +105,52 @@
     border-bottom: 1px solid var(--fh-glass-border);
   }
 
+  .fh-ui-sidebar,
+  .fh-ui-board-col {
+    border: 1px solid var(--fh-glass-border);
+    border-radius: var(--fh-radius);
+  }
   .fh-ui-sidebar {
     width: var(--fh-sidebar-width);
     flex-shrink: 0;
     background: var(--fh-surface);
-    border: 1px solid var(--fh-glass-border);
-    border-radius: var(--fh-radius);
     padding: var(--fh-md);
+  }
+
+  /* Responsive Split Toolbar / Action Strip */
+  .fh-ui-toolbar,
+  .fh-ui-toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--fh-xs);
+  }
+  .fh-ui-toolbar { justify-content: space-between; margin-bottom: var(--fh-md); }
+
+  /* Horizontal Snap-Scroll Kanban Board Columns */
+  .fh-ui-board {
+    display: flex;
+    gap: var(--fh-md);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    align-items: flex-start;
+  }
+  .fh-ui-board-col {
+    flex: 0 0 min(300px, 84vw);
+    scroll-snap-align: start;
+    background: var(--fh-glass-hover);
+    padding: var(--fh-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--fh-xs);
+  }
+  .fh-ui-board-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--fh-text-secondary);
   }
 
   .fh-ui-footer {
@@ -130,13 +161,10 @@
     margin-top: var(--fh-xl);
   }
 
-  @media (max-width: 900px) {
-    .fh-ui-split { grid-template-columns: 1fr; }
-  }
-
   @media (max-width: 768px) {
-    .fh-ui-container { padding: var(--fh-md); }
+    .fh-ui-container, .fh-ui-card { padding: var(--fh-md); }
     .fh-ui-two-columns { flex-direction: column; }
+    .fh-ui-split { grid-template-columns: 1fr; }
   }
 
   @container (max-width: 640px) {

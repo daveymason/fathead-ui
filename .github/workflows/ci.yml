@@ -35,7 +35,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Lint agent instructions & MCP configs
-        uses: daveymason/the-patroller@v0.2.2
+        uses: daveymason/the-patroller@v0.3.0
         with:
           path: "."
           format: "sarif"
@@ -48,3 +48,29 @@ jobs:
         continue-on-error: true
         with:
           sarif_file: patroller.sarif
+
+  the-guardian:
+    name: The Guardian (package.json Dependency & Compliance Gate)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Scan package.json with The Guardian
+        uses: daveymason/the-guardian@v0.7.0
+        with:
+          manifest: package.json
+          fail-on-kev: "true"
+          fail-on-severity: "high"
+          sarif-output: the-guardian.sarif
+          sbom-output: the-guardian-sbom.cdx.json
+
+      - name: Upload SARIF to GitHub Code Scanning
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        continue-on-error: true
+        with:
+          sarif_file: the-guardian.sarif

@@ -1,22 +1,27 @@
 {
   "name": "fathead-ui",
-  "version": "0.6.1",
-  "generatedAt": "2026-12-21T16:31:40.878Z",
+  "version": "0.7.0",
+  "generatedAt": "2026-12-21T22:58:31.413Z",
   "files": {
     "dist/fathead-ui.css": {
-      "bytes": 85661,
-      "gzipBytes": 14021,
-      "sri": "sha384-myFQBSjvc5kp58WAF0bo+riQ5/sOfoGt/8DQGx802h0hdrFQXzkPuDW3x7NnTH/N"
+      "bytes": 80915,
+      "gzipBytes": 14169,
+      "sri": "sha384-gPCAB7gDCg75k7DXUzgKMvSXp0a4rzKleEPtw/x9bbJ4yhLD3jU79hFHziUMZRh7"
     },
     "dist/fathead-ui.min.css": {
-      "bytes": 66146,
-      "gzipBytes": 10752,
-      "sri": "sha384-kYui/srW2UB1aBFJsdDSAWcDajnxGU0pdQwzhkFfzo9klN9Jgw7aF+xy+dtiitHv"
+      "bytes": 61773,
+      "gzipBytes": 10739,
+      "sri": "sha384-6/EigvDCCuRtc9eX9jtIdBdDWlyq7P5qaPYFgBAwaWIPFCdeuzDqNqHkbphChqcn"
     },
     "dist/marketing.min.css": {
-      "bytes": 2941,
-      "gzipBytes": 975,
-      "sri": "sha384-Gu8E4qgnD6lLthqrW2XCSPQ9XvWxO/9+hxZ7lTJROGHuLuUXuYE+scjCIQdiTlsx"
+      "bytes": 2884,
+      "gzipBytes": 938,
+      "sri": "sha384-s22s5TvBOYV3NR4/qO1spyUSh3Zxe6f/z4HIE7hyyFPsHC5bHjgF0CSTxVaguoP4"
+    },
+    "dist/themes/cyberdog.min.css": {
+      "bytes": 1368,
+      "gzipBytes": 469,
+      "sri": "sha384-wpDhb4V6J9jm/O3gMd5cixB5pYZ7EXHvU7TrkbecMTLsUmXk4Ch4D/HMmyt6oklA"
     }
   }
 }

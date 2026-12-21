@@ -2,6 +2,19 @@
 
 All notable changes to Fathead UI are documented in this file.
 
+## [0.7.0] - 2026-12-21
+
+### Added
+- **Cyberdog Obsidian & Gold Theme (`themes/cyberdog.css` / `dist/themes/cyberdog.min.css`):** Official WCAG 2.1 AA light & dark brand preset (`#0D1012` / `#161B1D` / `#9A6A0F` / `#D7B578` / `#F4EEE3`), exported via `fathead-ui/themes/cyberdog.css`, plus live Theme Preset & Export CSS button in the showcase popover.
+- **Security & Compliance Primitives (within the `10.50 KB` gzipped budget):**
+  - Compact density preset (`.fh-ui-compact`) for 380px browser extension popups and high-density tables
+  - KPI stat delta chips (`.fh-ui-stat-delta.up` / `.down`)
+  - Semantic & pulsing status dots (`.fh-ui-dot` / `.fh-ui-dot.live`)
+  - Horizontal snap-scroll Kanban board columns (`.fh-ui-board`, `.fh-ui-board-col`, `.fh-ui-board-head`)
+  - Responsive split toolbar / action bar (`.fh-ui-toolbar`, `.fh-ui-toolbar-group`)
+  - Monochrome-safe `@media print` layer (`.fh-ui-no-print`, zero glass blur/shadows, `break-inside: avoid`)
+- Automated headless Chrome WCAG 2.1 AA contrast verification for `themes/cyberdog.css` in both light and dark themes.
+
 ## [0.6.1] - 2026-12-21
 
 ### Changed

@@ -18,7 +18,7 @@
       <a href="index.html" class="site-brand">
         <span class="site-brand-dot" aria-hidden="true"></span>
         <span>Fathead UI</span>
-        <span class="fh-ui-code">v0.6.1</span>
+        <span class="fh-ui-code">v0.7.0</span>
       </a>
       <nav class="site-links" aria-label="Primary navigation">
         <a href="index.html" class="site-link" aria-current="page">Overview</a>
@@ -57,6 +57,10 @@
         <span>Forest &amp; Coral</span>
         <span class="preset-pair"><span class="preset-swatch" style="background:#16803C;"></span><span class="preset-swatch" style="background:#FB923C;"></span></span>
       </button>
+      <button type="button" class="theme-preset" data-primary="#9A6A0F" data-accent="#D7B578" data-color="#9A6A0F">
+        <span>Cyberdog Obsidian &amp; Gold</span>
+        <span class="preset-pair"><span class="preset-swatch" style="background:#0D1012;"></span><span class="preset-swatch" style="background:#D7B578;"></span></span>
+      </button>
       <button type="button" class="theme-preset" data-primary="#7C3AED" data-accent="#38BDF8" data-color="#7C3AED">
         <span>Violet &amp; Sky</span>
         <span class="preset-pair"><span class="preset-swatch" style="background:#7C3AED;"></span><span class="preset-swatch" style="background:#38BDF8;"></span></span>
@@ -76,7 +80,10 @@
 
     <div class="fh-ui-flex fh-ui-justify-between fh-ui-items-center fh-ui-gap-xs">
       <label class="fh-ui-chip" style="padding:0.22em 0.68em;font-size:0.78rem;"><input type="checkbox" id="flat-toggle" />Flat mode</label>
-      <button type="button" id="theme-reset" class="fh-ui-button fh-ui-button-sm ghost">Reset</button>
+      <div class="fh-ui-flex fh-ui-gap-xs">
+        <button type="button" id="theme-export" class="fh-ui-button fh-ui-button-sm ghost">Export CSS</button>
+        <button type="button" id="theme-reset" class="fh-ui-button fh-ui-button-sm ghost">Reset</button>
+      </div>
     </div>
   </div>
 
@@ -152,7 +159,7 @@
             </div>
 
             <div class="install-bar">
-              <code id="install-code">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v0.6.1/dist/fathead-ui.min.css" /&gt;</code>
+              <code id="install-code">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/daveymason/fathead-ui@v0.7.0/dist/fathead-ui.min.css" /&gt;</code>
               <button type="button" id="copy-install">Copy</button>
             </div>
           </div>
@@ -303,7 +310,7 @@
 
         <footer class="site-footer">
           <div class="site-footer-inner">
-            <span>Fathead UI v0.6.1 · MIT License · CSS-First UI Kit</span>
+            <span>Fathead UI v0.7.0 · MIT License · CSS-First UI Kit</span>
             <div class="fh-ui-flex fh-ui-gap-md">
               <a href="components.html" style="color:#CBD5E1;">Components</a>
               <a href="documentation.html" style="color:#CBD5E1;">Docs</a>
@@ -401,6 +408,15 @@
       customAccent.addEventListener("input", () => { state.accent = customAccent.value; applyState(true); });
       flatToggle.addEventListener("change", () => { state.flat = flatToggle.checked; applyState(true); });
       document.getElementById("theme-reset").addEventListener("click", () => { state = Object.assign({}, DEFAULTS); applyState(true); });
+      const exportBtn = document.getElementById("theme-export");
+      if (exportBtn) {
+        exportBtn.addEventListener("click", () => {
+          const css = `:root, .fh-ui {\n  --fh-primary: ${state.primary};\n  --fh-accent: ${state.accent};\n}\n`;
+          if (navigator.clipboard) navigator.clipboard.writeText(css);
+          exportBtn.textContent = "Copied CSS";
+          setTimeout(() => { exportBtn.textContent = "Export CSS"; }, 1800);
+        });
+      }
 
       const copyBtn = document.getElementById("copy-install");
       copyBtn.addEventListener("click", () => {

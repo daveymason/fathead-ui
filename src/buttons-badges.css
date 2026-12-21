@@ -79,7 +79,7 @@
   }
   .fh-ui-button-group > .fh-ui-button:first-child { border-start-start-radius: var(--fh-radius); border-end-start-radius: var(--fh-radius); }
   .fh-ui-button-group > .fh-ui-button:last-child  { border-start-end-radius: var(--fh-radius); border-end-end-radius: var(--fh-radius); }
-  .fh-ui-button-group > .fh-ui-button:not(:last-child) { border-inline-end: 1px solid rgba(255, 255, 255, 0.25); }
+  .fh-ui-button-group > .fh-ui-button:not(:last-child) { border-inline-end: 1px solid #fff4; }
   @media (max-width: 640px) {
     .fh-ui-button-group { gap: 4px; }
     .fh-ui-button-group > .fh-ui-button { border-radius: var(--fh-radius-sm); }
@@ -105,7 +105,10 @@
     transition: background-color var(--fh-transition-fast), color var(--fh-transition-fast), box-shadow var(--fh-transition-fast);
   }
   .fh-ui-segmented > label:hover { color: var(--fh-text); }
-  .fh-ui-segmented > label input[type="radio"] {
+  .fh-ui-segmented > label input[type="radio"],
+  .fh-ui-chip > input,
+  .fh-ui-checkbox:has(> .fh-ui-checkbox-mark) input[type="checkbox"],
+  .fh-ui-radio:has(> .fh-ui-radio-mark) input[type="radio"] {
     position: absolute;
     opacity: 0;
     width: 1px;
@@ -117,7 +120,8 @@
     font-weight: 600;
     box-shadow: var(--fh-specular), var(--fh-shadow-sm);
   }
-  .fh-ui-segmented > label:has(> input:focus-visible) {
+  .fh-ui-segmented > label:has(> input:focus-visible),
+  .fh-ui-chip:has(> input:focus-visible) {
     outline: 2px solid var(--fh-primary);
     outline-offset: 2px;
   }
@@ -146,12 +150,6 @@
     transform: translateY(-1px);
     box-shadow: var(--fh-specular), var(--fh-shadow-hover);
   }
-  .fh-ui-chip > input {
-    position: absolute;
-    opacity: 0;
-    width: 1px;
-    height: 1px;
-  }
   .fh-ui-chip:has(> input:checked),
   .fh-ui-chip.active {
     background: var(--fh-primary-soft);
@@ -159,10 +157,6 @@
     color: var(--fh-primary-text);
     font-weight: 600;
     box-shadow: inset 0 1px 0 #fff5, 0 2px 10px color-mix(in oklab, var(--fh-primary) 20%, transparent);
-  }
-  .fh-ui-chip:has(> input:focus-visible) {
-    outline: 2px solid var(--fh-primary);
-    outline-offset: 2px;
   }
 
   /* Badges — luminous glassmorphic pills with crisp elevation */
@@ -206,6 +200,21 @@
   .fh-ui-badge-medium    { --_bg: var(--fh-warning); --_fg: #1A1204; }
   .fh-ui-badge.error,
   .fh-ui-badge-critical  { --_bg: var(--fh-error); }
+
+  /* Live Status Dot */
+  .fh-ui-dot {
+    --_dot: var(--fh-text-tertiary);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+    background: var(--_dot);
+  }
+  .fh-ui-dot.primary { --_dot: var(--fh-primary); }
+  .fh-ui-dot.success { --_dot: var(--fh-success); }
+  .fh-ui-dot.warning { --_dot: var(--fh-warning); }
+  .fh-ui-dot.error   { --_dot: var(--fh-error); }
 
   /* Tooltip */
   .fh-ui-tooltip {

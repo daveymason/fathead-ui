@@ -1,0 +1,67 @@
+/*!
+ * FatheadUI Theme: Cyberdog Obsidian & Gold
+ * Official cyberdog.ie brand theme preset (WCAG 2.1 AA verified light & dark)
+ * https://github.com/daveymason/fathead-ui | MIT License
+ */
+
+:root,
+.fh-ui {
+  --fh-primary: #9A6A0F;       /* Cyberdog Gold (WCAG AA 4.7:1 with #fff) */
+  --fh-secondary: #7A530B;     /* Burnished Bronze (WCAG AA 6.5:1 with #fff) */
+  --fh-accent: #D7B578;        /* Warm Champagne Gold (WCAG AA with #1A1002) */
+  --fh-radius: 10px;
+  --fh-radius-sm: 8px;
+}
+
+/* Dark Obsidian & Gold */
+:root,
+.fh-ui,
+.fh-ui[data-theme="dark"] {
+  --fh-background: #0D1012;    /* Obsidian */
+  --fh-surface: #161B1D;       /* Slate Obsidian */
+  --fh-text: #F4EEE3;          /* Warm Bone */
+  --fh-text-secondary: #D4CEC3;
+  --fh-text-tertiary: #A7A095;
+  --fh-placeholder: #7D766C;
+  --fh-glass-bg: rgba(22, 27, 29, 0.86);
+  --fh-glass-border: rgba(215, 181, 120, 0.22);
+  --fh-glass-hover: rgba(215, 181, 120, 0.08);
+  --fh-glass-highlight: rgba(244, 238, 227, 0.08);
+  --fh-primary-text: #E5C687;
+  --fh-accent-text: #E8CA93;
+}
+
+/* Warm Parchment Light Mode */
+.fh-ui[data-theme="light"] {
+  --fh-background: #F6F2EA;
+  --fh-surface: #FFFFFF;
+  --fh-text: #141210;
+  --fh-text-secondary: #3D3831;
+  --fh-text-tertiary: #595248;
+  --fh-placeholder: #787066;
+  --fh-glass-bg: rgba(255, 255, 255, 0.88);
+  --fh-glass-border: rgba(154, 106, 15, 0.18);
+  --fh-glass-hover: rgba(154, 106, 15, 0.06);
+  --fh-glass-highlight: rgba(255, 255, 255, 0.94);
+  --fh-primary-text: #7A5209;
+  --fh-accent-text: #8A5B0A;
+  --fh-warning-text: #8A5405;
+}
+
+@media (prefers-color-scheme: light) {
+  .fh-ui:not([data-theme]) {
+    --fh-background: #F6F2EA;
+    --fh-surface: #FFFFFF;
+    --fh-text: #141210;
+    --fh-text-secondary: #3D3831;
+    --fh-text-tertiary: #595248;
+    --fh-placeholder: #787066;
+    --fh-glass-bg: rgba(255, 255, 255, 0.88);
+    --fh-glass-border: rgba(154, 106, 15, 0.18);
+    --fh-glass-hover: rgba(154, 106, 15, 0.06);
+    --fh-glass-highlight: rgba(255, 255, 255, 0.94);
+    --fh-primary-text: #7A5209;
+    --fh-accent-text: #8A5B0A;
+    --fh-warning-text: #8A5405;
+  }
+}

@@ -19,9 +19,11 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
 const srcDir = path.join(root, "src");
+const themesDir = path.join(root, "themes");
 const distDir = path.join(root, "dist");
+const distThemesDir = path.join(distDir, "themes");
 
-fs.mkdirSync(distDir, { recursive: true });
+fs.mkdirSync(distThemesDir, { recursive: true });
 
 function bundleEntry(entryPath) {
   const dir = path.dirname(entryPath);
@@ -34,7 +36,7 @@ function bundleEntry(entryPath) {
 }
 
 function minifyCss(css) {
-  const banner = `/*! FatheadUI v${pkg.version} | MIT License | https://github.com/daveymason/fathead-ui */\n`;
+  const banner = `/*! FatheadUI v${pkg.version} | MIT */\n`;
   const body = css
     // Strip /* ... */ comments
     .replace(/\/\*[\s\S]*?\*\//g, "")
@@ -46,6 +48,12 @@ function minifyCss(css) {
     .replace(/\(\s+/g, "(")
     .replace(/\s+\)/g, ")")
     .replace(/;}/g, "}")
+    // Safe micro-optimizations: leading zero on decimals, 6-hex repeat shorthands, unitless zero
+    .replace(/([:\s,(])0(\.\d+)/g, "$1$2")
+    .replace(/#([0-9a-fA-F])\1([0-9a-fA-F])\2([0-9a-fA-F])\3\b/g, "#$1$2$3")
+    .replace(/([:\s,])0(?:px|rem|em)\b/g, "$10")
+    // Merge adjacent identical @layer components blocks
+    .replace(/\}@layer components\{/g, "")
     // Restore required spaces after at-rule and logical keywords
     .replace(/@(media|supports|container|layer)\(/g, "@$1 (")
     .replace(/\b(and|or|not)\(/g, "$1 (")
@@ -96,16 +104,22 @@ const marketingRaw = `/*! FatheadUI Marketing Add-On v${pkg.version} | MIT Licen
   fs.readFileSync(path.join(srcDir, "marketing.css"), "utf8").trim() + "\n";
 const marketingMin = minifyCss(marketingRaw);
 
+const cyberdogRaw = fs.readFileSync(path.join(themesDir, "cyberdog.css"), "utf8").trim() + "\n";
+const cyberdogMin = minifyCss(cyberdogRaw);
+
 const expandedPath = path.join(distDir, "fathead-ui.css");
 const minifiedPath = path.join(distDir, "fathead-ui.min.css");
 const marketingPath = path.join(distDir, "marketing.css");
 const marketingMinPath = path.join(distDir, "marketing.min.css");
+const cyberdogPath = path.join(distThemesDir, "cyberdog.css");
+const cyberdogMinPath = path.join(distThemesDir, "cyberdog.min.css");
 const rootCompatPath = path.join(root, "fathead-ui.css");
 const sriPath = path.join(distDir, "sri.json");
 
 const expandedStats = statsFor(Buffer.from(expanded, "utf8"));
 const minifiedStats = statsFor(Buffer.from(minified, "utf8"));
 const marketingStats = statsFor(Buffer.from(marketingMin, "utf8"));
+const cyberdogStats = statsFor(Buffer.from(cyberdogMin, "utf8"));
 
 const docValues = {
   version: pkg.version,
@@ -118,7 +132,8 @@ const docFiles = [path.join(root, "README.md"), path.join(root, "available-html-
 if (process.argv.includes("--check")) {
   const current = fs.existsSync(minifiedPath) ? fs.readFileSync(minifiedPath, "utf8") : "";
   const currentMkt = fs.existsSync(marketingMinPath) ? fs.readFileSync(marketingMinPath, "utf8") : "";
-  if (current !== minified || currentMkt !== marketingMin) {
+  const currentCyberdog = fs.existsSync(cyberdogMinPath) ? fs.readFileSync(cyberdogMinPath, "utf8") : "";
+  if (current !== minified || currentMkt !== marketingMin || currentCyberdog !== cyberdogMin) {
     console.error("dist CSS artifacts are out of date. Run `npm run build`.");
     process.exit(1);
   }
@@ -139,6 +154,8 @@ fs.writeFileSync(expandedPath, expanded);
 fs.writeFileSync(minifiedPath, minified);
 fs.writeFileSync(marketingPath, marketingRaw);
 fs.writeFileSync(marketingMinPath, marketingMin);
+fs.writeFileSync(cyberdogPath, cyberdogRaw);
+fs.writeFileSync(cyberdogMinPath, cyberdogMin);
 fs.writeFileSync(rootCompatPath, expanded);
 
 for (const docPath of docFiles) {
@@ -157,13 +174,15 @@ const manifest = {
   files: {
     "dist/fathead-ui.css": expandedStats,
     "dist/fathead-ui.min.css": minifiedStats,
-    "dist/marketing.min.css": marketingStats
+    "dist/marketing.min.css": marketingStats,
+    "dist/themes/cyberdog.min.css": cyberdogStats
   }
 };
 fs.writeFileSync(sriPath, JSON.stringify(manifest, null, 2) + "\n");
 
 console.log(`Built FatheadUI v${pkg.version}`);
-console.log(`  dist/fathead-ui.css     : ${kb(expandedStats.bytes)} (${kb(expandedStats.gzipBytes)} gzip)`);
-console.log(`  dist/fathead-ui.min.css : ${kb(minifiedStats.bytes)} (${kb(minifiedStats.gzipBytes)} gzip)`);
-console.log(`  dist/marketing.min.css  : ${kb(marketingStats.bytes)} (${kb(marketingStats.gzipBytes)} gzip)`);
-console.log(`  SRI (core min)          : ${minifiedStats.sri}`);
+console.log(`  dist/fathead-ui.css          : ${kb(expandedStats.bytes)} (${kb(expandedStats.gzipBytes)} gzip)`);
+console.log(`  dist/fathead-ui.min.css      : ${kb(minifiedStats.bytes)} (${kb(minifiedStats.gzipBytes)} gzip)`);
+console.log(`  dist/marketing.min.css       : ${kb(marketingStats.bytes)} (${kb(marketingStats.gzipBytes)} gzip)`);
+console.log(`  dist/themes/cyberdog.min.css : ${kb(cyberdogStats.bytes)} (${kb(cyberdogStats.gzipBytes)} gzip)`);
+console.log(`  SRI (core min)               : ${minifiedStats.sri}`);

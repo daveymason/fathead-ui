@@ -5,6 +5,11 @@
     --fh-bg-blur: 0px;
   }
 
+  /* Compact density & browser extension preset */
+  .fh-ui-compact { --fh-base: 0.84rem; --fh-radius: 8px; --fh-radius-sm: 6px; }
+  .fh-ui-compact .fh-ui-card { padding: var(--fh-sm) var(--fh-md); margin-bottom: var(--fh-sm); }
+  .fh-ui-compact .fh-ui-button { min-height: 32px; padding: 0.34rem 0.85rem; font-size: 0.83rem; }
+
   /* Compact utility helpers */
   .fh-ui-text-center  { text-align: center; }
   .fh-ui-text-primary { color: var(--fh-primary-text); }
@@ -35,10 +40,11 @@
   .fh-ui-glow   { box-shadow: 0 0 16px var(--fh-glow); }
   .fh-ui-blur   { backdrop-filter: blur(var(--fh-glass-blur)); }
 
-  /* Opt-in entrance animation (never fires unconditionally on live dashboards) */
+  /* Opt-in entrance animation & live dot pulse (never fires unconditionally on live dashboards) */
   @media (prefers-reduced-motion: no-preference) {
     [data-animate="fade"]  { animation: fh-fade-in 320ms ease-out; }
     [data-animate="slide"] { animation: fh-slide-up 360ms cubic-bezier(0.23, 1, 0.32, 1); }
+    .fh-ui-dot.live        { animation: fh-pulse 1.8s ease-out infinite; }
   }
 
   /* Holographic icon helper */
@@ -103,5 +109,18 @@
   @keyframes fh-shimmer {
     from { background-position: 200% 0; }
     to   { background-position: -200% 0; }
+  }
+  @keyframes fh-pulse {
+    from { box-shadow: 0 0 0 0 color-mix(in oklab, var(--_dot) 55%, transparent); }
+    to   { box-shadow: 0 0 0 6px transparent; }
+  }
+
+  /* Print & PDF media layer */
+  @media print {
+    .fh-ui, .fh-ui :where(.fh-ui-card, .fh-ui-container, .fh-ui-stat, .fh-ui-callout, .fh-ui-glass, .fh-ui-board-col) {
+      background: #fff; color: #000; box-shadow: none; backdrop-filter: none;
+    }
+    .fh-ui :where(.fh-ui-navbar, .fh-ui-banner, .fh-ui-toast, .fh-ui-drawer, .fh-ui-no-print) { display: none; }
+    .fh-ui :where(.fh-ui-card, .fh-ui-stat, .fh-ui-callout, .fh-ui-table tr) { break-inside: avoid; }
   }
 }

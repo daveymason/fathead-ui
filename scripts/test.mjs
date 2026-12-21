@@ -58,11 +58,15 @@ function runStaticChecks() {
   assert.ok(minCss.includes("@container (max-width:440px)"), "Expected @container query preserved");
   assert.ok(minCss.includes("@starting-style{"), "Expected @starting-style preserved");
   assert.ok(!minCss.includes(":is(.fh-ui-alert-info,.fh-ui-alert.info):is("), "Minifier stripped descendant space before :is()!");
+  for (const cls of [".fh-ui-compact", ".fh-ui-stat-delta", ".fh-ui-dot", ".fh-ui-board", ".fh-ui-toolbar", "@media print"]) {
+    assert.ok(minCss.includes(cls), `Missing v0.7.0 primitive in dist/fathead-ui.min.css: ${cls}`);
+  }
 
   // Bundle size budget
   const sri = JSON.parse(fs.readFileSync(path.join(distDir, "sri.json"), "utf8"));
   const core = sri.files["dist/fathead-ui.min.css"];
   assert.ok(core.sri.startsWith("sha384-"), "Missing SHA-384 SRI hash");
+  assert.ok(sri.files["dist/themes/cyberdog.min.css"]?.sri?.startsWith("sha384-"), "Missing Cyberdog theme SRI hash");
   assert.ok(
     core.gzipBytes <= MAX_CORE_GZIP_BYTES,
     `Core gzipped bundle (${(core.gzipBytes / 1024).toFixed(2)} KB) exceeds 10.50 KB budget!`
@@ -302,6 +306,37 @@ async function runBrowserChecks() {
     console.log(
       `   ✓ WCAG 2.1 AA contrast passed: Light (${contrastSummary.light.count}/${contrastSummary.light.count}, min ${contrastSummary.light.minRatio}:1), ` +
       `Dark (${contrastSummary.dark.count}/${contrastSummary.dark.count}, min ${contrastSummary.dark.minRatio}:1).`
+    );
+
+    // Automated WCAG 2.1 AA Contrast Audit for official Cyberdog Obsidian & Gold theme
+    await evalJS(`new Promise((resolve, reject) => {
+      const link = document.createElement("link");
+      link.id = "cyberdog-test-theme";
+      link.rel = "stylesheet";
+      link.href = "dist/themes/cyberdog.min.css";
+      link.onload = resolve;
+      link.onerror = reject;
+      document.head.appendChild(link);
+    })`);
+    const cyberdogSummary = {};
+    for (const theme of ["light", "dark"]) {
+      await evalJS(`document.body.setAttribute("data-theme", "${theme}")`);
+      await sleep(320);
+      const results = await evalJS(WCAG_AUDIT_EXPR);
+      const failures = [];
+      let minRatio = Infinity;
+      for (const r of results) {
+        if (r.ratio < minRatio) minRatio = r.ratio;
+        if (!r.pass) failures.push(`${r.name}: ${r.ratio}:1 < ${r.min}:1`);
+      }
+      assert.equal(failures.length, 0, `Cyberdog theme WCAG AA failures in ${theme} mode:\n  - ${failures.join("\n  - ")}`);
+      cyberdogSummary[theme] = { count: results.length, minRatio };
+    }
+    await evalJS(`document.getElementById("cyberdog-test-theme")?.remove(); document.body.setAttribute("data-theme", "light");`);
+    await sleep(280);
+    console.log(
+      `   ✓ Cyberdog theme WCAG 2.1 AA contrast passed: Light (${cyberdogSummary.light.count}/${cyberdogSummary.light.count}, min ${cyberdogSummary.light.minRatio}:1), ` +
+      `Dark (${cyberdogSummary.dark.count}/${cyberdogSummary.dark.count}, min ${cyberdogSummary.dark.minRatio}:1).`
     );
 
     // Dynamic color-mix() re-theming check (wait for 150ms background-color transition)

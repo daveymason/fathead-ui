@@ -14,28 +14,26 @@
     --fh-background: #18202C;
     --fh-surface: #1C2735;
     --fh-text: #F8FAFC;
-    --fh-text-primary: var(--fh-text);
     --fh-text-secondary: #CBD5E1;
     --fh-text-tertiary: #94A3B8;
     --fh-placeholder: #64748B;
 
     /* Frosted glass surfaces & luminous elevation */
-    --fh-glass-bg: rgba(28, 39, 53, 0.82);
-    --fh-glass-border: rgba(255, 255, 255, 0.13);
-    --fh-glass-hover: rgba(255, 255, 255, 0.06);
-    --fh-glass-highlight: rgba(255, 255, 255, 0.09);
+    --fh-glass-bg: #1C2735D1;
+    --fh-glass-border: #fff2;
+    --fh-glass-hover: #fff1;
+    --fh-glass-highlight: #ffffff17;
     --fh-specular: inset 0 1px 0 var(--fh-glass-highlight);
     --fh-sheen: linear-gradient(180deg, #fff3, transparent);
-    --fh-glass-shadow: rgba(0, 0, 0, 0.3);
+    --fh-glass-shadow: #0005;
     --fh-glass-blur: 14px;
     --fh-bg-blur: 12px;
 
-    --fh-glow: color-mix(in oklab, var(--fh-primary) 38%, transparent);
-    --fh-shadow: rgba(0, 0, 0, 0.34);
-    --fh-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.24);
-    --fh-shadow-card: 0 4px 20px rgba(0, 0, 0, 0.28), 0 1px 3px rgba(0, 0, 0, 0.18);
-    --fh-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.36), 0 2px 6px rgba(0, 0, 0, 0.2);
-    --fh-shadow-overlay: 0 20px 48px rgba(0, 0, 0, 0.54);
+    --fh-shadow: #0005;
+    --fh-shadow-sm: 0 2px 6px #0004;
+    --fh-shadow-card: 0 4px 20px #0005, 0 1px 3px #0003;
+    --fh-shadow-hover: 0 8px 24px #0006, 0 2px 6px #0003;
+    --fh-shadow-overlay: 0 20px 48px #0008;
 
     /* Golden ratio modular scale (φ = 1.618), fluid from mobile to 4K */
     --fh-golden: 1.618;
@@ -47,13 +45,13 @@
     --fh-sidebar-width: 252px;
 
     --fh-base: clamp(0.95rem, 0.86rem + 0.32vw, 1.32rem);
-    --fh-xxs: calc(var(--fh-base) / var(--fh-golden) / var(--fh-golden) / var(--fh-golden));
-    --fh-xs: calc(var(--fh-base) / var(--fh-golden) / var(--fh-golden));
     --fh-sm: calc(var(--fh-base) / var(--fh-golden));
+    --fh-xs: calc(var(--fh-sm) / var(--fh-golden));
+    --fh-xxs: calc(var(--fh-xs) / var(--fh-golden));
     --fh-md: var(--fh-base);
     --fh-lg: calc(var(--fh-base) * var(--fh-golden));
-    --fh-xl: calc(var(--fh-base) * var(--fh-golden) * var(--fh-golden));
-    --fh-xxl: calc(var(--fh-base) * var(--fh-golden) * var(--fh-golden) * var(--fh-golden));
+    --fh-xl: calc(var(--fh-lg) * var(--fh-golden));
+    --fh-xxl: calc(var(--fh-xl) * var(--fh-golden));
 
     /* Typography */
     --fh-font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -67,6 +65,8 @@
      --fh-primary on either element re-themes every component automatically. */
   :root,
   .fh-ui {
+    --fh-text-primary: var(--fh-text);
+    --fh-glow: color-mix(in oklab, var(--fh-primary) 34%, transparent);
     --fh-primary-soft: color-mix(in oklab, var(--fh-primary) 13%, transparent);
     --fh-primary-border: color-mix(in oklab, var(--fh-primary) 40%, transparent);
     --fh-success-soft: color-mix(in oklab, var(--fh-success) 11%, transparent);
@@ -89,24 +89,18 @@
     --fh-background: #EEF3FA;
     --fh-surface: #FFFFFF;
     --fh-text: #0F172A;
-    --fh-text-primary: var(--fh-text);
     --fh-text-secondary: #334155;
     --fh-text-tertiary: #475569;
-    --fh-placeholder: #64748B;
-
-    --fh-glass-bg: rgba(255, 255, 255, 0.84);
-    --fh-glass-border: rgba(15, 23, 42, 0.1);
-    --fh-glass-hover: rgba(15, 23, 42, 0.045);
-    --fh-glass-highlight: rgba(255, 255, 255, 0.92);
-    --fh-glass-shadow: rgba(15, 23, 42, 0.06);
-
-    --fh-glow: color-mix(in oklab, var(--fh-primary) 32%, transparent);
-    --fh-shadow: rgba(15, 23, 42, 0.1);
+    --fh-glass-bg: #fffd;
+    --fh-glass-border: #0F172A1A;
+    --fh-glass-hover: #0F172A0C;
+    --fh-glass-highlight: #fffe;
+    --fh-glass-shadow: #0F172A0F;
+    --fh-shadow: var(--fh-glass-border);
     --fh-shadow-sm: 0 1px 3px var(--fh-glass-shadow);
-    --fh-shadow-card: 0 4px 18px var(--fh-glass-shadow), 0 1px 3px rgba(15, 23, 42, 0.04);
+    --fh-shadow-card: 0 4px 18px var(--fh-glass-shadow);
     --fh-shadow-hover: 0 8px 22px var(--fh-shadow);
-    --fh-shadow-overlay: 0 20px 44px rgba(15, 23, 42, 0.18);
-
+    --fh-shadow-overlay: 0 20px 44px #0F172A2E;
     color-scheme: light;
   }
 
@@ -120,21 +114,18 @@
       --fh-background: #EEF3FA;
       --fh-surface: #FFFFFF;
       --fh-text: #0F172A;
-      --fh-text-primary: var(--fh-text);
       --fh-text-secondary: #334155;
       --fh-text-tertiary: #475569;
-      --fh-placeholder: #64748B;
-      --fh-glass-bg: rgba(255, 255, 255, 0.84);
-      --fh-glass-border: rgba(15, 23, 42, 0.1);
-      --fh-glass-hover: rgba(15, 23, 42, 0.045);
-      --fh-glass-highlight: rgba(255, 255, 255, 0.92);
-      --fh-glass-shadow: rgba(15, 23, 42, 0.06);
-      --fh-glow: color-mix(in oklab, var(--fh-primary) 32%, transparent);
-      --fh-shadow: rgba(15, 23, 42, 0.1);
+      --fh-glass-bg: #fffd;
+      --fh-glass-border: #0F172A1A;
+      --fh-glass-hover: #0F172A0C;
+      --fh-glass-highlight: #fffe;
+      --fh-glass-shadow: #0F172A0F;
+      --fh-shadow: var(--fh-glass-border);
       --fh-shadow-sm: 0 1px 3px var(--fh-glass-shadow);
-      --fh-shadow-card: 0 4px 18px var(--fh-glass-shadow), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --fh-shadow-card: 0 4px 18px var(--fh-glass-shadow);
       --fh-shadow-hover: 0 8px 22px var(--fh-shadow);
-      --fh-shadow-overlay: 0 20px 44px rgba(15, 23, 42, 0.18);
+      --fh-shadow-overlay: 0 20px 44px #0F172A2E;
       color-scheme: light;
     }
   }
